@@ -180,3 +180,29 @@ test('contribution stream preserves recorded totals, missing dates, zero scores 
   assert.equal(table.rows[1][1], '91');
   assert.ok(all(parent).some(el => el.textContent === '97 pts'));
 });
+
+// 1.54.4：流图从 0 往上堆叠，纵轴是真实分数：一天的顶边对着的刻度就是当天贡献分，底边落在 0。
+test('contribution stream stacks from zero so the axis reads the daily score', () => {
+  const doc = documentFixture(), view = viewFixture(doc), parent = doc.createElement();
+  const dates = ['2026-11-10', '2026-11-11'];
+  const rec = (score, tasksCompleted, wordsAdded = 0) => ({ contribution: { score, wordsAdded, notesCreated: 0, meaningfulEdits: 0, tasksCompleted, linksCreated: 0 } });
+  view.plugin = { store: { daily: { [dates[0]]: rec(6, 3) } }, settings: { weightTaskCompleted: 2 } };
+  view.renderDataTable = () => {};
+  view.renderContributionChart(parent, { points: [{ date: dates[0], status: 'included', score: 6 }], totals: { score: 6 } });
+  const nodes = all(parent);
+  const ticks = nodes.filter(el => el.tag === 'text' && /^[\d.]+$/.test(el.textContent));
+  assert.deepEqual(ticks.map(el => el.textContent), ['0', '2', '4', '6', '8']);
+  const yOf = label => Number(ticks.find(el => el.textContent === label).attrs.y) - 4;
+  const band = nodes.find(el => (el.attrs.class || '').includes('pulse-contribution-band'));
+  const gap = .6;
+  assert.ok(Math.abs(Number(band.attrs.y) - gap - yOf('6')) < .05, 'top edge sits on the 6 gridline');
+  assert.ok(Math.abs(Number(band.attrs.y) + Number(band.attrs.height) + gap - yOf('0')) < .05, 'bottom edge sits on 0');
+  // Two-day run: the stack starts at the baseline on every day.
+  const two = doc.createElement();
+  view.plugin = { store: { daily: { [dates[0]]: rec(6, 3), [dates[1]]: rec(4, 2) } }, settings: { weightTaskCompleted: 2 } };
+  view.renderContributionChart(two, { points: dates.map((date, i) => ({ date, status: 'included', score: [6, 4][i] })), totals: { score: 10 } });
+  const path = all(two).find(el => (el.attrs.class || '').includes('pulse-contribution-band')).attrs.d;
+  const zero = Number(all(two).filter(el => el.tag === 'text' && el.textContent === '0')[0].attrs.y) - 4;
+  const startY = Number(path.match(/^M[\d.]+,([\d.]+)/)[1]);
+  assert.ok(Math.abs(startY + gap - zero) < .05, 'lowest band starts on the zero line');
+});

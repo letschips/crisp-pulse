@@ -5390,29 +5390,17 @@ function contributionStreams(points) {
     run.points.push(point);
   });
   return runs.map(({ index, points }) => {
-    // Weighted wiggle baseline, softened and centered in each contiguous run.
-    let offset = 0;
-    const centers = points.map((point, i) => {
-      if (i && point.score) {
-        let lowerChange = 0, weighted = 0;
-        point.composition.forEach((value, k) => {
-          const change = value - points[i - 1].composition[k];
-          weighted += (lowerChange + change / 2) * value;
-          lowerChange += change;
-        });
-        offset -= weighted / point.score;
-      }
-      return offset + point.score / 2;
-    });
-    const sorted = [...centers].sort((a, b) => a - b);
-    const median = sorted[Math.floor(sorted.length / 2)];
-    const base = centers.map((center, i) => (center - median) * .42 - points[i].score / 2);
-    const bounds = [contributionCurve(base)];
-    CONTRIBUTION_STREAM_PARTS.forEach((_, k) => {
-      const layer = contributionCurve(points.map(p => p.composition[k]));
-      bounds.push(bounds.at(-1).map((controls, i) => controls.map((value, j) => value + layer[i][j])));
-    });
-    return { index, points, base, bounds };
+    // Stacked from zero so the vertical axis reads as the score. The first part sits on top,
+    // matching the legend and tooltip order from top to bottom.
+    const layers = CONTRIBUTION_STREAM_PARTS.map((_, k) => contributionCurve(points.map(p => p.composition[k])));
+    const edges = [];
+    let low = layers[0].map(controls => controls.map(() => 0));
+    for (let k = layers.length - 1; k >= 0; k--) {
+      const high = low.map((controls, i) => controls.map((value, j) => value + layers[k][i][j]));
+      edges[k] = [low, high];
+      low = high;
+    }
+    return { index, points, edges };
   });
 }
 
@@ -9656,10 +9644,15 @@ class CrispPulseView extends ItemView {
 
   drawContributionStream(draw, points, { x, width, left, right, top, bottom }) {
     const runs = contributionStreams(points);
-    const extent = Math.max(1, ...runs.flatMap(run => run.bounds.flat(2).map(Math.abs).concat(run.base.flatMap((base, i) => [Math.abs(base), Math.abs(base + run.points[i].score)]))));
-    const scale = (bottom - top - 18) / (2 * extent);
-    const y = value => (top + bottom) / 2 + value * scale;
+    const peak = Math.max(0, ...runs.flatMap(run => run.points.map(point => point.score)));
+    const axis = analyticsScale(peak);
+    const scale = (bottom - top) / axis.max;
+    const y = value => bottom - value * scale;
     const px = value => Math.round(value * 100) / 100;
+    for (const tick of axis.ticks) {
+      draw('line', { x1: left, x2: right, y1: px(y(tick)), y2: px(y(tick)), class: 'pulse-chart-grid' });
+      draw('text', { x: left - 8, y: px(y(tick)) + 4, 'text-anchor': 'end', class: 'pulse-chart-axis' }, Number(tick.toPrecision(6)).toLocaleString(PULSE_NUMBER_LOCALE, { maximumFractionDigits: 1 }));
+    }
     const hatch = `pulse-stream-gap-${Math.random().toString(36).slice(2, 8)}`;
     const defs = draw('defs', {});
     const pattern = draw('pattern', { id: hatch, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, undefined, defs);
@@ -9675,22 +9668,23 @@ class CrispPulseView extends ItemView {
     });
     const bands = [];
     for (const run of runs) {
-      const { index, base, bounds } = run;
+      const { index, edges } = run;
       const length = run.points.length, half = width * .31;
       const start = px(x(index) - half), end = px(x(index + length - 1) + half);
       CONTRIBUTION_STREAM_PARTS.forEach((part, k) => {
         if (!run.points.some(p => p.composition[k] > 0)) return;
         const attr = { class: `pulse-contribution-band pulse-contribution-${part.key}`, 'data-part': part.key, style: `--pulse-band-texture:url(#${hatch}-${part.key})` };
         if (length === 1) {
-          const low = base[0] + run.points[0].composition.slice(0, k).reduce((a, b) => a + b, 0);
+          const low = run.points[0].composition.slice(k + 1).reduce((a, b) => a + b, 0);
           const height = run.points[0].composition[k] * scale, gap = Math.min(.6, height * .2);
-          bands.push([part.key, draw('rect', { ...attr, x: start, y: y(low) + gap, width: end - start, height: height - 2 * gap })]);
+          bands.push([part.key, draw('rect', { ...attr, x: start, y: px(y(low) - height + gap), width: end - start, height: px(height - 2 * gap) })]);
           return;
         }
-        const low = bounds[k], high = bounds[k + 1];
+        const [low, high] = edges[k];
+        // A hairline gap separates neighbors: lower edges move up, upper edges move down.
         const Y = (edge, i, j) => {
           const gap = Math.min(.6, (high[i][j] - low[i][j]) * scale * .2);
-          return px(edge === low ? y(low[i][j]) + gap : y(high[i][j]) - gap);
+          return px(edge === low ? y(low[i][j]) - gap : y(high[i][j]) + gap);
         };
         const last = length - 2;
         let d = `M${start},${Y(low, 0, 0)}H${px(x(index))}`;
@@ -9700,7 +9694,6 @@ class CrispPulseView extends ItemView {
         bands.push([part.key, draw('path', { ...attr, d: `${d}H${start}Z` })]);
       });
     }
-    draw('line', { x1: left, x2: right, y1: bottom, y2: bottom, class: 'pulse-chart-grid' });
     return bands;
   }
 
@@ -9731,7 +9724,7 @@ class CrispPulseView extends ItemView {
     const height = stream ? (chartWidth < 430 ? 215 : 252) : 270;
     const { svg, draw } = this.analyticsSvg(scroll, chartWidth, height, tr(`${config.title}，单位${config.unit}。左右方向键查看日期，Enter 打开日明细。`, `${config.title}, in ${config.unit}. Use the left and right arrow keys to move between days; press Enter to open day details.`));
     const { points } = data;
-    const left = stream ? 5 : 62, right = chartWidth - (stream ? 5 : 22), top = stream ? 8 : 18, bottom = stream ? height - 32 : 222;
+    const left = stream ? 40 : 62, right = chartWidth - (stream ? 5 : 22), top = stream ? 12 : 18, bottom = stream ? height - 32 : 222;
     const width = (right - left) / points.length;
     const x = index => left + (index + 0.5) * width;
     const maxValue = Math.max(0, ...points.flatMap(p => config.series.map(s => p[s.key] ?? 0)));
