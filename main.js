@@ -5381,7 +5381,8 @@ function contributionStreams(points) {
   const runs = [];
   let run = null;
   points.forEach((point, index) => {
-    if (!point.composition) { run = null; return; }
+    // Zero-score days break the ribbon too: an open gap reads better than a pinch.
+    if (!point.composition || !(point.score > 0)) { run = null; return; }
     if (!run) { run = { index, points: [] }; runs.push(run); }
     run.points.push(point);
   });
@@ -9666,7 +9667,8 @@ class CrispPulseView extends ItemView {
       draw('path', { d: `M0 0V${spacing}`, class: 'pulse-contribution-texture-ink' }, undefined, texture);
     });
     points.forEach((point, i) => {
-      if (!point.composition) draw('rect', { x: left + i * width, y: top, width, height: bottom - top, fill: `url(#${hatch})`, class: 'pulse-contribution-gap' });
+      // Days with nothing to stack (unrecorded, out of scope, or 0 points) share the same hatched gap.
+      if (!point.composition || point.score === 0) draw('rect', { x: left + i * width, y: top, width, height: bottom - top, fill: `url(#${hatch})`, class: `pulse-contribution-gap${point.composition ? ' is-zero' : ''}` });
     });
     const bands = [];
     for (const run of runs) {
@@ -9693,9 +9695,6 @@ class CrispPulseView extends ItemView {
         d += `H${end}V${Y(high, last, 3)}H${px(x(index + length - 1))}`;
         for (let i = last; i >= 0; i--) d += `C${px(x(index + i + 2 / 3))},${Y(high, i, 2)} ${px(x(index + i + 1 / 3))},${Y(high, i, 1)} ${px(x(index + i))},${Y(high, i, 0)}`;
         bands.push([part.key, draw('path', { ...attr, d: `${d}H${start}Z` })]);
-      });
-      run.points.forEach((point, i) => {
-        if (point.score === 0) draw('line', { x1: x(index + i) - 2, x2: x(index + i) + 2, y1: y(base[i]), y2: y(base[i]), class: 'pulse-contribution-zero' });
       });
     }
     draw('line', { x1: left, x2: right, y1: bottom, y2: bottom, class: 'pulse-chart-grid' });
@@ -9851,10 +9850,14 @@ class CrispPulseView extends ItemView {
         });
         return button;
       });
-      if (points.some(point => !point.composition)) {
+      const gapLabels = [];
+      if (points.some(p => p.composition && p.score === 0)) gapLabels.push(tr('0 分', '0 pts'));
+      if (points.some(p => p.status === 'included' && !p.composition)) gapLabels.push(tr('无构成数据', 'No breakdown data'));
+      if (points.some(p => p.status !== 'included')) gapLabels.push(tr('未纳入', 'Not included'));
+      if (gapLabels.length) {
         const gap = legend.createSpan({ cls: 'pulse-contribution-gap-key' });
         gap.createSpan({ cls: 'pulse-contribution-gap-swatch' });
-        gap.createSpan({ text: points.some(p => p.status === 'included' && !p.composition) ? tr('无构成数据', 'No breakdown data') : tr('未纳入', 'Not included') });
+        gap.createSpan({ text: gapLabels.join(tr('／', ' / ')) });
       }
     } else {
       const legend = card.createDiv({ cls: 'crisp-pulse-analytics-legend' });

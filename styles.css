@@ -907,7 +907,6 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 .pulse-contribution-plot { position: relative; }
 .pulse-contribution-band { fill: var(--pulse-band); transition: opacity 120ms ease; }
 .pulse-contribution-hatch { stroke: var(--text-muted); stroke-width: 1; opacity: .22; }
-.pulse-contribution-zero { stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
 .pulse-contribution-cursor { stroke: var(--text-normal); stroke-width: 1; opacity: .55; pointer-events: none; }
 .pulse-contribution-plot .pulse-chart-grid { stroke-opacity: .7; }
 .pulse-contribution-plot .pulse-chart-axis { font-size: 11px; }

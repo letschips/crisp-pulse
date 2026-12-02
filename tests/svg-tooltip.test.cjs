@@ -134,8 +134,20 @@ test('contribution stream preserves recorded totals, missing dates, zero scores 
   view.render();
   const find = cls => all(parent).filter(el => (el.attrs.class || '').split(' ').includes(cls));
   assert.equal(find('pulse-contribution-band').length, 2, 'an unavailable interval must split the ribbon');
-  assert.equal(find('pulse-contribution-gap').length, 3, 'inconsistent total, missing day and excluded day are all gaps');
-  assert.equal(find('pulse-contribution-zero').length, 1, 'true zero is not a gap');
+  assert.equal(find('pulse-contribution-gap').length, 4, 'inconsistent total, missing, excluded and zero days are all hatched gaps');
+  assert.equal(find('is-zero').length, 1, 'a recorded zero is marked as such on its gap');
+  // A zero day between two scored days opens the ribbon instead of pinching it to a point.
+  const mainTable = table;
+  const zeroSplit = doc.createElement();
+  const splitDates = ['2026-11-20', '2026-11-21', '2026-11-22'];
+  view.plugin = { store: { daily: { [splitDates[0]]: record(4, 2), [splitDates[1]]: record(0), [splitDates[2]]: record(2, 1) } }, settings: { weightTaskCompleted: 2 } };
+  view.renderContributionChart(zeroSplit, { points: splitDates.map((date, i) => ({ date, status: 'included', score: [4, 0, 2][i] })), totals: { score: 6 } });
+  const splitFind = cls => all(zeroSplit).filter(el => (el.attrs.class || '').split(' ').includes(cls));
+  assert.equal(splitFind('pulse-contribution-band').length, 2, 'zero day splits the ribbon into two runs');
+  assert.equal(splitFind('pulse-contribution-gap').length, 1, 'the zero day is a hatched gap');
+  assert.ok(all(zeroSplit).some(el => el.textContent === '0 pts'), 'legend names the zero-day hatch');
+  view.plugin = { store: { daily }, settings: { weightTaskCompleted: 2 } };
+  table = mainTable;
   assert.equal(table.columns.length, 8, 'date, total and the six components');
   assert.equal(table.rows[0][1], '4');
   assert.equal(table.rows[0].slice(2).reduce((sum, value) => sum + Number(value), 0), 4);
