@@ -16,7 +16,12 @@ function documentFixture() {
       getAttribute(key) { return this.attrs[key] ?? null; },
       setAttr(key, value) { this.setAttribute(key, value); },
       appendChild(child) { child.parentElement = this; this.children.push(child); return child; },
-      addClass(name) { this.attrs.class = [this.attrs.class, name].filter(Boolean).join(' '); },
+      addClass(name) { this.toggleClass(name, true); },
+      toggleClass(name, on) {
+        const classes = new Set(this.attrs.class.split(' ').filter(Boolean));
+        if (on) classes.add(name); else classes.delete(name);
+        this.attrs.class = [...classes].join(' ');
+      },
       empty() { this.children = []; },
       addEventListener(name, handler) { this.handlers[name] = handler; },
       focus() { doc.activeElement = this; },
@@ -89,6 +94,28 @@ test('standalone analytics charts suppress root and day-target tooltips, retaini
   assert.equal(targets[0].getAttribute('tabindex'), '0');
   targets[0].handlers.keydown({ key: 'Enter', preventDefault() {} });
   assert.deepEqual(opened, ['2026-11-12']);
+});
+
+test('year portrait moon calendar finishes every month and supports navigation across months', () => {
+  const doc = documentFixture(), view = viewFixture(doc), parent = doc.createElement(), opened = [];
+  view.describeYearDay = day => day.date;
+  view.openAnalyticsDay = date => opened.push(date);
+  view.renderYearMoons(parent, { recordedDays: 1, days: [
+    { date: '2026-11-30', status: 'included', intensity: 1, score: 8 },
+    { date: '2026-12-01', status: 'missing' },
+    { date: '2026-12-02', status: 'future' },
+  ] });
+  const nodes = all(parent);
+  const dates = nodes.filter(el => el.dataset.analyticsDate);
+  assert.deepEqual(dates.map(el => el.dataset.analyticsDate), ['2026-11-30', '2026-12-01']);
+  assert.ok(nodes.some(el => el.attrs.class.includes('pulse-moon-future')));
+  assert.ok(nodes.some(el => el.attrs.class.includes('crisp-pulse-moon-legend')), 'calendar reaches its final legend');
+  dates[0].handlers.pointerenter();
+  assert.equal(nodes.find(el => el.attrs['aria-live'] === 'polite').textContent, '2026-11-30');
+  dates[0].handlers.keydown({ key: 'ArrowRight', preventDefault() {} });
+  assert.equal(doc.activeElement, dates[1]);
+  dates[1].handlers.keydown({ key: 'Enter', preventDefault() {} });
+  assert.deepEqual(opened, ['2026-12-01']);
 });
 
 test('contribution stream preserves recorded totals, missing dates, zero scores and the bar view', () => {

@@ -36,7 +36,7 @@ const PULSE_ZH = /^zh\b/i.test(PULSE_LANGUAGE);
 const PULSE_HANT = PULSE_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(PULSE_LANGUAGE);
 /* 繁体文案由简体文案转出来（OpenCC s2twp：台湾正体 + 台湾用语），表由 scripts/gen-hant.cjs 生成，只收源码里用到的字词。
    分两段按最长匹配替换：s 简→繁，t 台湾用语。插值进来的内容（文件名、标签）也会被转，只影响显示。 */
-const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"1040ae6d8fc5c41d","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|图表 圖表|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|平面 平面|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|样 樣|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
+const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"82567f1108fe23a9","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|几个 幾個|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回到 回到|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|图表 圖表|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|平面 平面|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|当时 當時|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|样 樣|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每个 每個|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|的当 的當|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|领 領|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查找 查詢|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
 let pulseHantStages = null;
 function pulseHant(text) {
   if (typeof text !== "string" || !/\p{Script=Han}/u.test(text)) return text;
@@ -742,6 +742,8 @@ const DEFAULT_SETTINGS = {
   defaultMetric: "contribution", // "contribution" | "activity" | "words" | "notes" | "tasks" | "focus"
   heatmapViewMode: "flat", // "flat" | "iso"
   heatmapIsoStyle: "tint", // "tint" | "wireframe"
+  domainTimeline: [], // 领域时间带：{ tag, color }[]，最多 8 项
+  domainTimelineSpan: 12, // 12 | 6 | 24
   sessionIdleTimeoutMinutes: 3,
   focusIdleTimeoutMinutes: 5,
   weightNoteCreated: 2, // 1.30.0: only counts notes that got a meaningful edit the day they were created
@@ -1126,6 +1128,55 @@ function isPathIncluded(filePath, includedFolders = [], excludedFolders = []) {
   }
 
   return true;
+}
+
+// 领域时间带：色带按位置固定，只表达「这是哪个领域」；数量和材料在读数和明细里说。
+const PULSE_LOCALE = 'zh-CN';
+const PULSE_DAY_MS = 86400000;
+const DOMAIN_TIMELINE_COLORS = ['writing', 'product', 'design', 'reading', 'life', 'amber', 'teal', 'red'];
+const DOMAIN_TIMELINE_LIMIT = 8;
+const DOMAIN_TIMELINE_MAX_WEEKS = 104;
+
+function normalizeDomainTag(tag) {
+  return String(tag ?? '').trim().replace(/^#/, '').replace(/#$/, '').trim().slice(0, 80);
+}
+
+/** 从缓存里取标签，兼容 #tag / tag、大小写和「主题/子标签」写法；只认笔记自己的标签，不算内联标签所属的行。 */
+function noteHasTag(cache, tag) {
+  if (!cache || !tag) return false;
+  const wanted = normalizeDomainTag(tag).toLocaleLowerCase(PULSE_LOCALE);
+  const own = [];
+  for (const item of cache.tags || []) own.push(item?.tag);
+  const front = cache.frontmatter?.tags;
+  for (const value of Array.isArray(front) ? front : typeof front === 'string' ? front.split(/[,，\s]+/) : []) own.push(value);
+  return own.some((item) => normalizeDomainTag(item).toLocaleLowerCase(PULSE_LOCALE) === wanted);
+}
+
+/** 以周为格显示领域活动；每个格是那周某一篇笔记的编辑记录。 */
+function domainWeekStart(key, weekStartsOn = 'sunday') {
+  const [y, m, d] = String(key).split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  const offset = (date.getDay() - (weekStartsOn === 'monday' ? 1 : 0) + 7) % 7;
+  date.setDate(date.getDate() - offset);
+  return dateKey(date);
+}
+
+function domainShortDate(key) {
+  return `${Number(key.slice(5, 7))}/${Number(key.slice(8))}`;
+}
+
+/** 立轴：起始周、周数、每周第一天。缺记录不影响轴，留空就是没有编辑记录。 */
+function buildDomainAxis(span = 12, weekStartsOn = 'sunday', todayKey = getTodayKey(), startKey = null) {
+  const weeks = [6, 12, 24].includes(Number(span)) ? Number(span) : 12;
+  const thisWeek = domainWeekStart(todayKey, weekStartsOn);
+  const [y, m, d] = thisWeek.split('-').map(Number);
+  const end = startKey ? new Date(`${startKey}T00:00:00`) : new Date(y, m - 1, d);
+  const first = new Date(end.getFullYear(), end.getMonth(), end.getDate() - (weeks - 1) * 7);
+  const dates = Array.from({ length: weeks }, (_, i) => {
+    const date = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i * 7);
+    return dateKey(date);
+  });
+  return { dates, span: weeks, startKey: dates[0] };
 }
 
 // 1.30.0 起新建的日记录：新建笔记要在当天有过有效编辑会话才计分，只勾选任务不算编辑会话
@@ -1915,6 +1966,21 @@ function validateAndRepairStore(store, defaultSettings = DEFAULT_SETTINGS) {
     if (key in defaultSettings && !allowed.includes(store.settings[key])) { store.settings[key] = defaultSettings[key]; repairedCount++; }
   }
   if (typeof store.settings.memoReviewTime === "string" && store.settings.memoReviewTime.trim() && !MEMO_REVIEW_TIME_RE.test(store.settings.memoReviewTime.trim())) { store.settings.memoReviewTime = ""; repairedCount++; }
+  // 领域时间带：最多 5 个标签；颜色按位置固定，不存进设置，换主题也不漂移。坏条目直接丢掉。
+  const domainColors = [...DOMAIN_TIMELINE_COLORS];
+  const seenTags = new Set();
+  const domains = Array.isArray(store.settings.domainTimeline) ? store.settings.domainTimeline : [];
+  const nextDomains = [];
+  for (const item of domains) {
+    const tag = typeof item === 'string' ? item : typeof item?.tag === 'string' ? item.tag : '';
+    const clean = normalizeDomainTag(tag);
+    if (!clean || seenTags.has(clean)) continue;
+    seenTags.add(clean);
+    nextDomains.push({ tag: clean, color: domainColors[nextDomains.length % domainColors.length] });
+    if (nextDomains.length === DOMAIN_TIMELINE_LIMIT) break;
+  }
+  if (JSON.stringify(nextDomains) !== JSON.stringify(domains)) repairedCount++;
+  store.settings.domainTimeline = nextDomains;
   for (const key of ["includedFolders", "excludedFolders"]) {
     const value = store.settings[key];
     const next = Array.isArray(value) ? value.filter(x => typeof x === "string" && x.trim()).map(x => x.trim()) : [...defaultSettings[key]];
@@ -8705,6 +8771,7 @@ class CrispPulseView extends ItemView {
     const include = (record, key) => this.plugin.recordMatchesScope(record, key, this.currentScope);
     this.renderAnalyticsPace(section, include);
     this.renderContributionChart(section, data);
+    this.renderDomainTimeline(section);
     this.renderAnalyticsRhythm(section, data);
     this.renderAnalyticsChart(section, data, configs[0]);
     const pair = section.createDiv({ cls: 'crisp-pulse-analytics-pair' });
@@ -9580,6 +9647,8 @@ class CrispPulseView extends ItemView {
       series: [{ key: 'score', label: tr('贡献得分', 'Contribution score'), color: 'blue' }]
     });
   }
+
+  /* ---------- 领域时间带：标签是候选，领域由用户挑；横轴是周，点一段回到那一周实际编辑的笔记 ---------- */
 
   drawContributionStream(draw, points, { x, width, left, right, top, bottom }) {
     const runs = contributionStreams(points);
@@ -11298,6 +11367,310 @@ class CrispPulseView extends ItemView {
       });
     }
     legend.createSpan({ text: tr(" 多", " More") });
+  }
+
+  /* ---------- 领域时间带：标签是候选，领域由用户挑；横轴是周，点一段回到那一周实际编辑的笔记 ---------- */
+
+  /** 标签候选：带这个标签的不同笔记数（同一篇多处出现只算一次）。 */
+  domainTagCandidates() {
+    const notes = new Map();
+    const spellings = new Map();
+    const noteTags = cache => {
+      const seen = new Set();
+      for (const item of cache?.tags || []) { const tag = normalizeDomainTag(item?.tag); if (tag) seen.add(tag); }
+      const front = cache?.frontmatter?.tags;
+      for (const value of Array.isArray(front) ? front : typeof front === 'string' ? front.split(/[,，\s]+/) : []) { const tag = normalizeDomainTag(value); if (tag) seen.add(tag); }
+      return seen;
+    };
+    for (const file of this.app.vault.getMarkdownFiles()) {
+      if (typeof this.plugin.shouldTrackPath === 'function' && !this.plugin.shouldTrackPath(file.path)) continue;
+      const seen = new Set();
+      for (const tag of noteTags(this.app.metadataCache.getFileCache(file))) {
+        const key = tag.toLocaleLowerCase(PULSE_LOCALE);
+        seen.add(key);
+        const list = spellings.get(key) || new Map();
+        list.set(tag, (list.get(tag) || 0) + 1);
+        spellings.set(key, list);
+      }
+      for (const key of seen) notes.set(key, (notes.get(key) || 0) + 1);
+    }
+    return [...notes].map(([key, count]) => {
+      const tag = [...spellings.get(key)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+      return { tag, count };
+    }).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  }
+
+  /** 选中标签的编辑记录：日期 -> 当天编辑过的笔记路径。只读 Pulse 已有的日记录和笔记当前标签。 */
+  async domainTimelineDays(domains, span, weekStartsOn, includeRecord, todayKey = getTodayKey()) {
+    const days = new Map();
+    if (!domains.length) return days;
+    const axis = buildDomainAxis(span, weekStartsOn, todayKey);
+    const from = axis.dates[0];
+    const to = todayKey;
+    const files = new Map(this.app.vault.getMarkdownFiles().map(file => [file.path, file]));
+    const caches = new Map();
+    const cacheFor = path => {
+      if (!caches.has(path)) {
+        const file = files.get(path) || this.app.vault.getAbstractFileByPath(path);
+        caches.set(path, file ? this.app.metadataCache.getFileCache(file) : null);
+      }
+      return caches.get(path);
+    };
+    for (const [date, record] of Object.entries(this.plugin.store.daily || {})) {
+      if (date < from || date > to || !includeRecord(record, date)) continue;
+      const edited = Object.keys(record.files || {}).filter(path => domains.some(domain => noteHasTag(cacheFor(path), domain.tag)));
+      if (edited.length) days.set(date, edited);
+    }
+    return days;
+  }
+
+  /** 每个领域、每一周编辑过的不同笔记。同一篇一周只算一次；没有记录的周不出现。 */
+  domainTimelineWeeks(domains, days, weekStartsOn) {
+    const files = new Map(this.app.vault.getMarkdownFiles().map(file => [file.path, file]));
+    const caches = new Map();
+    const cacheFor = path => {
+      if (!caches.has(path)) {
+        const file = files.get(path) || this.app.vault.getAbstractFileByPath(path);
+        caches.set(path, file ? this.app.metadataCache.getFileCache(file) : null);
+      }
+      return caches.get(path);
+    };
+    return domains.map(domain => {
+      const perWeek = new Map();
+      const latest = new Map();
+      for (const [date, edited] of days) {
+        const week = domainWeekStart(date, weekStartsOn);
+        for (const path of edited) {
+          if (!noteHasTag(cacheFor(path), domain.tag)) continue;
+          const set = perWeek.get(week) || new Set();
+          set.add(path);
+          perWeek.set(week, set);
+          if (date > (latest.get(path) || '')) latest.set(path, date);
+        }
+      }
+      return { domain, perWeek, latest };
+    });
+  }
+
+  renderDomainTimeline(parent) {
+    const domains = this.plugin.settings.domainTimeline || [];
+    const span = [6, 12, 24].includes(Number(this.plugin.settings.domainTimelineSpan)) ? Number(this.plugin.settings.domainTimelineSpan) : 12;
+    const weekStartsOn = this.plugin.settings.weekStartsOn === 'monday' ? 'monday' : 'sunday';
+    const card = this.analyticsSection(parent, tr('领域时间带', 'Domain timeline'), tr('按笔记的当前标签，看每个领域最近几周什么时候有过编辑；点一段回到当时改过的笔记。', 'By each note’s current tags: when each domain was edited in recent weeks. Select a segment to open the notes.'), 'layers');
+    const head = card.createDiv({ cls: 'pulse-domain-head' });
+    const pickerButton = head.createEl('button', { cls: 'pulse-domain-pick-button', text: tr('选择标签', 'Choose tags'), attr: { type: 'button', 'aria-expanded': String(!!this.domainPickerOpen), 'aria-controls': 'pulse-domain-picker' } });
+    if (!this.domainPickerOpen) this.domainPickerHint = null;
+    pickerButton.createSpan({ cls: 'pulse-domain-pick-count', text: domains.length ? `${domains.length}/${DOMAIN_TIMELINE_LIMIT}` : '' });
+    pickerButton.addEventListener('click', () => { this.domainPickerOpen = !this.domainPickerOpen; this.domainPickerHint = null; this.render(); });
+    if (this.domainPickerOpen) this.renderDomainPicker(card, domains);
+
+    if (!domains.length) {
+      card.createDiv({ cls: 'pulse-domain-empty', text: tr('先选几个笔记标签作为领域。', 'Pick a few note tags to define your domains.') });
+      return;
+    }
+    const seg = head.createDiv({ cls: 'pulse-v2-seg pulse-domain-spans', attr: { role: 'group', 'aria-label': tr('时间范围', 'Time range') } });
+    for (const weeks of [6, 12, 24]) {
+      const button = seg.createEl('button', { text: tr(`${weeks} 周`, `${weeks} weeks`), attr: { type: 'button', 'aria-pressed': String(weeks === span) } });
+      button.addEventListener('click', () => { this.plugin.settings.domainTimelineSpan = weeks; this.domainTimelineWeek = null; this.render(); });
+    }
+
+    const body = card.createDiv({ cls: 'pulse-domain-body' });
+    const loading = body.createDiv({ cls: 'pulse-domain-loading', text: tr('正在读取标签…', 'Reading tags…') });
+    const include = (record, key) => this.plugin.recordMatchesScope(record, key, this.currentScope);
+    void this.domainTimelineDays(domains, span, weekStartsOn, include).then(days => {
+      if (!loading.isConnected) return;
+      loading.remove();
+      const weeks = this.domainTimelineWeeks(domains, days, weekStartsOn);
+      this.drawDomainTimeline(body, domains, span, weekStartsOn, weeks);
+    }).catch(error => {
+      console.error('[Crisp Pulse] Domain timeline failed:', error);
+      if (loading.isConnected) loading.setText(tr('读取标签失败，请稍后重试。', 'Could not read tags. Please try again.'));
+    });
+  }
+
+  renderDomainPicker(card, domains) {
+    const panel = card.createDiv({ cls: 'pulse-domain-picker', attr: { id: 'pulse-domain-picker' } });
+    const top = panel.createDiv({ cls: 'pulse-domain-picker-head' });
+    const searchWrap = top.createDiv({ cls: 'pulse-domain-search' });
+    const input = searchWrap.createEl('input', { attr: { type: 'search', placeholder: tr('查找标签', 'Find a tag'), 'aria-label': tr('查找标签', 'Find a tag') } });
+    top.createSpan({ cls: 'pulse-domain-picker-note', text: domains.length ? tr(`已选 ${domains.length} / ${DOMAIN_TIMELINE_LIMIT}`, `${domains.length} of ${DOMAIN_TIMELINE_LIMIT} selected`) : tr('按笔记数排序', 'Ranked by note count') });
+    const candidates = this.domainTagCandidates();
+    // Always include selected tags, even if their spelling changed or no note carries them now.
+    const keyOf = tag => tag.toLocaleLowerCase(PULSE_LOCALE);
+    const counts = new Map(candidates.map(item => [keyOf(item.tag), item.count]));
+    const chosen = new Map(domains.map(domain => [keyOf(domain.tag), domain]));
+    const listed = [...domains.map(domain => ({ tag: domain.tag, count: counts.get(keyOf(domain.tag)) })),
+      ...candidates.filter(item => !chosen.has(keyOf(item.tag)))];
+    const list = panel.createDiv({ cls: 'pulse-domain-tags', attr: { role: 'group', 'aria-label': tr('选择领域标签', 'Choose domain tags') } });
+    const renderMatches = (value = '') => {
+      const needle = keyOf(normalizeDomainTag(value));
+      const matches = needle ? listed.filter(item => keyOf(item.tag).includes(needle)) : listed;
+      list.empty();
+      if (!matches.length) list.createDiv({ cls: 'pulse-domain-empty', text: listed.length ? tr('没有匹配的标签。', 'No matching tags.') : tr('这个库里还没有笔记标签。', 'No note tags in this vault yet.') });
+      for (const item of matches.slice(0, 60)) {
+        const selected = chosen.get(keyOf(item.tag));
+        const button = list.createEl('button', { cls: 'pulse-domain-tag', attr: { type: 'button', 'aria-pressed': String(!!selected), 'data-tag': item.tag } });
+        button.createSpan({ cls: 'pulse-domain-hash', text: '#' });
+        button.createSpan({ cls: 'pulse-domain-tag-name', text: item.tag });
+        if (item.count) button.createSpan({ cls: 'pulse-domain-count', text: tr(`${item.count} 篇`, `${item.count} notes`) });
+        if (selected) button.style.setProperty('--domain-color', `var(--pulse-domain-${selected.color})`);
+        button.addEventListener('click', () => {
+          const current = [...(this.plugin.settings.domainTimeline || [])];
+          const at = current.findIndex(domain => keyOf(domain.tag) === keyOf(item.tag));
+          if (at >= 0) current.splice(at, 1);
+          else if (current.length >= DOMAIN_TIMELINE_LIMIT) { this.domainPickerHint = tr(`最多 ${DOMAIN_TIMELINE_LIMIT} 个领域，先取消一个。`, `Up to ${DOMAIN_TIMELINE_LIMIT} domains; remove one first.`); this.render(); return; }
+          else current.push({ tag: item.tag, color: DOMAIN_TIMELINE_COLORS[current.length] });
+          this.plugin.settings.domainTimeline = current.map((domain, i) => ({ tag: domain.tag, color: DOMAIN_TIMELINE_COLORS[i] }));
+          void this.plugin.savePluginData();
+          this.domainTimelineWeek = null;
+          this.domainPickerHint = null;
+          this.render();
+        });
+      }
+    };
+    // Search the whole vault list, then cap the rendered suggestions; keep the focused input intact.
+    input.addEventListener('input', () => renderMatches(input.value));
+    renderMatches();
+    if (this.domainPickerHint) panel.createDiv({ cls: 'pulse-domain-hint', attr: { role: 'status' }, text: this.domainPickerHint });
+  }
+
+  drawDomainTimeline(card, domains, span, weekStartsOn, weeks, todayKey = getTodayKey()) {
+    const axis = buildDomainAxis(span, weekStartsOn, todayKey);
+    const todayWeek = domainWeekStart(todayKey, weekStartsOn);
+    const [first, last] = [axis.dates[0], axis.dates.at(-1)];
+    const row = Math.max(0, Math.min(domains.length - 1, this.domainTimelineRow ?? 0));
+    const week = axis.dates.includes(this.domainTimelineWeek) ? this.domainTimelineWeek : last;
+    this.domainTimelineRow = row;
+    this.domainTimelineWeek = week;
+    if (this.domainTimelineMode !== 'domain') this.domainTimelineMode = 'week';
+
+    const dialog = card.createDiv({ cls: 'pulse-domain-dialog' });
+    dialog.style.setProperty('--domain-span', String(span));
+    const range = dialog.createDiv({ cls: 'pulse-domain-range' });
+    range.createEl('strong', { text: `${domainShortDate(first)} – ${domainShortDate(todayKey)}` });
+    range.createEl('span', { text: tr(`近 ${span} 周`, `last ${span} weeks`) });
+
+    // 左栏在滚动区外，窄屏横滑时行名始终可见；右栏只滚动周格
+    const table = dialog.createDiv({ cls: 'pulse-domain-table' });
+    const side = table.createDiv({ cls: 'pulse-domain-side' });
+    const corner = side.createDiv({ cls: 'pulse-domain-corner', text: tr('领域', 'Domain') });
+    corner.setAttr('aria-hidden', 'true');
+    const scroll = table.createDiv({ cls: 'pulse-domain-scroll' });
+    const canvas = scroll.createDiv({ cls: 'pulse-domain-canvas' });
+    const months = canvas.createDiv({ cls: 'pulse-domain-months' });
+    const monthOf = date => new Date(new Date(`${date}T00:00:00`).getTime() + 3 * PULSE_DAY_MS).getMonth() + 1;
+    for (let i = 0; i < axis.dates.length;) {
+      const month = monthOf(axis.dates[i]);
+      let j = i;
+      while (j + 1 < axis.dates.length && monthOf(axis.dates[j + 1]) === month) j++;
+      months.createDiv({ cls: 'pulse-domain-month', text: pulseMonthLabel(month) }).style.setProperty('--domain-month-weeks', String(j - i + 1));
+      i = j + 1;
+    }
+    const grid = canvas.createDiv({ cls: 'pulse-domain-grid' });
+
+    weeks.forEach(({ domain, perWeek }, index) => {
+      const name = side.createEl('button', { cls: 'pulse-domain-name', attr: { type: 'button', 'data-domain': domain.tag, 'aria-pressed': String(index === row && this.domainTimelineMode === 'domain') } });
+      name.style.setProperty('--domain-color', `var(--pulse-domain-${domain.color})`);
+      name.setAttr('aria-label', tr(`查看 #${domain.tag} 近 ${span} 周的全部笔记`, `Show every #${domain.tag} note edited in the last ${span} weeks`));
+      const hash = name.createSpan({ cls: 'pulse-domain-hash', text: '#' });
+      hash.setAttr('aria-hidden', 'true');
+      name.createSpan({ cls: 'pulse-domain-name-text', text: domain.tag });
+      name.addEventListener('click', () => { this.domainTimelineMode = 'domain'; this.domainTimelineRow = index; this.render(); });
+      axis.dates.forEach((date, i) => {
+        const notes = [...(perWeek.get(date) || [])];
+        const weekEnd = dateKey(new Date(new Date(`${date}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+        const button = grid.createEl('button', { cls: 'pulse-domain-week', attr: { type: 'button', 'data-domain': domain.tag, 'data-week': date, 'data-row': index, 'data-col': i, 'data-count': notes.length } });
+        button.style.gridColumn = String(i + 1);
+        button.style.gridRow = String(index + 1);
+        button.style.setProperty('--domain-color', `var(--pulse-domain-${domain.color})`);
+        const label = tr(`${domain.tag} · ${domainShortDate(date)}–${domainShortDate(weekEnd)} · ${notes.length ? `编辑 ${notes.length} 篇笔记` : '没有编辑记录'}`, `${domain.tag} · ${domainShortDate(date)}–${domainShortDate(weekEnd)} · ${notes.length ? `${notes.length} notes edited` : 'no edits'}`);
+        button.setAttr('aria-label', label);
+        button.setAttr('data-tooltip-position', 'top');
+        const picked = this.domainTimelineMode !== 'domain' && index === row && date === week;
+        button.setAttr('aria-pressed', String(picked));
+        button.tabIndex = picked ? 0 : -1;
+        if (date === todayWeek) {
+          button.setAttr('data-current', 'true');
+          button.style.setProperty('--domain-elapsed', `${(new Date(`${todayKey}T00:00:00`) - new Date(`${date}T00:00:00`) + PULSE_DAY_MS) / (7 * PULSE_DAY_MS) * 100}%`);
+        }
+        if (notes.length && date !== todayWeek) button.createSpan({ cls: 'pulse-domain-pill', attr: { 'aria-hidden': 'true' } });
+        else if (date === todayWeek && notes.length) button.createSpan({ cls: 'pulse-domain-pill is-current', attr: { 'aria-hidden': 'true' } });
+        button.addEventListener('click', () => { this.domainTimelineMode = 'week'; this.domainTimelineWeek = date; this.domainTimelineRow = index; this.render(); });
+        button.addEventListener('keydown', event => {
+          const moves = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
+          let targetRow = index, targetCol = i;
+          if (event.key === 'Home') targetCol = 0;
+          else if (event.key === 'End') targetCol = axis.dates.length - 1;
+          else if (moves[event.key]) { targetRow += moves[event.key][0]; targetCol += moves[event.key][1]; }
+          else return;
+          event.preventDefault();
+          targetRow = Math.max(0, Math.min(domains.length - 1, targetRow));
+          targetCol = Math.max(0, Math.min(axis.dates.length - 1, targetCol));
+          this.domainTimelineMode = 'week';
+          this.domainTimelineRow = targetRow;
+          this.domainTimelineWeek = axis.dates[targetCol];
+          this.render();
+          this.containerEl.querySelector(`.pulse-domain-week[data-row="${targetRow}"][data-col="${targetCol}"]`)?.focus({ preventScroll: true });
+        });
+      });
+    });
+    const caption = dialog.createDiv({ cls: 'pulse-domain-caption' });
+    caption.createSpan({ text: tr('每段一周 · 同一篇笔记一周只计一次', 'One week per segment · a note counts once per week') });
+    caption.createSpan({ cls: 'pulse-domain-today-key', text: tr('今天', 'Today') });
+    const reveal = () => { const cell = scroll.querySelector('.pulse-domain-week[aria-pressed="true"]'); if (cell) scroll.scrollLeft = Math.max(0, cell.offsetLeft - scroll.clientWidth / 2 + cell.offsetWidth / 2); };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(reveal); else reveal();
+
+    this.renderDomainWeekDetail(dialog, domains, weeks, week, axis, todayKey);
+  }
+
+  /** 笔记标题：先看 frontmatter.title，再取一级标题，最后用文件名。 */
+  domainNoteTitle(file) {
+    const cache = typeof this.app.metadataCache.getFileCache === 'function' ? this.app.metadataCache.getFileCache(file) : null;
+    const front = cache?.frontmatter?.title;
+    if (typeof front === 'string' && front.trim()) return front.trim();
+    const heading = cache?.headings?.find(item => item.level === 1) || cache?.headings?.[0];
+    if (typeof heading?.heading === 'string' && heading.heading.trim()) return heading.heading.trim();
+    return file.basename;
+  }
+
+  renderDomainWeekDetail(detail, domains, weeks, week, axis, todayKey) {
+    const row = Math.max(0, Math.min(domains.length - 1, this.domainTimelineRow ?? 0));
+    const domain = domains[row];
+    const entry = weeks[row] || { perWeek: new Map(), latest: new Map() };
+    const whole = this.domainTimelineMode === 'domain';
+    const notes = whole
+      ? [...new Set([...entry.perWeek.values()].flatMap(set => [...set]))]
+      : [...(entry.perWeek.get(week) || [])];
+    const weekEnd = dateKey(new Date(new Date(`${week}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+    const first = axis.dates[0];
+    const panel = detail.createDiv({ cls: 'pulse-domain-detail' });
+    panel.style.setProperty('--domain-color', `var(--pulse-domain-${domain.color})`);
+    const head = panel.createDiv({ cls: 'pulse-domain-detail-head' });
+    const title = head.createDiv({ cls: 'pulse-domain-detail-title' });
+    title.createSpan({ cls: 'pulse-domain-hash', text: '#' });
+    title.createSpan({ text: domain.tag });
+    const range = whole ? `${domainShortDate(first)}–${domainShortDate(todayKey)}` : `${domainShortDate(week)}–${domainShortDate(weekEnd)}`;
+    head.createSpan({ cls: 'pulse-domain-detail-meta', text: tr(`${range} · ${notes.length} 篇笔记`, `${range} · ${notes.length} notes`) });
+    if (!notes.length) { panel.createDiv({ cls: 'pulse-domain-none', text: whole ? tr('这段时间没有已记录的编辑。', 'No recorded edits in this range.') : tr('这周没有已记录的编辑。', 'No recorded edits this week.') }); return; }
+    const vaultFiles = new Map(this.app.vault.getMarkdownFiles().map(file => [file.path, file]));
+    const items = notes.map(path => {
+      const file = vaultFiles.get(path) || this.app.vault.getAbstractFileByPath(path);
+      if (!file) return null;
+      return { file, title: this.domainNoteTitle(file), folder: file.parent?.path && file.parent.path !== '/' ? file.parent.path.split('/').pop() : '', date: entry.latest.get(path) || week };
+    }).filter(Boolean).sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
+    const titles = new Map();
+    for (const item of items) titles.set(item.title, (titles.get(item.title) || 0) + 1);
+    const list = panel.createDiv({ cls: 'pulse-domain-notes' });
+    for (const item of items) {
+      const duplicate = titles.get(item.title) > 1 && item.folder;
+      const button = list.createEl('button', { cls: 'pulse-domain-note', attr: { type: 'button' } });
+      const doc = button.createSpan({ cls: 'pulse-domain-doc' });
+      doc.setAttr('aria-hidden', 'true');
+      button.createSpan({ cls: 'pulse-domain-note-title', text: duplicate ? `${item.folder}/${item.title}` : item.title });
+      button.createSpan({ cls: 'pulse-domain-note-path', text: whole ? domainShortDate(item.date) : duplicate ? item.folder : '' });
+      button.setAttr('aria-label', tr(`打开 ${item.file.path}`, `Open ${item.file.path}`));
+      button.addEventListener('click', () => this.app.workspace.getLeaf('tab').openFile(item.file));
+    }
   }
 
   renderDayDetailCard(parent) {
