@@ -9,13 +9,15 @@ function documentFixture() {
   const doc = { activeElement: null };
   function element(tag = 'div', options = {}) {
     const properties = new Map();
-    const el = { tag, ownerDocument: doc, parentElement: null, children: [], attrs: { ...(options.attr || {}) },
+    const el = { tag, ownerDocument: doc, parentElement: null, children: [], attrs: { class: options.cls || '', ...(options.attr || {}) },
       textContent: options.text || '', dataset: {}, handlers: {}, clientWidth: 600,
       style: { setProperty: (key, value) => properties.set(key, value), getPropertyValue: key => properties.get(key) || '' },
       setAttribute(key, value) { this.attrs[key] = String(value); if (key.startsWith('data-')) this.dataset[key.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = String(value); },
       getAttribute(key) { return this.attrs[key] ?? null; },
       setAttr(key, value) { this.setAttribute(key, value); },
       appendChild(child) { child.parentElement = this; this.children.push(child); return child; },
+      addClass(name) { this.attrs.class = [this.attrs.class, name].filter(Boolean).join(' '); },
+      empty() { this.children = []; },
       addEventListener(name, handler) { this.handlers[name] = handler; },
       focus() { doc.activeElement = this; },
     };
@@ -87,4 +89,55 @@ test('standalone analytics charts suppress root and day-target tooltips, retaini
   assert.equal(targets[0].getAttribute('tabindex'), '0');
   targets[0].handlers.keydown({ key: 'Enter', preventDefault() {} });
   assert.deepEqual(opened, ['2026-11-12']);
+});
+
+test('contribution stream preserves recorded totals, missing dates, zero scores and the bar view', () => {
+  const doc = documentFixture(), view = viewFixture(doc), parent = doc.createElement(), opened = [];
+  const dates = Array.from({ length: 6 }, (_, i) => `2026-11-${10 + i}`);
+  const record = (score, tasksCompleted = 0) => ({ contribution: { score, wordsAdded: 0, notesCreated: 0, meaningfulEdits: 0, tasksCompleted, linksCreated: 0 } });
+  const daily = Object.fromEntries([[0, record(4, 2)], [1, record(91, 2)], [3, record(0)], [4, record(6, 3)], [5, record(2, 1)]].map(([i, item]) => [dates[i], item]));
+  const scores = [4, 91, null, 0, null, 2];
+  const points = dates.map((date, i) => ({ date, status: i === 2 ? 'missing' : i === 4 ? 'excluded' : 'included', score: scores[i] }));
+  const data = { points, totals: { score: 97 } };
+  view.plugin = { store: { daily }, settings: { weightTaskCompleted: 2 } };
+  view.openAnalyticsDay = date => opened.push(date);
+  let table;
+  view.renderDataTable = (_card, _title, columns, rows) => { table = { columns, rows }; };
+  view.render = () => { parent.empty(); view.renderContributionChart(parent, data); };
+  view.render();
+  const find = cls => all(parent).filter(el => (el.attrs.class || '').split(' ').includes(cls));
+  assert.equal(find('pulse-contribution-band').length, 2, 'an unavailable interval must split the ribbon');
+  assert.equal(find('pulse-contribution-gap').length, 3, 'inconsistent total, missing day and excluded day are all gaps');
+  assert.equal(find('pulse-contribution-zero').length, 1, 'true zero is not a gap');
+  assert.equal(table.columns.length, 8, 'date, total and the six components');
+  assert.equal(table.rows[0][1], '4');
+  assert.equal(table.rows[0].slice(2).reduce((sum, value) => sum + Number(value), 0), 4);
+  assert.equal(table.rows[1][1], '91', 'an unavailable decomposition does not change the recorded score');
+  assert.equal(table.rows[1][2], '—');
+  assert.match(table.rows[2][1], /not recorded/i);
+  assert.match(table.rows[4][1], /out of scope/i);
+  const targets = all(parent).filter(el => el.attrs['data-analytics-date']);
+  targets.forEach(target => assert.doesNotThrow(() => nativeTooltip(target)));
+  targets[0].handlers.pointerenter();
+  const tip = find('pulse-contribution-tip')[0];
+  assert.equal(tip.hidden, false);
+  assert.ok(all(tip).some(node => node.textContent === '4 pts'));
+  targets[1].handlers.pointerenter();
+  assert.ok(all(tip).some(node => /breakdown unavailable/i.test(node.textContent)));
+  view.lastPointerType = 'touch';
+  targets[5].handlers.click();
+  assert.deepEqual(opened, []);
+  targets[5].handlers.click();
+  assert.deepEqual(opened, [dates[5]]);
+  targets[5].handlers.keydown({ key: 'ArrowLeft', preventDefault() {} });
+  assert.equal(doc.activeElement, targets[4]);
+  targets[4].handlers.keydown({ key: 'Enter', preventDefault() {} });
+  assert.deepEqual(opened, [dates[5], dates[4]]);
+  all(parent).find(el => el.tag === 'button' && el.textContent === 'Bars').handlers.click();
+  assert.equal(find('pulse-chart-bar').length, 3);
+  const gradient = all(parent).find(el => el.tag === 'linearGradient');
+  assert.deepEqual(gradient.children.map(el => el.tag), ['stop', 'stop']);
+  assert.equal(find('pulse-contribution-band').length, 0);
+  assert.equal(table.rows[1][1], '91');
+  assert.ok(all(parent).some(el => el.textContent === '97 pts'));
 });

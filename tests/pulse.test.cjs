@@ -1471,7 +1471,7 @@ test('replacing the license manager clock does not keep an expired license open'
 test('every local SVG draw helper accepts a parent, so gradients get their stops', ()=>{
  const source=fs.readFileSync(path.join(__dirname,'../main.js'),'utf8');
  const defs=[...source.matchAll(/const draw = \(([^)]*)\) =>/g)].map(m=>m[1]);
- assert.ok(defs.length>=2,'找到局部 draw 定义');
+ assert.ok(defs.length>=1,'找到共享的 draw 定义');
  for(const params of defs)assert.match(params,/into\s*=/,`draw(${params}) 缺少 into 参数：渐变的 stop 会挂到 svg 根上，柱子变成透明`);
 });
 

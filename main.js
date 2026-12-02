@@ -36,7 +36,7 @@ const PULSE_ZH = /^zh\b/i.test(PULSE_LANGUAGE);
 const PULSE_HANT = PULSE_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(PULSE_LANGUAGE);
 /* 繁体文案由简体文案转出来（OpenCC s2twp：台湾正体 + 台湾用语），表由 scripts/gen-hant.cjs 生成，只收源码里用到的字词。
    分两段按最长匹配替换：s 简→繁，t 台湾用语。插值进来的内容（文件名、标签）也会被转，只影响显示。 */
-const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"09f4416ec0918a3e","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
+const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"1040ae6d8fc5c41d","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|图表 圖表|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|平面 平面|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|样 樣|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
 let pulseHantStages = null;
 function pulseHant(text) {
   if (typeof text !== "string" || !/\p{Script=Han}/u.test(text)) return text;
@@ -740,6 +740,8 @@ crispPulseRegisterIcons();
 const DEFAULT_SETTINGS = {
   weekStartsOn: "sunday", // "sunday" | "monday"
   defaultMetric: "contribution", // "contribution" | "activity" | "words" | "notes" | "tasks" | "focus"
+  heatmapViewMode: "flat", // "flat" | "iso"
+  heatmapIsoStyle: "tint", // "tint" | "wireframe"
   sessionIdleTimeoutMinutes: 3,
   focusIdleTimeoutMinutes: 5,
   weightNoteCreated: 2, // 1.30.0: only counts notes that got a meaningful edit the day they were created
@@ -1899,11 +1901,16 @@ function validateAndRepairStore(store, defaultSettings = DEFAULT_SETTINGS) {
     store.settings.weightNoteCreatedLegacy = store.settings.weightNoteCreated;
     if (store.settings.weightNoteCreated === 5) store.settings.weightNoteCreated = defaultSettings.weightNoteCreated ?? 2;
   }
+  if (store.settings.heatmapViewMode === "iso-tint") {
+    store.settings.heatmapViewMode = "iso";
+    if (store.settings.heatmapIsoStyle === undefined) store.settings.heatmapIsoStyle = "tint";
+    repairedCount++;
+  }
   for (const [key, fallback] of Object.entries(defaultSettings)) {
     if (store.settings[key] === undefined) { store.settings[key] = Array.isArray(fallback) ? [...fallback] : fallback; repairedCount++; }
   }
   // 枚举型设置：值不在允许范围就回到默认，免得复盘页等直接报错
-  const enums = { dataQualityScope: ["reliable", "recorded_only", "all"], defaultDateRange: ["year", "90d", "30d", "7d", "ytd"], analyticsDays: [7, 30, 90], defaultMetric: ["contribution", "activity", "focus", "pomodoro", "words", "notes", "tasks"], weekStartsOn: ["sunday", "monday"], memoMode: ["auto", "general", "anks"], sceneStyle: PULSE_SCENE_IDS };
+  const enums = { dataQualityScope: ["reliable", "recorded_only", "all"], defaultDateRange: ["year", "90d", "30d", "7d", "ytd"], analyticsDays: [7, 30, 90], defaultMetric: ["contribution", "activity", "focus", "pomodoro", "words", "notes", "tasks"], heatmapViewMode: ["flat", "iso"], heatmapIsoStyle: ["tint", "wireframe"], weekStartsOn: ["sunday", "monday"], memoMode: ["auto", "general", "anks"], sceneStyle: PULSE_SCENE_IDS };
   for (const [key, allowed] of Object.entries(enums)) {
     if (key in defaultSettings && !allowed.includes(store.settings[key])) { store.settings[key] = defaultSettings[key]; repairedCount++; }
   }
@@ -5266,15 +5273,77 @@ function buildOverviewModel(daily, rangeKey, todayKey, includeRecord) {
 }
 
 /** 当日贡献分由哪些部分组成；零分项不画，各项相加等于总分。 */
+const DAY_SCORE_PARTS = [
+  { key: 'words', field: 'wordsTotalScore', label: tr('字数', 'Words'), color: 'purple' },
+  { key: 'notes', field: 'notesCreatedScore', label: tr('新建笔记', 'New notes'), color: 'rose' },
+  { key: 'edits', field: 'meaningfulEditsScore', label: tr('有效编辑', 'Edits'), color: 'blue' },
+  { key: 'tasks', field: 'tasksCompletedScore', label: tr('任务', 'Tasks'), color: 'teal' },
+  { key: 'links', field: 'linksCreatedScore', label: tr('内链', 'Links'), color: 'green' },
+  { key: 'focus', field: 'focusScore', label: tr('专注', 'Focus'), color: 'orange' }
+];
+
 function dayComposition(breakdown) {
-  return [
-    { key: "words", label: tr("字数", "Words"), value: breakdown.wordsTotalScore, color: "purple" },
-    { key: "notes", label: tr("新建笔记", "New notes"), value: breakdown.notesCreatedScore, color: "rose" },
-    { key: "edits", label: tr("有效编辑", "Edits"), value: breakdown.meaningfulEditsScore, color: "blue" },
-    { key: "tasks", label: tr("任务", "Tasks"), value: breakdown.tasksCompletedScore, color: "teal" },
-    { key: "links", label: tr("内链", "Links"), value: breakdown.linksCreatedScore, color: "green" },
-    { key: "focus", label: tr("专注", "Focus"), value: breakdown.focusScore, color: "orange" }
-  ].filter(part => part.value > 0);
+  return DAY_SCORE_PARTS.map(({ key, field, label, color }) => ({ key, label, color, value: breakdown[field] })).filter(part => part.value > 0);
+}
+
+// Keep the six hues tied to the same categories as the day strip. This fixed order
+// separates neighboring bands, including under protanopia and deuteranopia.
+const CONTRIBUTION_STREAM_PARTS = ['notes', 'words', 'tasks', 'focus', 'edits', 'links'].map(key => DAY_SCORE_PARTS.find(part => part.key === key));
+
+function contributionComposition(point, record, settings) {
+  if (point.status !== 'included' || point.score === null || !record?.contribution) return null;
+  const breakdown = getScoreBreakdown(record, settings);
+  const parts = CONTRIBUTION_STREAM_PARTS.map(part => breakdown[part.field]);
+  // Old totals with no matching decomposition remain visible in the bar view/table.
+  return parts.every(value => Number.isFinite(value) && value >= 0) && Math.abs(breakdown.totalScore - point.score) < 1e-6 ? parts : null;
+}
+
+// Monotone cubic controls for uniformly spaced samples. Interpolate each nonnegative
+// thickness before stacking: neighbors share a boundary and never cross between days.
+function contributionCurve(values) {
+  const slopes = values.slice(1).map((value, i) => value - values[i]);
+  const tangent = values.map((_, i) => {
+    if (i === 0) return slopes[0];
+    if (i === values.length - 1) return slopes.at(-1);
+    const a = slopes[i - 1], b = slopes[i];
+    return a * b > 0 ? 2 / (1 / a + 1 / b) : 0;
+  });
+  return slopes.map((_, i) => [values[i], values[i] + tangent[i] / 3, values[i + 1] - tangent[i + 1] / 3, values[i + 1]]);
+}
+
+function contributionStreams(points) {
+  const runs = [];
+  let run = null;
+  points.forEach((point, index) => {
+    if (!point.composition) { run = null; return; }
+    if (!run) { run = { index, points: [] }; runs.push(run); }
+    run.points.push(point);
+  });
+  return runs.map(({ index, points }) => {
+    // Weighted wiggle baseline, softened and centered in each contiguous run.
+    let offset = 0;
+    const centers = points.map((point, i) => {
+      if (i && point.score) {
+        let lowerChange = 0, weighted = 0;
+        point.composition.forEach((value, k) => {
+          const change = value - points[i - 1].composition[k];
+          weighted += (lowerChange + change / 2) * value;
+          lowerChange += change;
+        });
+        offset -= weighted / point.score;
+      }
+      return offset + point.score / 2;
+    });
+    const sorted = [...centers].sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)];
+    const base = centers.map((center, i) => (center - median) * .42 - points[i].score / 2);
+    const bounds = [contributionCurve(base)];
+    CONTRIBUTION_STREAM_PARTS.forEach((_, k) => {
+      const layer = contributionCurve(points.map(p => p.composition[k]));
+      bounds.push(bounds.at(-1).map((controls, i) => controls.map((value, j) => value + layer[i][j])));
+    });
+    return { index, points, base, bounds };
+  });
 }
 
 /** 当天 24 小时的活跃分钟；旧记录没有逐小时数据时返回 null。 */
@@ -5377,6 +5446,60 @@ const PACE_FIELDS = {
 // keeps its total; days without an included record add nothing and are counted separately, never invented.
 const ICON_MAP_ARROW_RIGHT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.98744 2.95325C2.67201 2.29971 3.75513 2.01313 4.80282 2.48035L21.3125 9.84285C23.229 10.6975 23.229 13.3032 21.3125 14.1579L4.80282 21.5204C3.75513 21.9876 2.67201 21.701 1.98744 21.0475C1.2971 20.3884 0.978305 19.3122 1.52928 18.2802L4.68131 12.3765L5.34291 12.7298L4.68131 12.3765C4.8086 12.1381 4.8086 11.8626 4.68131 11.6242L1.52928 5.72049C0.978304 4.68853 1.2971 3.6123 1.98744 2.95325ZM3.02323 4.03821C2.74905 4.29996 2.66253 4.65823 2.85249 5.01402L2.19088 5.36725L2.85249 5.01402L6.00452 10.9177C6.36753 11.5976 6.36753 12.4031 6.00452 13.083L2.85249 18.9867C2.66253 19.3425 2.74905 19.7008 3.02323 19.9625C3.30317 20.2298 3.74374 20.3503 4.19189 20.1504L20.7016 12.7879C21.4326 12.4619 21.4327 11.5388 20.7016 11.2128L4.19189 3.8503C3.74374 3.65045 3.30317 3.77096 3.02323 4.03821Z" fill="currentColor"></path></svg>';
 
+const ICON_HEATMAP_FLAT_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>';
+const ICON_HEATMAP_ISO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8 13.8 5v6L8 14.2 2.2 11V5Z"/><path d="M2.2 5 8 8.2 13.8 5M8 8.2v6"/></svg>';
+
+const ISO_VIEWBOX = { width: 888, height: 214 };
+let pulseIsoPatternSeq = 0;
+
+/** 立体热力图高度比例尺：按 95% 分位封顶并用平方根压缩，避免单日极值压扁普通活跃日。 */
+function isoHeightScale(positiveValues) {
+  const sorted = positiveValues.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
+  const p95 = sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * 0.95))] : 1;
+  const cap = Math.max(p95 * 1.15, 1);
+  return (value, level) => {
+    if (level <= 0 || !(value > 0)) return 0;
+    const t = Math.min(1, Math.sqrt(value / cap));
+    return Math.round((10 + 56 * t) * 10) / 10;
+  };
+}
+
+/** 单个日期格在等轴测画布上的底面与三面棱柱坐标（周轴向右微倾，星期轴向右上纵深延伸）。 */
+function isoCellPrism(w, d, h = 0) {
+  const k = 6 - d;
+  const x0 = 16 + w * 14.6 + k * 12.4;
+  const y0 = 114 + w * 1.45 - k * 5.8;
+  const r = (n) => Math.round(n * 10) / 10;
+  const L0 = [r(x0), r(y0)];
+  const F0 = [r(x0 + 12.4), r(y0 + 1.25)];
+  const B0 = [r(x0 + 10.4), r(y0 - 4.9)];
+  const R0 = [r(x0 + 22.8), r(y0 - 3.65)];
+  if (!(h > 0)) {
+    const points = [L0, B0, R0, F0];
+    const floor = points.map((p) => `${p[0]},${p[1]}`).join(" ");
+    return {
+      h: 0, x0: L0[0], fx: F0[0], fy: F0[1], xMin: L0[0], xMax: R0[0], points, floor,
+      contour: `M${L0[0]},${L0[1]} L${B0[0]},${B0[1]} L${R0[0]},${R0[1]} L${F0[0]},${F0[1]} Z`
+    };
+  }
+  const Lh = [L0[0], r(y0 - h)];
+  const Fh = [F0[0], r(F0[1] - h)];
+  const Bh = [B0[0], r(B0[1] - h)];
+  const Rh = [R0[0], r(R0[1] - h)];
+  const poly = (...list) => list.map((p) => `${p[0]},${p[1]}`).join(" ");
+  return {
+    h, x0: L0[0], fx: F0[0], fy: F0[1], xMin: L0[0], xMax: R0[0],
+    points: [L0, F0, B0, R0, Lh, Fh, Bh, Rh],
+    silhouette: poly(Lh, Bh, Rh, R0, F0, L0),
+    left: poly(Lh, Fh, F0, L0),
+    right: poly(Fh, Rh, R0, F0),
+    top: poly(Lh, Bh, Rh, Fh),
+    wireBack: `M${L0[0]},${L0[1]} L${B0[0]},${B0[1]} L${R0[0]},${R0[1]} M${B0[0]},${B0[1]} L${Bh[0]},${Bh[1]}`,
+    topContour: `M${Lh[0]},${Lh[1]} L${Bh[0]},${Bh[1]} L${Rh[0]},${Rh[1]} L${Fh[0]},${Fh[1]} Z`,
+    contour: `M${Lh[0]},${Lh[1]} L${Bh[0]},${Bh[1]} L${Rh[0]},${Rh[1]} L${R0[0]},${R0[1]} L${F0[0]},${F0[1]} L${L0[0]},${L0[1]} Z M${Lh[0]},${Lh[1]} L${Fh[0]},${Fh[1]} L${Rh[0]},${Rh[1]} M${Fh[0]},${Fh[1]} L${F0[0]},${F0[1]}`
+  };
+}
+
 function heatMetricValue(rec, metric) {
   if (!rec) return 0;
   switch (metric) {
@@ -5424,7 +5547,7 @@ function heatDayFolder(files) {
 }
 
 /** 热力图下方的一行摘要。未记录、不在数据范围的日子照实说，不写成 0 分。 */
-function heatDaySummary(date, rec, { inRange, included }) {
+function heatDaySummary(date, rec, { inRange, included, metric = 'contribution' }) {
   const month = Number(date.slice(5, 7)), day = Number(date.slice(8));
   const label = tr(`${month}月${day}日`, `${date.slice(5).replace("-", "/")}`);
   if (!rec || rec.quality === "none") return `${label} · ${tr("未记录", "Not recorded")}`;
@@ -5432,11 +5555,24 @@ function heatDaySummary(date, rec, { inRange, included }) {
   const number = (value) => Number(value).toLocaleString(PULSE_NUMBER_LOCALE, { maximumFractionDigits: 1 });
   const words = rec.contribution?.wordsAdded || 0, focusMinutes = rec.activity?.focusMinutes || 0;
   const folder = heatDayFolder(rec.files);
-  const parts = [label, tr(`贡献 ${number(rec.contribution?.score || 0)} 分`, `${number(rec.contribution?.score || 0)} pts`)];
-  if (words > 0) parts.push(tr(`新增 ${number(words)} 词`, `${number(words)} words`));
-  if (focusMinutes > 0) parts.push(tr(`专注 ${number(focusMinutes)} 分钟`, `${number(focusMinutes)} min focus`));
+  const value = number(heatMetricValue(rec, metric));
+  const score = number(rec.contribution?.score || 0);
+  const current = {
+    activity: () => tr(`交互 ${value} 分钟`, `${value} min active`),
+    focus: () => tr(`专注 ${value} 分钟`, `${value} min focus`),
+    pomodoro: () => tr(`完成 ${value} 个番茄`, `${value} pomodoros`),
+    words: () => tr(`新增 ${value} 词`, `${value} words`),
+    notes: () => tr(`新建 ${value} 篇笔记`, `${value} notes created`),
+    tasks: () => tr(`完成 ${value} 项任务`, `${value} tasks completed`),
+  }[metric];
+  const parts = [label];
+  if (current) parts.push(current());
+  parts.push(tr(`贡献 ${score} 分`, `${score} pts`));
+  if (words > 0 && metric !== 'words') parts.push(tr(`新增 ${number(words)} 词`, `${number(words)} words`));
+  if (focusMinutes > 0 && metric !== 'focus') parts.push(tr(`专注 ${number(focusMinutes)} 分钟`, `${number(focusMinutes)} min focus`));
   if (folder) parts.push(tr(`主要在 ${folder}`, `mostly in ${folder}`));
   if (rec.quality === "estimated") parts.push(tr("估算", "estimated"));
+  if (rec.quality === "mixed") parts.push(tr("含估算", "partly estimated"));
   if (!inRange) parts.push(tr("统计区间外", "outside the range"));
   return parts.join(" · ");
 }
@@ -8362,6 +8498,7 @@ class CrispPulseView extends ItemView {
     super(leaf);
     this.plugin = plugin;
     this.selectedMetric = plugin?.settings?.defaultMetric || "contribution";
+    this.heatmapViewMode = plugin?.settings?.heatmapViewMode === "iso" ? "iso" : "flat";
     this.selectedDate = getTodayKey();
     this.currentScope = plugin?.settings?.dataQualityScope || "reliable";
     this.currentDateRange = plugin?.settings?.defaultDateRange || "year";
@@ -8458,7 +8595,7 @@ class CrispPulseView extends ItemView {
     if (this.reviewComposing && container.contains(container.ownerDocument.activeElement)) return;
     this.intensityCache = new Map();
     const previousScroll = container?.scrollTop || 0;
-    const previousHorizontal = container.querySelector(".crisp-pulse-heatmap-scroll")?.scrollLeft || 0;
+    const previousHorizontal = container.querySelector(".crisp-pulse-heatmap-scroll")?.scrollLeft;
     const active = container.ownerDocument.activeElement;
     const formFocus = container.contains(active) && active.dataset?.reviewField
       ? { field: active.dataset.reviewField, start: active.selectionStart, end: active.selectionEnd, scroll: active.scrollTop } : null;
@@ -8510,13 +8647,7 @@ class CrispPulseView extends ItemView {
     }
     container.scrollTop = previousScroll;
     const heatmap = container.querySelector(".crisp-pulse-heatmap-scroll");
-    if (heatmap) {
-      if (previousHorizontal > 0) {
-        heatmap.scrollLeft = previousHorizontal;
-      } else {
-        heatmap.scrollLeft = heatmap.scrollWidth;
-      }
-    }
+    if (heatmap) heatmap.scrollLeft = previousHorizontal ?? heatmap.scrollWidth;
     if (formFocus) {
       const input = [...container.querySelectorAll('[data-review-field]')].find(el => el.dataset.reviewField === formFocus.field);
       input?.focus({ preventScroll: true });
@@ -8568,19 +8699,18 @@ class CrispPulseView extends ItemView {
     const scopeLabel = REVIEW_SCOPE_LABELS[this.currentScope];
     section.createDiv({ cls: 'crisp-pulse-analytics-coverage', text: tr(`${dates[0]} — ${dates.at(-1)} · ${scopeLabel} · 已纳入 ${data.recordedDays} / ${dates.length} 天，未记录的日期留空。`, `${dates[0]} — ${dates.at(-1)} · ${scopeLabel} · ${data.recordedDays} / ${dates.length} days included. Unrecorded days are left blank.`) });
     const configs = [
-      { title: tr('每日贡献', 'Daily contribution'), icon: 'bar-chart-3', description: tr('每天的贡献分，不代表知识质量。', 'Daily contribution scores; they do not reflect knowledge quality.'), type: 'bar', unit: tr('分', 'pts'), total: 'score', totalLabel: tr('区间贡献', 'Period contribution'), series: [{ key: 'score', label: tr('贡献得分', 'Contribution score'), color: 'blue' }] },
       { title: tr('写作变化', 'Writing changes'), icon: 'line-chart', description: tr('新增、删除、改写分开看，不相加。', 'Added, removed and rewritten, shown separately, not summed.'), type: 'line', unit: tr('词', 'words'), total: 'wordsAdded', totalLabel: tr('新增词数', 'Words added'), series: [{ key: 'wordsAdded', label: tr('新增', 'Added'), color: 'blue' }, { key: 'wordsRemoved', label: tr('删除', 'Removed'), color: 'orange' }, { key: 'rewrittenWords', label: tr('改写估算', 'Rewrites (est.)'), color: 'green' }] },
       { title: tr('时间投入', 'Time invested'), icon: 'clock', description: tr('交互按操作间隔估算，专注来自 Focus，两者可能重叠。', 'Active time is estimated from gaps between actions; focus comes from Focus. They may overlap.'), type: 'line', unit: tr('分钟', 'min'), total: 'activeMinutes', totalLabel: tr('交互活跃', 'Active time'), series: [{ key: 'activeMinutes', label: tr('交互活跃', 'Active time'), color: 'blue' }, { key: 'focusMinutes', label: tr('Focus 记录', 'Focus logged'), color: 'orange' }] }
     ];
     const include = (record, key) => this.plugin.recordMatchesScope(record, key, this.currentScope);
     this.renderAnalyticsPace(section, include);
-    this.renderAnalyticsChart(section, data, configs[0]);
+    this.renderContributionChart(section, data);
     this.renderAnalyticsRhythm(section, data);
-    this.renderAnalyticsChart(section, data, configs[1]);
+    this.renderAnalyticsChart(section, data, configs[0]);
     const pair = section.createDiv({ cls: 'crisp-pulse-analytics-pair' });
     this.renderAnalyticsWritingMix(pair, buildWritingMix(this.plugin.store.daily || {}, dates, include));
     this.renderAnalyticsFolders(pair, buildFolderShare(this.plugin.store.daily || {}, dates, include));
-    this.renderAnalyticsChart(section, data, configs[2]);
+    this.renderAnalyticsChart(section, data, configs[1]);
     this.renderAnalyticsHours(section, buildHourlyProfile(this.plugin.store.daily || {}, dates, include, { weekStartsOn: this.plugin.settings.weekStartsOn }));
   }
 
@@ -9440,7 +9570,71 @@ class CrispPulseView extends ItemView {
     }
   }
 
+  renderContributionChart(parent, data) {
+    const mode = this.contributionMode || 'stream';
+    const points = data.points.map(point => ({ ...point, composition: contributionComposition(point, this.plugin.store.daily?.[point.date], this.plugin.settings) }));
+    this.renderAnalyticsChart(parent, { ...data, points }, {
+      contribution: true, type: mode, total: 'score', totalLabel: tr('区间贡献', 'Period contribution'), unit: tr('分', 'pts'), icon: 'bar-chart-3',
+      title: mode === 'stream' ? tr('贡献分构成', 'Contribution breakdown') : tr('每日贡献', 'Daily contribution'),
+      description: mode === 'bar' ? tr('每天的贡献分，不代表知识质量。', 'Daily contribution scores; they do not reflect knowledge quality.') : undefined,
+      series: [{ key: 'score', label: tr('贡献得分', 'Contribution score'), color: 'blue' }]
+    });
+  }
+
+  drawContributionStream(draw, points, { x, width, left, right, top, bottom }) {
+    const runs = contributionStreams(points);
+    const extent = Math.max(1, ...runs.flatMap(run => run.bounds.flat(2).map(Math.abs).concat(run.base.flatMap((base, i) => [Math.abs(base), Math.abs(base + run.points[i].score)]))));
+    const scale = (bottom - top - 18) / (2 * extent);
+    const y = value => (top + bottom) / 2 + value * scale;
+    const px = value => Math.round(value * 100) / 100;
+    const hatch = `pulse-stream-gap-${Math.random().toString(36).slice(2, 8)}`;
+    const defs = draw('defs', {});
+    const pattern = draw('pattern', { id: hatch, width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, undefined, defs);
+    draw('path', { d: 'M0 0V5', class: 'pulse-contribution-hatch' }, undefined, pattern);
+    CONTRIBUTION_STREAM_PARTS.forEach((part, i) => {
+      const spacing = 3 + 2 * Math.floor(i / 2);
+      const texture = draw('pattern', { id: `${hatch}-${part.key}`, width: spacing, height: spacing, patternUnits: 'userSpaceOnUse', patternTransform: `rotate(${i % 2 ? 135 : 45})` }, undefined, defs);
+      draw('path', { d: `M0 0V${spacing}`, class: 'pulse-contribution-texture-ink' }, undefined, texture);
+    });
+    points.forEach((point, i) => {
+      if (!point.composition) draw('rect', { x: left + i * width, y: top, width, height: bottom - top, fill: `url(#${hatch})`, class: 'pulse-contribution-gap' });
+    });
+    const bands = [];
+    for (const run of runs) {
+      const { index, base, bounds } = run;
+      const length = run.points.length, half = width * .31;
+      const start = px(x(index) - half), end = px(x(index + length - 1) + half);
+      CONTRIBUTION_STREAM_PARTS.forEach((part, k) => {
+        if (!run.points.some(p => p.composition[k] > 0)) return;
+        const attr = { class: `pulse-contribution-band pulse-contribution-${part.key}`, 'data-part': part.key, style: `--pulse-band-texture:url(#${hatch}-${part.key})` };
+        if (length === 1) {
+          const low = base[0] + run.points[0].composition.slice(0, k).reduce((a, b) => a + b, 0);
+          const height = run.points[0].composition[k] * scale, gap = Math.min(.6, height * .2);
+          bands.push([part.key, draw('rect', { ...attr, x: start, y: y(low) + gap, width: end - start, height: height - 2 * gap })]);
+          return;
+        }
+        const low = bounds[k], high = bounds[k + 1];
+        const Y = (edge, i, j) => {
+          const gap = Math.min(.6, (high[i][j] - low[i][j]) * scale * .2);
+          return px(edge === low ? y(low[i][j]) + gap : y(high[i][j]) - gap);
+        };
+        const last = length - 2;
+        let d = `M${start},${Y(low, 0, 0)}H${px(x(index))}`;
+        for (let i = 0; i <= last; i++) d += `C${px(x(index + i + 1 / 3))},${Y(low, i, 1)} ${px(x(index + i + 2 / 3))},${Y(low, i, 2)} ${px(x(index + i + 1))},${Y(low, i, 3)}`;
+        d += `H${end}V${Y(high, last, 3)}H${px(x(index + length - 1))}`;
+        for (let i = last; i >= 0; i--) d += `C${px(x(index + i + 2 / 3))},${Y(high, i, 2)} ${px(x(index + i + 1 / 3))},${Y(high, i, 1)} ${px(x(index + i))},${Y(high, i, 0)}`;
+        bands.push([part.key, draw('path', { ...attr, d: `${d}H${start}Z` })]);
+      });
+      run.points.forEach((point, i) => {
+        if (point.score === 0) draw('line', { x1: x(index + i) - 2, x2: x(index + i) + 2, y1: y(base[i]), y2: y(base[i]), class: 'pulse-contribution-zero' });
+      });
+    }
+    draw('line', { x1: left, x2: right, y1: bottom, y2: bottom, class: 'pulse-chart-grid' });
+    return bands;
+  }
+
   renderAnalyticsChart(parent, data, config) {
+    const stream = config.type === 'stream';
     const card = this.analyticsSection(parent, config.title, config.description, config.icon);
     const summary = card.createDiv({ cls: 'crisp-pulse-analytics-summary' });
     const number = value => Number(value).toLocaleString(PULSE_NUMBER_LOCALE, { maximumFractionDigits: 1 });
@@ -9452,40 +9646,35 @@ class CrispPulseView extends ItemView {
       for (const series of config.series.filter(s => s.key !== config.total)) {
         details.createDiv({ text: `${series.label} ${number(data.totals[series.key])} ${config.unit}` });
       }
+    } else if (config.contribution) {
+      const modes = summary.createDiv({ cls: 'pulse-v2-seg pulse-contribution-mode', attr: { role: 'group', 'aria-label': tr('贡献图表类型', 'Contribution chart type') } });
+      for (const [mode, text] of [['stream', tr('流图', 'Stream')], ['bar', tr('柱状', 'Bars')]]) {
+        const button = modes.createEl('button', { text, attr: { type: 'button', 'aria-pressed': String(mode === config.type) } });
+        button.addEventListener('click', () => { if (mode !== config.type) { this.contributionMode = mode; this.armedDate = null; this.render(); } });
+      }
     }
     const hasValues = data.points.some(p => config.series.some(s => p[s.key] !== null));
     if (!hasValues) card.createDiv({ cls: 'crisp-pulse-analytics-empty', text: tr('所选范围暂无可用记录。开始记录后，曲线会从真实数据出现的位置绘制。', 'No usable records in the selected range. Once recording starts, the lines are drawn from where real data begins.') });
-    const scroll = card.createDiv({ cls: 'crisp-pulse-analytics-chart-scroll' });
-    const doc = card.ownerDocument;
-    const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.style.setProperty('--no-tooltip', 'true');
-    const chartWidth = Math.max(280, Math.min(960, card.clientWidth - 48));
-    svg.setAttribute('viewBox', `0 0 ${chartWidth} 270`);
-    svg.setAttribute('class', 'crisp-pulse-analytics-chart');
-    svg.setAttribute('role', 'group');
-    svg.setAttribute('aria-label', tr(`${config.title}，单位${config.unit}。左右方向键查看日期，Enter 打开日明细。`, `${config.title}, in ${config.unit}. Use the left and right arrow keys to move between days; press Enter to open day details.`));
-    scroll.appendChild(svg);
-    const draw = (tag, attributes, text, into = svg) => {
-      const node = doc.createElementNS('http://www.w3.org/2000/svg', tag);
-      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value));
-      if (text !== undefined) node.textContent = text;
-      into.appendChild(node);
-      return node;
-    };
+    const scroll = card.createDiv({ cls: stream ? 'pulse-contribution-plot' : 'crisp-pulse-analytics-chart-scroll' });
+    const chartWidth = stream ? Math.max(180, scroll.clientWidth || card.clientWidth - 48) : Math.max(280, Math.min(960, card.clientWidth - 48));
+    const height = stream ? (chartWidth < 430 ? 215 : 252) : 270;
+    const { svg, draw } = this.analyticsSvg(scroll, chartWidth, height, tr(`${config.title}，单位${config.unit}。左右方向键查看日期，Enter 打开日明细。`, `${config.title}, in ${config.unit}. Use the left and right arrow keys to move between days; press Enter to open day details.`));
     const { points } = data;
-    const left = 62, right = chartWidth - 22, top = 18, bottom = 222;
+    const left = stream ? 5 : 62, right = chartWidth - (stream ? 5 : 22), top = stream ? 8 : 18, bottom = stream ? height - 32 : 222;
     const width = (right - left) / points.length;
     const x = index => left + (index + 0.5) * width;
     const maxValue = Math.max(0, ...points.flatMap(p => config.series.map(s => p[s.key] ?? 0)));
     const scale = analyticsScale(maxValue);
     const y = value => bottom - value / scale.max * (bottom - top);
-    for (const tick of scale.ticks) {
+    if (!stream) for (const tick of scale.ticks) {
       draw('line', { x1: left, x2: right, y1: y(tick), y2: y(tick), class: 'pulse-chart-grid' });
       draw('text', { x: left - 13, y: y(tick) + 4, 'text-anchor': 'end', class: 'pulse-chart-axis' }, Number(tick.toPrecision(6)).toLocaleString(PULSE_NUMBER_LOCALE, { maximumFractionDigits: 6 }));
     }
-    const labelIndices = [...new Set([0, Math.floor((points.length - 1) / 2), points.length - 1])];
-    for (const i of labelIndices) draw('text', { x: x(i), y: 252, 'text-anchor': i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle', class: 'pulse-chart-axis' }, points[i].date.slice(5).replace('-', '/'));
-    for (const series of config.series) {
+    const tickCount = stream ? Math.min(points.length, chartWidth < 430 ? 4 : 6) : 3;
+    const labelIndices = [...new Set(Array.from({ length: tickCount }, (_, i) => Math.floor(i * (points.length - 1) / Math.max(1, tickCount - 1))))];
+    for (const i of labelIndices) draw('text', { x: stream && i === 0 ? left : stream && i === points.length - 1 ? right : x(i), y: stream ? bottom + 19 : 252, 'text-anchor': i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle', class: 'pulse-chart-axis' }, points[i].date.slice(5).replace('-', '/'));
+    const bands = stream ? this.drawContributionStream(draw, points, { x, width, left, right, top, bottom }) : [];
+    if (!stream) for (const series of config.series) {
       if (config.type === 'bar') {
         // 柱子：上圆下方、自上而下渐淡；虚线是有记录日均，最高一天标数值
         const gradientId = `pulse-bar-${series.key}-${Math.random().toString(36).slice(2, 8)}`;
@@ -9517,43 +9706,105 @@ class CrispPulseView extends ItemView {
         });
       }
     }
-    const marker = draw('line', { x1: left, x2: left, y1: top, y2: bottom, class: 'pulse-chart-cursor', visibility: 'hidden' });
-    const readout = card.createDiv({ cls: 'crisp-pulse-analytics-readout', text: tr('悬停查看每日数值，点击打开明细。', 'Hover to see daily values; click to open details.') });
+    const marker = draw('line', { x1: left, x2: left, y1: top, y2: bottom, class: stream ? 'pulse-contribution-cursor' : 'pulse-chart-cursor', visibility: 'hidden' });
+    const tip = stream ? scroll.createDiv({ cls: 'pulse-contribution-tip', attr: { 'aria-hidden': 'true' } }) : null;
+    if (tip) tip.hidden = true;
+    const readout = card.createDiv(stream ? { cls: 'pulse-contribution-announcement' } : { cls: 'crisp-pulse-analytics-readout', text: tr('悬停查看每日数值，点击打开明细。', 'Hover to see daily values; click to open details.') });
     readout.setAttr('aria-live', 'polite');
+    const gapLabel = point => point.status === 'missing' ? tr('未记录', 'not recorded') : point.status === 'excluded' ? tr('不在范围', 'out of scope') : tr('构成不可用', 'breakdown unavailable');
+    const scoreText = point => point.score == null ? '—' : `${number(point.score)} ${config.unit}`;
     const description = point => {
       if (point.status === 'missing') return `${point.date} · ${tr('未记录', 'not recorded')}`;
       if (point.status === 'excluded') return `${point.date} · ${tr('已被当前数据范围排除', 'excluded by the current data scope')}`;
       const quality = point.legacy ? tr('旧版未校验', 'legacy, unverified') : point.quality === 'estimated' ? tr('历史估算', 'historical estimate') : point.quality === 'mixed' ? tr('含估算', 'partly estimated') : tr('实际记录', 'recorded');
+      if (stream) return [point.date, quality, scoreText(point), ...(point.composition ? CONTRIBUTION_STREAM_PARTS.map((p, k) => `${p.label} ${number(point.composition[k])}`) : [gapLabel(point)])].join(' · ');
       return `${point.date} · ${quality} · ` + config.series.map(s => `${s.label} ${point[s.key] === null ? tr('未记录', 'not recorded') : number(point[s.key]) + ' ' + config.unit}`).join(' · ');
+    };
+    const hideTip = () => {
+      if (tip) tip.hidden = true;
+      marker.setAttribute('visibility', 'hidden');
     };
     const targets = [];
     points.forEach((point, index) => {
       const target = draw('rect', { x: left + index * width, y: top, width, height: bottom - top, class: 'pulse-chart-target', role: 'button', tabindex: index === points.length - 1 ? 0 : -1, 'aria-label': description(point) + tr('，打开日明细', ', open day details'), 'data-analytics-date': point.date });
       targets.push(target);
       const show = () => {
-        marker.setAttribute('x1', x(index)); marker.setAttribute('x2', x(index)); marker.setAttribute('visibility', 'visible');
+        const position = x(index);
+        marker.setAttribute('x1', position); marker.setAttribute('x2', position); marker.setAttribute('visibility', 'visible');
         readout.textContent = description(point);
+        if (!tip) return;
+        tip.hidden = false;
+        tip.style.setProperty('--pulse-tip-anchor', `${position / chartWidth * 100}%`);
+        tip.setAttr('data-side', position > chartWidth / 2 ? 'left' : 'right');
+        tip.empty();
+        const head = tip.createDiv({ cls: 'pulse-contribution-tip-head' });
+        head.createSpan({ text: point.date });
+        if (point.score !== null) head.createEl('strong', { text: scoreText(point) });
+        if (!point.composition) tip.createDiv({ text: gapLabel(point) });
+        else CONTRIBUTION_STREAM_PARTS.forEach((part, k) => {
+          const row = tip.createDiv({ cls: 'pulse-contribution-tip-row' });
+          row.createSpan({ cls: `pulse-contribution-swatch pulse-contribution-${part.key}` });
+          row.createSpan({ text: part.label });
+          row.createEl('strong', { text: number(point.composition[k]) });
+        });
       };
       target.addEventListener('pointerenter', show);
       target.addEventListener('focus', show);
-      const open = () => this.openAnalyticsDay(point.date);
+      const open = () => { this.armedDate = null; this.openAnalyticsDay(point.date); };
       target.addEventListener('click', () => this.activateDay(point.date, show));
       target.addEventListener('keydown', event => {
         if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); return; }
+        if (stream && event.key === 'Escape') { this.armedDate = null; hideTip(); return; }
         const next = event.key === 'ArrowLeft' ? index - 1 : event.key === 'ArrowRight' ? index + 1 : event.key === 'Home' ? 0 : event.key === 'End' ? points.length - 1 : null;
         if (next === null) return;
         event.preventDefault();
         if (targets[next]) { target.setAttribute('tabindex', '-1'); targets[next].setAttribute('tabindex', '0'); targets[next].focus(); }
       });
     });
-    const legend = card.createDiv({ cls: 'crisp-pulse-analytics-legend' });
-    for (const series of config.series) {
-      const item = legend.createSpan();
-      item.createSpan({ cls: `pulse-chart-dot pulse-chart-fill-${series.color}` });
-      item.createSpan({ text: series.label });
+    if (stream) {
+      svg.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') hideTip(); });
+      svg.addEventListener('focusout', event => { if (!svg.contains(event.relatedTarget) && !this.armedDate) hideTip(); });
+      const legend = card.createDiv({ cls: 'pulse-contribution-legend', attr: { role: 'group', 'aria-label': tr('贡献分项', 'Score components') } });
+      let locked = null;
+      const highlight = key => bands.forEach(([part, band]) => band.setAttribute('opacity', !key || part === key ? 1 : .18));
+      const buttons = CONTRIBUTION_STREAM_PARTS.map(part => {
+        const button = legend.createEl('button', { attr: { type: 'button', 'aria-pressed': 'false' } });
+        button.createSpan({ cls: `pulse-contribution-swatch pulse-contribution-${part.key}` });
+        button.createSpan({ text: part.label });
+        button.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') highlight(part.key); });
+        button.addEventListener('pointerleave', () => highlight(locked));
+        button.addEventListener('focus', () => highlight(part.key));
+        button.addEventListener('blur', () => highlight(locked));
+        button.addEventListener('click', () => {
+          locked = locked === part.key ? null : part.key;
+          highlight(locked);
+          buttons.forEach((item, i) => item.setAttr('aria-pressed', String(CONTRIBUTION_STREAM_PARTS[i].key === locked)));
+        });
+        return button;
+      });
+      if (points.some(point => !point.composition)) {
+        const gap = legend.createSpan({ cls: 'pulse-contribution-gap-key' });
+        gap.createSpan({ cls: 'pulse-contribution-gap-swatch' });
+        gap.createSpan({ text: points.some(p => p.status === 'included' && !p.composition) ? tr('无构成数据', 'No breakdown data') : tr('未纳入', 'Not included') });
+      }
+    } else {
+      const legend = card.createDiv({ cls: 'crisp-pulse-analytics-legend' });
+      for (const series of config.series) {
+        const item = legend.createSpan();
+        item.createSpan({ cls: `pulse-chart-dot pulse-chart-fill-${series.color}` });
+        item.createSpan({ text: series.label });
+      }
     }
-    this.renderDataTable(card, config.title, [tr('日期', 'Date'), ...config.series.map(series => tr(`${series.label}（${config.unit}）`, `${series.label} (${config.unit})`))],
-      points.map(point => [point.date, ...config.series.map(series => point.status !== 'included' ? (point.status === 'missing' ? tr('未记录', 'not recorded') : tr('不在范围', 'out of scope')) : point[series.key] === null ? '—' : number(point[series.key]))]));
+    const column = label => tr(`${label}（${config.unit}）`, `${label} (${config.unit})`);
+    if (config.contribution) {
+      this.renderDataTable(card, tr('每日贡献分', 'Daily contribution scores'),
+        [tr('日期', 'Date'), column(tr('总分', 'Total')), ...CONTRIBUTION_STREAM_PARTS.map(part => column(part.label))],
+        points.map(point => [point.date, point.status !== 'included' ? gapLabel(point) : point.score === null ? '—' : number(point.score),
+          ...CONTRIBUTION_STREAM_PARTS.map((_, k) => point.composition ? number(point.composition[k]) : '—')]));
+    } else {
+      this.renderDataTable(card, config.title, [tr('日期', 'Date'), ...config.series.map(series => column(series.label))],
+        points.map(point => [point.date, ...config.series.map(series => point.status !== 'included' ? gapLabel(point) : point[series.key] === null ? '—' : number(point[series.key]))]));
+    }
   }
 
   // 需要激活的标签页在未激活时显示锁定说明。返回 true 表示已渲染锁定面板。
@@ -10262,7 +10513,8 @@ class CrispPulseView extends ItemView {
     if (!entitled) this.selectedMetric = 'contribution';
     const metricLabel = this.getMetricLabel(this.selectedMetric);
     const heat = this.trayCard(wrapper, { icon: 'calendar-days', title: tr('年度知识活跃脉冲', 'Yearly activity'), pill: `${rangeLabel} · ${heatMetricSummary(this.plugin.store.daily || {}, filterDatesByRange(Object.keys(this.plugin.store.daily || {}), this.currentDateRange, new Date()), (record, key) => this.plugin.recordMatchesScope(record, key, this.currentScope), this.selectedMetric)}`, pillMuted: true, cls: 'pulse-v2-heat' });
-    const seg = heat.createDiv({ cls: 'pulse-v2-seg' });
+    const controls = heat.createDiv({ cls: 'pulse-heat-controls' });
+    const seg = controls.createDiv({ cls: 'pulse-v2-seg' });
     seg.setAttr('role', 'tablist');
     // 「番茄」只在装了带番茄钟的 Crisp Focus、或者已经有番茄记录时出现
     const hasPomodoro = !!this.pomodoroFocus() || Object.values(this.plugin.store.daily || {}).some((r) => dayPomodoros(r).done > 0);
@@ -10273,6 +10525,20 @@ class CrispPulseView extends ItemView {
       const open = m[0] === 'contribution' || entitled;
       if (!open) { b.addClass('is-locked'); b.setAttr('title', tr('需要激活', 'Requires activation')); }
       b.addEventListener('click', () => { if (!open && !pulseRequire(this.plugin, 'heatmapMetrics')) return; this.selectedMetric = m[0]; this.heatLevelFilter = null; this.rememberChoice('defaultMetric', m[0]); this.render(); });
+    }
+    const modeSeg = controls.createDiv({ cls: 'pulse-v2-seg pulse-heat-mode-seg', attr: { role: 'tablist', 'aria-label': tr('热力图视图', 'Heatmap view') } });
+    for (const [mode, label, svg] of [
+      ['flat', tr('平面热力图', 'Flat heatmap'), ICON_HEATMAP_FLAT_SVG],
+      ['iso', tr('立体热力图', '3D heatmap'), ICON_HEATMAP_ISO_SVG]
+    ]) {
+      const btn = modeSeg.createEl('button', { cls: 'pulse-heat-mode-btn', attr: { type: 'button', role: 'tab', 'aria-label': label, 'aria-selected': String(this.heatmapViewMode === mode), 'data-tooltip-position': 'top' } });
+      btn.innerHTML = svg;
+      btn.addEventListener('click', () => {
+        if (this.heatmapViewMode === mode) return;
+        this.heatmapViewMode = mode;
+        this.rememberChoice('heatmapViewMode', mode);
+        this.render();
+      });
     }
     this.renderHeatmapCard(heat);
     // 热力图是看板的主角放在上面；番茄是今天的行动入口，紧跟其后
@@ -10768,98 +11034,253 @@ class CrispPulseView extends ItemView {
 
     // 第一列总会标起始月份；下个月不到 3 列就开始时两个标签会挤在一起，去掉第一个
     if (monthLabels.length > 1 && monthLabels[1].weekIndex - monthLabels[0].weekIndex < 3) monthLabels.shift();
-    const monthsRow = gridWrap.createDiv({ cls: "crisp-pulse-months-row" });
-    for (const ml of monthLabels) {
-      // 只有贴着最右两列的标签才右对齐防溢出，其余与该月第一周的左边对齐
-      const lbl = monthsRow.createDiv({ cls: `crisp-pulse-month-label${ml.weekIndex >= totalWeeks - 2 ? " is-edge" : ""}`, text: ml.monthName });
-      lbl.style.gridColumn = String(ml.weekIndex + 1);
-    }
 
-    const body = gridWrap.createDiv({ cls: "crisp-pulse-heatmap-body" });
+    const isIso = this.heatmapViewMode === "iso";
+    const useTint = this.plugin.settings?.heatmapIsoStyle !== "wireframe";
+    if (isIso) gridWrap.classList.add("crisp-pulse-iso-wrap");
 
-    const weekdaysCol = body.createDiv({ cls: "crisp-pulse-weekdays-col" });
-    if (weekStartsOnMonday) {
-      weekdaysCol.createDiv({ text: tr("一", "Mon") });
-      weekdaysCol.createDiv({ text: tr("三", "Wed") });
-      weekdaysCol.createDiv({ text: tr("五", "Fri") });
-      weekdaysCol.createDiv({ text: tr("日", "Sun") });
-    } else {
-      weekdaysCol.createDiv({ text: tr("日", "Sun") });
-      weekdaysCol.createDiv({ text: tr("二", "Tue") });
-      weekdaysCol.createDiv({ text: tr("四", "Thu") });
-      weekdaysCol.createDiv({ text: tr("六", "Sat") });
-    }
-
-    const weeksGrid = body.createDiv({ cls: "crisp-pulse-weeks-grid" });
-
-    for (let w = 0; w < weeks.length; w++) {
-      const week = weeks[w];
-      const colEl = weeksGrid.createDiv({ cls: "crisp-pulse-week-col" });
-      for (let d = 0; d < week.length; d++) {
-        const day = week[d];
-        const cell = colEl.createDiv({ cls: "crisp-pulse-cell" });
-
-        if (day.isFuture) {
-          cell.style.visibility = "hidden";
-          continue;
-        }
-
-        const info = intensityMap.get(day.dateKey) || { level: 0, value: 0, percentile: 0 };
-        const record = this.plugin.store.daily[day.dateKey];
-        const isEstimated = record && record.quality === "estimated";
-
-        cell.dataset.level = String(info.level);
-        const inRange = visibleDates.has(day.dateKey);
-        cell.dataset.inRange = String(inRange);
-        if (!inRange) cell.classList.add("is-outside-range");
-        if (isEstimated) cell.classList.add("is-estimated");
-        if (day.isToday) cell.classList.add("is-today");
-        if (day.dateKey === this.selectedDate) cell.classList.add("is-selected");
-
-        cell.tabIndex = day.dateKey === this.selectedDate ? 0 : -1;
-        cell.setAttr("role", "button");
-        cell.dataset.date = day.dateKey;
-        cell.dataset.week = String(w);
-        cell.dataset.day = String(d);
-
-        const tooltip = `${formatDateDisplay(day.dateKey)}${inRange ? "" : tr("（统计区间外，仅供参考）", " (outside the selected range, for reference)")}\n${this.getMetricLabel(this.selectedMetric)}: ${formatPulseMinutes(info.value)} ${info.level > 0 ? tr(`(${info.percentile}分位)`, `(${info.percentile}th percentile)`) : ""}${isEstimated ? tr(" [估算数据]", " [estimated]") : ""}`;
-        cell.setAttr("aria-label", tooltip);
-
-        const selectCell = () => {
-          this.selectedDate = day.dateKey;
-          this.render();
-          const target = this.containerEl.children[1].querySelector(`[data-date="${day.dateKey}"]`);
-          if (target) target.focus({ preventScroll: true });
-        };
-
-        cell.addEventListener("click", selectCell);
-        cell.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCell(); return; }
-          const move = heatMoveTarget(event.key, w, d);
-          if (!move) return;
-          event.preventDefault();
-          const cells = weeksGrid.querySelectorAll("[data-date]");
-          const nextEl = move.edge ? cells[move.edge === "first" ? 0 : cells.length - 1] : gridWrap.querySelector(`[data-week="${move.week}"][data-day="${move.day}"]`);
-          if (nextEl && nextEl.style.visibility !== "hidden") {
+    const bindCellEvents = (cell, day, w, d, weeksGridEl) => {
+      const selectCell = () => {
+        this.selectedDate = day.dateKey;
+        this.render();
+        const target = this.containerEl.children[1]?.querySelector?.(`[data-date="${day.dateKey}"]`);
+        if (target) target.focus({ preventScroll: true });
+      };
+      cell.addEventListener("click", selectCell);
+      cell.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectCell(); return; }
+        const move = heatMoveTarget(event.key, w, d);
+        if (!move) return;
+        event.preventDefault();
+        const cells = weeksGridEl.querySelectorAll("[data-date]");
+        const nextEl = move.edge ? cells[move.edge === "first" ? 0 : cells.length - 1] : gridWrap.querySelector(`[data-week="${move.week}"][data-day="${move.day}"]`);
+        if (nextEl && nextEl.style.visibility !== "hidden") {
+          if (cell.setAttribute) {
+            cell.setAttribute("tabindex", "-1");
+            nextEl.setAttribute("tabindex", "0");
+          } else {
             cell.tabIndex = -1;
             nextEl.tabIndex = 0;
-            nextEl.focus();
           }
-        });
+          nextEl.focus();
+        }
+      });
+    };
+
+    let weeksGrid;
+    let updateIsoHover = null;
+
+    if (isIso) {
+      const doc = gridWrap.ownerDocument;
+      const svgNs = "http://www.w3.org/2000/svg";
+      const svg = doc.createElementNS(svgNs, "svg");
+      svg.setAttribute("viewBox", `0 0 ${ISO_VIEWBOX.width} ${ISO_VIEWBOX.height}`);
+      svg.setAttribute("class", "crisp-pulse-iso-svg");
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", tr(`年度知识活跃脉冲立体热力图 (${this.getMetricLabel(this.selectedMetric)})`, `3D yearly activity heatmap (${this.getMetricLabel(this.selectedMetric)})`));
+      // Obsidian 的原生 [aria-label] 气泡会调 HTMLElement.isShown，SVG 元素需跳过并走底栏读数
+      svg.style.setProperty("--no-tooltip", "true");
+      gridWrap.appendChild(svg);
+      const draw = (tag, attrs = {}, text, into = svg) => {
+        const el = doc.createElementNS(svgNs, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+        if (text !== undefined) el.textContent = text;
+        if (into) into.appendChild(el);
+        return el;
+      };
+
+      const hatchId = `crisp-pulse-iso-hatch-${++pulseIsoPatternSeq}`;
+      const defs = draw("defs");
+      const pattern = draw("pattern", { id: hatchId, width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" }, undefined, defs);
+      draw("rect", { width: 5, height: 5, class: "pulse-iso-hatch-bg" }, undefined, pattern);
+      draw("line", { x1: 0, y1: 0, x2: 0, y2: 5, class: "pulse-iso-hatch-line" }, undefined, pattern);
+
+      const gridValues = [];
+      for (const week of weeks) {
+        for (const day of week) {
+          if (day.isFuture) continue;
+          const info = intensityMap.get(day.dateKey);
+          if (info && info.level > 0 && info.value > 0) gridValues.push(info.value);
+        }
+      }
+      const heightOf = isoHeightScale(gridValues);
+      const geomByDate = new Map();
+
+      weeksGrid = draw("g", { class: "crisp-pulse-weeks-grid" });
+      for (let w = 0; w < weeks.length; w++) {
+        const week = weeks[w];
+        const colEl = draw("g", { class: "crisp-pulse-week-col" }, undefined, weeksGrid);
+        for (let d = 0; d < week.length; d++) {
+          const day = week[d];
+          if (day.isFuture) {
+            const emptyGeom = isoCellPrism(w, d, 0);
+            draw("polygon", { class: "pulse-iso-floor is-future", points: emptyGeom.floor, "aria-hidden": "true" }, undefined, colEl);
+            continue;
+          }
+          const info = intensityMap.get(day.dateKey) || { level: 0, value: 0, percentile: 0 };
+          const record = this.plugin.store.daily[day.dateKey];
+          const isEstimated = Boolean(record && (record.quality === "estimated" || record.quality === "mixed"));
+          const inRange = visibleDates.has(day.dateKey);
+          const h = heightOf(info.value, info.level);
+          const isMutedPrism = h > 0 && (!inRange || isEstimated);
+          const isWireframe = isMutedPrism && !useTint;
+          const isTinted = isMutedPrism && useTint;
+          const geom = isoCellPrism(w, d, h);
+          geomByDate.set(day.dateKey, geom);
+
+          const classes = ["crisp-pulse-cell"];
+          if (!inRange) classes.push("is-outside-range");
+          if (isEstimated) classes.push("is-estimated");
+          if (isWireframe) classes.push("is-wireframe");
+          if (isTinted) classes.push("is-tinted");
+          if (day.isToday) classes.push("is-today");
+          if (day.dateKey === this.selectedDate) classes.push("is-selected");
+
+          const tooltip = `${formatDateDisplay(day.dateKey)}${inRange ? "" : tr("（统计区间外，仅供参考）", " (outside the selected range, for reference)")}\n${this.getMetricLabel(this.selectedMetric)}: ${formatPulseMinutes(info.value)} ${info.level > 0 ? tr(`(${info.percentile}分位)`, `(${info.percentile}th percentile)`) : ""}${isEstimated ? tr(" [估算数据]", " [estimated]") : ""}`;
+          const cell = draw("g", {
+            class: classes.join(" "),
+            role: "button",
+            tabindex: day.dateKey === this.selectedDate ? 0 : -1,
+            "aria-label": tooltip,
+            "data-level": info.level,
+            "data-in-range": inRange,
+            "data-date": day.dateKey,
+            "data-week": w,
+            "data-day": d
+          }, undefined, colEl);
+
+          if (h === 0) {
+            draw("polygon", { class: "pulse-iso-floor", points: geom.floor }, undefined, cell);
+          } else if (isWireframe) {
+            draw("path", { class: "pulse-iso-wire-back", d: geom.wireBack }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-left", fill: `url(#${hatchId})`, points: geom.left }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-right", fill: `url(#${hatchId})`, points: geom.right }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-top", fill: `url(#${hatchId})`, points: geom.top }, undefined, cell);
+          } else if (isTinted) {
+            draw("polygon", { class: "pulse-iso-tint-body", points: geom.silhouette }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-top", points: geom.top }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-right", points: geom.right }, undefined, cell);
+          } else {
+            draw("polygon", { class: "pulse-iso-face pulse-iso-left", points: geom.left }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-right", points: geom.right }, undefined, cell);
+            draw("polygon", { class: "pulse-iso-face pulse-iso-top", points: geom.top }, undefined, cell);
+          }
+
+          bindCellEvents(cell, day, w, d, weeksGrid);
+        }
+      }
+
+      const monthsGroup = draw("g", { class: "crisp-pulse-months-row", "aria-hidden": "true" });
+      for (const ml of monthLabels) {
+        const edge = ml.weekIndex >= totalWeeks - 2;
+        const frontTile = isoCellPrism(ml.weekIndex, 6, 0);
+        draw("text", {
+          class: `crisp-pulse-month-label${edge ? " is-edge" : ""}`,
+          x: edge ? frontTile.fx : frontTile.x0,
+          y: Math.round((frontTile.fy + 14) * 10) / 10,
+          "text-anchor": edge ? "end" : "start"
+        }, ml.monthName, monthsGroup);
+      }
+
+      // 顶层轮廓：即使某天被前排高柱遮住，选中、今日与悬停轮廓也能透出完整棱柱位置
+      const overlay = draw("g", { class: "pulse-iso-overlay", "aria-hidden": "true" });
+      const todayGeom = geomByDate.get(todayStr);
+      if (todayGeom && todayStr !== this.selectedDate) {
+        draw("path", { class: "pulse-iso-ring is-today", d: todayGeom.h > 0 ? todayGeom.topContour : todayGeom.contour }, undefined, overlay);
+      }
+      const selectedGeom = geomByDate.get(this.selectedDate);
+      if (selectedGeom) {
+        draw("path", { class: `pulse-iso-ring is-selected${this.selectedDate === todayStr ? " is-today" : ""}`, d: selectedGeom.contour }, undefined, overlay);
+      }
+      const hoverRing = draw("path", { class: "pulse-iso-ring is-hover", d: "" }, undefined, overlay);
+      updateIsoHover = (date) => {
+        const g = date && date !== this.selectedDate ? geomByDate.get(date) : null;
+        hoverRing.setAttribute("d", g ? g.contour : "");
+      };
+    } else {
+      const monthsRow = gridWrap.createDiv({ cls: "crisp-pulse-months-row" });
+      for (const ml of monthLabels) {
+        // 只有贴着最右两列的标签才右对齐防溢出，其余与该月第一周的左边对齐
+        const lbl = monthsRow.createDiv({ cls: `crisp-pulse-month-label${ml.weekIndex >= totalWeeks - 2 ? " is-edge" : ""}`, text: ml.monthName });
+        lbl.style.gridColumn = String(ml.weekIndex + 1);
+      }
+
+      const body = gridWrap.createDiv({ cls: "crisp-pulse-heatmap-body" });
+
+      const weekdaysCol = body.createDiv({ cls: "crisp-pulse-weekdays-col" });
+      if (weekStartsOnMonday) {
+        weekdaysCol.createDiv({ text: tr("一", "Mon") });
+        weekdaysCol.createDiv({ text: tr("三", "Wed") });
+        weekdaysCol.createDiv({ text: tr("五", "Fri") });
+        weekdaysCol.createDiv({ text: tr("日", "Sun") });
+      } else {
+        weekdaysCol.createDiv({ text: tr("日", "Sun") });
+        weekdaysCol.createDiv({ text: tr("二", "Tue") });
+        weekdaysCol.createDiv({ text: tr("四", "Thu") });
+        weekdaysCol.createDiv({ text: tr("六", "Sat") });
+      }
+
+      weeksGrid = body.createDiv({ cls: "crisp-pulse-weeks-grid" });
+
+      for (let w = 0; w < weeks.length; w++) {
+        const week = weeks[w];
+        const colEl = weeksGrid.createDiv({ cls: "crisp-pulse-week-col" });
+        for (let d = 0; d < week.length; d++) {
+          const day = week[d];
+          const cell = colEl.createDiv({ cls: "crisp-pulse-cell" });
+
+          if (day.isFuture) {
+            cell.style.visibility = "hidden";
+            continue;
+          }
+
+          const info = intensityMap.get(day.dateKey) || { level: 0, value: 0, percentile: 0 };
+          const record = this.plugin.store.daily[day.dateKey];
+          const isEstimated = record && record.quality === "estimated";
+
+          cell.dataset.level = String(info.level);
+          const inRange = visibleDates.has(day.dateKey);
+          cell.dataset.inRange = String(inRange);
+          if (!inRange) cell.classList.add("is-outside-range");
+          if (isEstimated) cell.classList.add("is-estimated");
+          if (day.isToday) cell.classList.add("is-today");
+          if (day.dateKey === this.selectedDate) cell.classList.add("is-selected");
+
+          cell.tabIndex = day.dateKey === this.selectedDate ? 0 : -1;
+          cell.setAttr("role", "button");
+          cell.dataset.date = day.dateKey;
+          cell.dataset.week = String(w);
+          cell.dataset.day = String(d);
+
+          const tooltip = `${formatDateDisplay(day.dateKey)}${inRange ? "" : tr("（统计区间外，仅供参考）", " (outside the selected range, for reference)")}\n${this.getMetricLabel(this.selectedMetric)}: ${formatPulseMinutes(info.value)} ${info.level > 0 ? tr(`(${info.percentile}分位)`, `(${info.percentile}th percentile)`) : ""}${isEstimated ? tr(" [估算数据]", " [estimated]") : ""}`;
+          cell.setAttr("aria-label", tooltip);
+
+          bindCellEvents(cell, day, w, d, weeksGrid);
+        }
       }
     }
 
     const footer = card.createDiv({ cls: "crisp-pulse-heatmap-footer" });
     const rangeLabel = PULSE_RANGE_LABELS[this.currentDateRange] || PULSE_RANGE_LABELS.year;
     const readout = footer.createDiv({ cls: "crisp-pulse-heat-readout", attr: { "aria-live": "polite" } });
-    const describeDay = (date) => heatDaySummary(date, this.plugin.store.daily[date], { inRange: visibleDates.has(date), included: !!this.plugin.store.daily[date] && this.plugin.recordMatchesScope(this.plugin.store.daily[date], date, this.currentScope) });
+    const describeDay = (date) => heatDaySummary(date, this.plugin.store.daily[date], { inRange: visibleDates.has(date), included: !!this.plugin.store.daily[date] && this.plugin.recordMatchesScope(this.plugin.store.daily[date], date, this.currentScope), metric: this.selectedMetric });
     const showDay = (date) => { readout.textContent = describeDay(date); };
     showDay(this.selectedDate);
     const dayAt = (event) => event.target?.closest?.("[data-date]")?.dataset.date;
-    weeksGrid.addEventListener("mouseover", (event) => { const date = dayAt(event); if (date) showDay(date); });
-    weeksGrid.addEventListener("focusin", (event) => { const date = dayAt(event); if (date) showDay(date); });
-    weeksGrid.addEventListener("mouseleave", () => showDay(this.selectedDate));
-    if (this.heatLevelFilter !== null && this.heatLevelFilter !== undefined) weeksGrid.dataset.filterLevel = String(this.heatLevelFilter);
+    weeksGrid.addEventListener("mouseover", (event) => { const date = dayAt(event); if (date) { showDay(date); updateIsoHover?.(date); } });
+    weeksGrid.addEventListener("focusin", (event) => { const date = dayAt(event); if (date) { showDay(date); updateIsoHover?.(date); } });
+    weeksGrid.addEventListener("mouseleave", () => { showDay(this.selectedDate); updateIsoHover?.(null); });
+    const setFilterAttr = (level) => {
+      if (level === null || level === undefined) {
+        if (weeksGrid.removeAttribute) weeksGrid.removeAttribute("data-filter-level");
+        else delete weeksGrid.dataset.filterLevel;
+      } else if (weeksGrid.setAttribute) {
+        weeksGrid.setAttribute("data-filter-level", String(level));
+      } else {
+        weeksGrid.dataset.filterLevel = String(level);
+      }
+    };
+    if (this.heatLevelFilter !== null && this.heatLevelFilter !== undefined) setFilterAttr(this.heatLevelFilter);
 
     const legend = footer.createDiv({ cls: "crisp-pulse-legend", attr: { "aria-label": tr(`完整 53 周 · 统计：${rangeLabel} · 区间外淡化 · 范围: ${REVIEW_SCOPE_LABELS[this.currentScope] || REVIEW_SCOPE_LABELS.all} · 强度基于个人近期分位数`, `Full 53 weeks · stats: ${rangeLabel} · days outside are faded · scope: ${REVIEW_SCOPE_LABELS[this.currentScope] || REVIEW_SCOPE_LABELS.all} · intensity by your recent percentiles`), "data-tooltip-position": "top" } });
     legend.createSpan({ text: tr("少 ", "Less ") });
@@ -10872,8 +11293,7 @@ class CrispPulseView extends ItemView {
       // 只切网格上的标记，不重绘看板，当前焦点和滚动位置都不动
       legCell.addEventListener("click", () => {
         this.heatLevelFilter = this.heatLevelFilter === l ? null : l;
-        if (this.heatLevelFilter === null) delete weeksGrid.dataset.filterLevel;
-        else weeksGrid.dataset.filterLevel = String(l);
+        setFilterAttr(this.heatLevelFilter);
         swatches.forEach((swatch, level) => swatch.setAttr("aria-pressed", String(this.heatLevelFilter === level)));
       });
     }
@@ -16140,6 +16560,19 @@ class CrispPulseSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl)
+      .setName(tr("立体热力图区间外与估算样式", "3D out-of-range & estimated style"))
+      .addDropdown((drop) =>
+        drop
+          .addOption("tint", tr("半透明色块", "Translucent blocks"))
+          .addOption("wireframe", tr("线框斜纹", "Wireframe hatch"))
+          .setValue(this.plugin.settings.heatmapIsoStyle === "wireframe" ? "wireframe" : "tint")
+          .onChange(async (val) => {
+            this.plugin.settings.heatmapIsoStyle = val;
+            await this.plugin.saveSettings();
+          })
+      );
+
+    new Setting(containerEl)
       .setName(tr("会话空闲超时 (分钟)", "Session idle timeout (minutes)"))
       .addSlider((slider) =>
         slider
@@ -16386,7 +16819,7 @@ module.exports.ICON_BLOCKS_WAVE_REGISTERED_SVG = ICON_BLOCKS_WAVE_REGISTERED_SVG
 module.exports.CRISP_PULSE_ICON_ID = CRISP_PULSE_ICON_ID;
 module.exports.CrispPulseView = CrispPulseView;
 module.exports.focusNoteHelpers = { pushFocusEdit, pickFocusNote, migrateFocusPaths };
-module.exports.dashboardHelpers = { activeDayShare, paceReading, heatDayFolder, heatDaySummary, heatMetricSummary, heatMoveTarget, buildFocusTrace, buildMonthPace, countWritingWords: (s) => countWords(writingText(s)), todayKey: () => getTodayKey() };
+module.exports.dashboardHelpers = { activeDayShare, paceReading, heatDayFolder, heatDaySummary, heatMetricSummary, heatMoveTarget, isoCellPrism, isoHeightScale, ISO_VIEWBOX, buildFocusTrace, buildMonthPace, countWritingWords: (s) => countWords(writingText(s)), todayKey: () => getTodayKey() };
 
 module.exports.getReviewDrilldown = getReviewDrilldown;
 module.exports.generateReviewReport = generateReviewReport;

@@ -884,6 +884,53 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 .crisp-pulse-analytics-legend > span { display: inline-flex; align-items: center; gap: 7px; }
 .pulse-chart-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
 .crisp-pulse-analytics-empty { padding: 10px 0 16px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+
+/* Contribution stream: use the day-strip hues, stepped for adjacent area fills. */
+.pulse-contribution-notes { --pulse-band: #ee7fac; }
+.pulse-contribution-words { --pulse-band: #6a4ce2; }
+.pulse-contribution-tasks { --pulse-band: #00b894; }
+.pulse-contribution-focus { --pulse-band: #f47230; }
+.pulse-contribution-edits { --pulse-band: #257de0; }
+.pulse-contribution-links { --pulse-band: #008a17; }
+.theme-dark .pulse-contribution-notes { --pulse-band: #e24d8b; }
+.theme-dark .pulse-contribution-words { --pulse-band: #9887ef; }
+.theme-dark .pulse-contribution-tasks { --pulse-band: #00a888; }
+.theme-dark .pulse-contribution-focus { --pulse-band: #e76624; }
+.theme-dark .pulse-contribution-edits { --pulse-band: #338ced; }
+.theme-dark .pulse-contribution-links { --pulse-band: #0aac23; }
+.crisp-pulse-view.pulse-v2 .pulse-v2-seg.pulse-contribution-mode { margin: 0; align-self: center; }
+.crisp-pulse-view.pulse-v2 .pulse-v2-seg.pulse-contribution-mode button[aria-pressed="true"] { background: var(--pulse-ui-surface, var(--background-primary)) !important; color: var(--text-normal); font-weight: 600; box-shadow: 0 0 0 1px var(--pulse-ui-border, var(--background-modifier-border)) !important; }
+.pulse-contribution-plot { position: relative; }
+.pulse-contribution-band { fill: var(--pulse-band); transition: opacity 120ms ease; }
+.pulse-contribution-hatch { stroke: var(--text-muted); stroke-width: 1; opacity: .26; }
+.pulse-contribution-zero { stroke: var(--text-muted); stroke-width: 1.5; stroke-linecap: round; }
+.pulse-contribution-cursor { stroke: var(--text-normal); stroke-width: 1; opacity: .7; pointer-events: none; }
+.pulse-contribution-tip {
+  --pulse-tip-width: min(164px, 100%); position: absolute; top: 5px; z-index: 1; pointer-events: none;
+  width: var(--pulse-tip-width); inset-inline-start: clamp(0px, calc(var(--pulse-tip-anchor) + 10px), calc(100% - var(--pulse-tip-width)));
+  background: var(--background-primary); border: 1px solid var(--background-modifier-border); border-radius: 10px;
+  box-shadow: 0 3px 14px rgb(0 0 0 / .14); padding: 8px 10px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.pulse-contribution-tip[data-side="left"] { inset-inline-start: clamp(0px, calc(var(--pulse-tip-anchor) - var(--pulse-tip-width) - 10px), calc(100% - var(--pulse-tip-width))); }
+.pulse-contribution-tip[hidden] { display: none; }
+.pulse-contribution-tip-head { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 4px; color: var(--text-normal); font-weight: 600; }
+.pulse-contribution-tip-row { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; min-height: 17px; gap: 6px; }
+.pulse-contribution-tip strong { color: var(--text-normal); }
+.pulse-contribution-swatch { display: inline-block; width: 10px; height: 7px; border-radius: 2px; background: var(--pulse-band); }
+.pulse-contribution-tip-row .pulse-contribution-swatch { width: 9px; height: 2px; }
+.pulse-contribution-announcement { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pulse-contribution-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; color: var(--text-muted); font-size: 12px; }
+.crisp-pulse-view .pulse-contribution-legend button, .pulse-contribution-gap-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.crisp-pulse-view .pulse-contribution-legend button { height: auto; padding: 3px 0; border: 0; border-radius: 3px; color: var(--text-muted); font-size: inherit; background: transparent !important; box-shadow: none !important; }
+.crisp-pulse-view .pulse-contribution-legend button:is(:hover, [aria-pressed="true"]) { color: var(--text-normal); }
+.crisp-pulse-view .pulse-contribution-legend button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.pulse-contribution-gap-swatch { width: 10px; height: 8px; border-radius: 2px; background: repeating-linear-gradient(135deg, transparent 0 2px, color-mix(in srgb, var(--text-muted) 28%, transparent) 2px 3px); }
+@container (max-width: 430px) { .pulse-contribution-legend { display: grid; grid-template-columns: repeat(3, max-content); gap: 2px 10px; } .pulse-contribution-gap-key { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .pulse-contribution-band { transition: none; } }
+@media print, (forced-colors: active) {
+  .pulse-contribution-band { fill: var(--pulse-band-texture); stroke: CanvasText; stroke-width: .7; }
+  .pulse-contribution-texture-ink { stroke: CanvasText; stroke-width: 1; }
+}
 /* Rhythm matrix: one capsule per measure per day, a pill outline marks the inspected day. */
 .pulse-rhythm-label { fill: var(--text-normal); font-family: var(--font-interface); font-size: 12px; }
 .pulse-rhythm-total { fill: var(--text-muted); font-family: var(--font-interface); font-size: 12px; font-variant-numeric: tabular-nums; }
@@ -3743,4 +3790,293 @@ input.is-invalid[aria-invalid="true"] { border-color: var(--text-error); box-sha
 :is(.crisp-pulse-view, .crisp-pulse-memo-view, .crisp-pulse-evidence-modal, .crisp-pulse-memo-modal) select option {
   background-color: var(--background-primary);
   color: var(--text-normal);
+}
+
+/* ==========================================================================
+   Isometric 2.5D Heatmap & Flat/3D View Switch
+   ========================================================================== */
+.crisp-pulse-view.pulse-v2 .pulse-heat-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.crisp-pulse-view.pulse-v2 .pulse-heat-controls > .pulse-v2-seg {
+  margin-bottom: 0;
+}
+
+.crisp-pulse-view.pulse-v2 .pulse-heat-mode-seg {
+  flex: none;
+  margin-left: auto;
+}
+
+.crisp-pulse-view.pulse-v2 .pulse-v2-seg button.pulse-heat-mode-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+}
+
+.crisp-pulse-view.pulse-v2 .pulse-v2-seg button.pulse-heat-mode-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.crisp-pulse-view.pulse-v2 .pulse-v2-seg button.pulse-heat-mode-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.crisp-pulse-view {
+  --pulse-iso-bg: var(--background-primary, #ffffff);
+  --pulse-iso-wire-ink: color-mix(in srgb, var(--text-muted) 82%, var(--text-normal));
+  --pulse-iso-wire-stroke: color-mix(in srgb, var(--text-muted) 78%, var(--text-normal));
+}
+
+body.theme-dark .crisp-pulse-view {
+  --pulse-iso-bg: color-mix(in srgb, var(--background-primary, #16171c) 95%, #ffffff);
+  --pulse-iso-wire-ink: color-mix(in srgb, var(--text-muted) 85%, #ffffff);
+  --pulse-iso-wire-stroke: color-mix(in srgb, var(--text-muted) 80%, #ffffff);
+}
+
+.crisp-pulse-iso-wrap {
+  min-width: 780px;
+}
+
+.crisp-pulse-iso-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Reset 2D HTML square-cell rules on SVG day groups so hover/selection never shift SVG coordinates. */
+.crisp-pulse-iso-svg .crisp-pulse-cell {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer;
+  transition: opacity 120ms var(--pulse-ease-out, cubic-bezier(.23, 1, .32, 1));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell:hover,
+.crisp-pulse-iso-svg .crisp-pulse-cell:focus,
+.crisp-pulse-iso-svg .crisp-pulse-cell:focus-visible,
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-selected {
+  transform: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Floor tiles (level 0 and future trailing days) */
+.crisp-pulse-iso-svg .pulse-iso-floor {
+  fill: color-mix(in srgb, var(--text-normal) 7.5%, var(--pulse-iso-bg));
+  stroke: color-mix(in srgb, var(--text-normal) 4%, var(--pulse-iso-bg));
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+body.theme-dark .crisp-pulse-iso-svg .pulse-iso-floor {
+  fill: color-mix(in srgb, var(--text-normal) 9%, var(--pulse-iso-bg));
+  stroke: color-mix(in srgb, var(--text-normal) 5%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .pulse-iso-floor.is-future {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-outside-range[data-level="0"] {
+  opacity: 0.45;
+}
+
+/* Solid 3-face prisms: mix accent against opaque surface so front bars cleanly occlude back bars. */
+.crisp-pulse-iso-svg .crisp-pulse-cell[data-level="1"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 28%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell[data-level="2"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 46%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell[data-level="3"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 64%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell[data-level="4"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 82%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell[data-level="5"] {
+  --pulse-iso-base: var(--color-accent, #3b82f6);
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell[data-level="1"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 35%, var(--pulse-iso-bg));
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell[data-level="2"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 54%, var(--pulse-iso-bg));
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell[data-level="3"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 72%, var(--pulse-iso-bg));
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell[data-level="4"] {
+  --pulse-iso-base: color-mix(in srgb, var(--color-accent, #3b82f6) 88%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell:not(.is-wireframe):not(.is-tinted) .pulse-iso-top {
+  --pulse-iso-fill: color-mix(in srgb, var(--pulse-iso-base) 80%, #ffffff);
+  fill: var(--pulse-iso-fill);
+  stroke: var(--pulse-iso-fill);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell:not(.is-wireframe):not(.is-tinted) .pulse-iso-left {
+  fill: var(--pulse-iso-base);
+  stroke: var(--pulse-iso-base);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell:not(.is-wireframe):not(.is-tinted) .pulse-iso-right {
+  --pulse-iso-fill: color-mix(in srgb, var(--pulse-iso-base) 74%, #0a0f1d);
+  fill: var(--pulse-iso-fill);
+  stroke: var(--pulse-iso-fill);
+  stroke-width: 0.45;
+  stroke-linejoin: round;
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell:not(.is-wireframe):not(.is-tinted) .pulse-iso-right {
+  --pulse-iso-fill: color-mix(in srgb, var(--pulse-iso-base) 66%, #04060c);
+}
+
+/* Translucent frosted accent prisms (iso-tint mode) for estimated and out-of-range active days */
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted {
+  opacity: 1;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-tint-body {
+  fill: color-mix(in srgb, var(--pulse-iso-base) 54%, var(--pulse-iso-bg));
+  fill-opacity: 0.62;
+  stroke: color-mix(in srgb, var(--color-accent, #3b82f6) 36%, var(--pulse-iso-bg));
+  stroke-width: 0.5;
+  stroke-opacity: 0.42;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted.is-outside-range .pulse-iso-tint-body {
+  fill: color-mix(in srgb, var(--pulse-iso-base) 44%, var(--pulse-iso-bg));
+  fill-opacity: 0.52;
+  stroke-opacity: 0.32;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-top {
+  fill: #ffffff;
+  fill-opacity: 0.34;
+  stroke: none;
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-top {
+  fill-opacity: 0.16;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-right {
+  fill: color-mix(in srgb, var(--color-accent, #3b82f6) 32%, #0a0f1d);
+  fill-opacity: 0.15;
+  stroke: none;
+}
+
+body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-right {
+  fill-opacity: 0.24;
+}
+
+/* Wireframe diagonal-hatch prisms for estimated and out-of-range active days */
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-wireframe {
+  opacity: 1;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-wireframe.is-estimated:not(.is-outside-range) {
+  --pulse-iso-wire-stroke: color-mix(in srgb, var(--color-accent, #3b82f6) 42%, var(--text-muted));
+}
+
+.crisp-pulse-iso-svg .pulse-iso-hatch-bg {
+  fill: color-mix(in srgb, var(--pulse-iso-wire-ink) 12%, var(--pulse-iso-bg));
+  fill-opacity: 0.68;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-hatch-line {
+  stroke: var(--pulse-iso-wire-ink);
+  stroke-width: 1.1;
+  stroke-opacity: 0.46;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-wire-back {
+  fill: none;
+  stroke: var(--pulse-iso-wire-stroke);
+  stroke-width: 0.7;
+  stroke-opacity: 0.3;
+  stroke-dasharray: 1.8 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-wireframe .pulse-iso-face {
+  stroke: var(--pulse-iso-wire-stroke);
+  stroke-width: 0.85;
+  stroke-opacity: 0.78;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .crisp-pulse-cell.is-wireframe.is-outside-range .pulse-iso-face {
+  stroke-opacity: 0.62;
+}
+
+/* Month labels along the front-bottom edge */
+.crisp-pulse-iso-svg .crisp-pulse-month-label {
+  fill: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top X-ray contour layer so selected, today, and hovered prisms remain legible even behind tall front bars */
+.crisp-pulse-iso-svg .pulse-iso-overlay {
+  pointer-events: none;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-ring {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-ring.is-today {
+  stroke: var(--color-accent, #3b82f6);
+  stroke-width: 1.35;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-ring.is-selected {
+  stroke: var(--text-normal);
+  stroke-width: 1.35;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-ring.is-selected.is-today {
+  stroke: var(--color-accent, #3b82f6);
+}
+
+.crisp-pulse-iso-svg .pulse-iso-ring.is-hover {
+  stroke: color-mix(in srgb, var(--text-normal) 62%, transparent);
+  stroke-width: 1.1;
 }
