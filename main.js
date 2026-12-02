@@ -308,12 +308,12 @@ async function verifyLicenseCode(licenseCode, targetPluginId = "crisp-pulse", ap
         if (isAuthDenial) {
           return {
             valid: false,
-            reason: cloudResult?.reason || tr("授权已被服务端拒绝或设备数已达上限", "The license was rejected by the server or the device limit was reached")
+            reason: tr(cloudResult?.reason ?? "", cloudResult?.reasonEn ?? cloudResult?.reason ?? "") || tr("授权已被服务端拒绝或设备数已达上限", "The license was rejected by the server or the device limit was reached")
           };
         }
 
         if (res.status === 200 && cloudResult && cloudResult.valid === true) {
-          return { valid: true, payload, message: cloudResult.message, source: "online" };
+          return { valid: true, payload, message: (tr(cloudResult.message ?? "", cloudResult.messageEn ?? cloudResult.message ?? "") || cloudResult.message), source: "online" };
         }
 
         if (res.status >= 400) {

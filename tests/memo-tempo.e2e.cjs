@@ -10,7 +10,7 @@ const tempoRoot=process.env.CRISP_TEMPO_REPO||path.resolve(__dirname,'../../cris
 if(!fs.existsSync(path.join(tempoRoot,'node_modules/esbuild'))){test('Pulse/Tempo cross-plugin workflow',{skip:'Set CRISP_TEMPO_REPO to a source checkout with dependencies'},()=>{});return;}
 const esbuild=require(path.join(tempoRoot,'node_modules/esbuild'));
 class TFile{constructor(p){this.path=p;this.name=path.basename(p);this.basename=this.name.replace(/\.[^.]+$/,'');this.extension=p.split('.').pop();}}
-class Plugin{constructor(app,manifest){this.app=app;this.manifest=manifest;}registerView(){}addRibbonIcon(){}addCommand(){}addSettingTab(){}register(fn){(this.__cleanup||=[]).push(fn);}registerEvent(){}}
+class Plugin{constructor(app,manifest){this.app=app;this.manifest=manifest;}registerView(){}addRibbonIcon(){}addCommand(){}addSettingTab(){}register(fn){(this.__cleanup||=[]).push(fn);}registerEvent(){}registerInterval(id){return id;}registerObsidianProtocolHandler(){}}
 function load(){
  const obs={Plugin,TFile,ItemView:class{},PluginSettingTab:class{},Setting:class{},Modal:class{},Notice:class{},Platform:{isMobile:false,isDesktop:true},normalizePath:p=>p,addIcon(){},setIcon(){},requestUrl:()=>Promise.reject(new Error('offline in test'))};
  const base={require:n=>n==='obsidian'?obs:require(n),console,Date,Blob,setTimeout,clearTimeout,setInterval,clearInterval,window:{setTimeout,clearTimeout,setInterval,clearInterval},document:{hidden:false},crypto:globalThis.crypto,TextEncoder,TextDecoder,Buffer,atob,btoa,AbortController,URL,structuredClone};
