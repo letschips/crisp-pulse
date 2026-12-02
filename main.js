@@ -1138,10 +1138,10 @@ const DOMAIN_TIMELINE_LIMIT = 8;
 const DOMAIN_TIMELINE_MAX_WEEKS = 104;
 
 function normalizeDomainTag(tag) {
-  return String(tag ?? '').trim().replace(/^#/, '').replace(/#$/, '').trim().slice(0, 80);
+  return String(tag ?? '').trim().replace(/^#/, '').replace(/#$/, '').replace(/\/+$/, '').trim().slice(0, 80);
 }
 
-/** 从缓存里取标签，兼容 #tag / tag、大小写和「主题/子标签」写法；只认笔记自己的标签，不算内联标签所属的行。 */
+/** 从缓存里取标签，兼容 #tag / tag 和大小写；和 Obsidian 标签搜索一样，选「主题」也算「主题/子标签」。 */
 function noteHasTag(cache, tag) {
   if (!cache || !tag) return false;
   const wanted = normalizeDomainTag(tag).toLocaleLowerCase(PULSE_LOCALE);
@@ -1149,7 +1149,10 @@ function noteHasTag(cache, tag) {
   for (const item of cache.tags || []) own.push(item?.tag);
   const front = cache.frontmatter?.tags;
   for (const value of Array.isArray(front) ? front : typeof front === 'string' ? front.split(/[,，\s]+/) : []) own.push(value);
-  return own.some((item) => normalizeDomainTag(item).toLocaleLowerCase(PULSE_LOCALE) === wanted);
+  return own.some((item) => {
+    const tag = normalizeDomainTag(item).toLocaleLowerCase(PULSE_LOCALE);
+    return tag === wanted || tag.startsWith(`${wanted}/`);
+  });
 }
 
 /** 以周为格显示领域活动；每个格是那周某一篇笔记的编辑记录。 */
@@ -11397,7 +11400,12 @@ class CrispPulseView extends ItemView {
     for (const file of this.app.vault.getMarkdownFiles()) {
       if (typeof this.plugin.shouldTrackPath === 'function' && !this.plugin.shouldTrackPath(file.path)) continue;
       const seen = new Set();
+      const withParents = new Set();
       for (const tag of noteTags(this.app.metadataCache.getFileCache(file))) {
+        const parts = tag.split('/');
+        for (let i = 1; i <= parts.length; i++) withParents.add(parts.slice(0, i).join('/'));
+      }
+      for (const tag of withParents) {
         const key = tag.toLocaleLowerCase(PULSE_LOCALE);
         seen.add(key);
         const list = spellings.get(key) || new Map();

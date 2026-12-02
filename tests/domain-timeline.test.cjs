@@ -298,3 +298,22 @@ test('span choice is saved, the current week ends today, and the picker keeps it
   view.renderDomainPicker(again, plugin.settings.domainTimeline);
   assert.equal(all(again).find((n) => n.tag === 'input').value, '写', 'search survives a re-render');
 });
+
+// 1.54.3：和 Obsidian 标签搜索一致，父标签包含子标签；但「写作」不能误认「写作课」这类前缀相同的兄弟标签。
+test('a parent tag domain includes nested child tags but not look-alike siblings', async () => {
+  const { Pulse, plugin, today } = await setup({
+    tags: { 'a.md': ['#写作/小说'], 'b.md': ['#写作课'], 'c.md': ['#写作'], 'd.md': ['#阅读'] },
+    files: { 1: { 'a.md': {}, 'b.md': {}, 'c.md': {}, 'd.md': {} } },
+  });
+  const view = new Pulse.CrispPulseView({}, plugin);
+  view.app = plugin.app;
+  const domains = [{ tag: '写作', color: 'writing' }];
+  const days = await view.domainTimelineDays(domains, 12, 'sunday', () => true, today);
+  const weeks = view.domainTimelineWeeks(domains, days, 'sunday');
+  const notes = [...weeks[0].perWeek.values()].flatMap((set) => [...set]).sort();
+  assert.deepEqual(notes, ['a.md', 'c.md']);
+  const counts = Object.fromEntries(view.domainTagCandidates().map((item) => [item.tag, item.count]));
+  assert.equal(counts['写作'], 2, 'parent count includes notes that only carry a child tag');
+  assert.equal(counts['写作/小说'], 1);
+  assert.equal(counts['写作课'], 1);
+});
