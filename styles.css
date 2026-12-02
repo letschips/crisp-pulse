@@ -4164,3 +4164,11 @@ body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-righ
   stroke: color-mix(in srgb, var(--text-normal) 62%, transparent);
   stroke-width: 1.1;
 }
+
+/* 1.54.2：立体图淡化柱子的图例、领域时间带本周横道左对齐、流图提示框 0 分项变淡 */
+.crisp-pulse-view .pulse-iso-legend-key { display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 10px; color: var(--text-faint); white-space: nowrap; }
+.crisp-pulse-view .pulse-iso-legend-swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--color-accent, #3b82f6) 36%, transparent); background: color-mix(in srgb, var(--color-accent, #3b82f6) 22%, transparent); }
+.crisp-pulse-view .pulse-iso-legend-key.is-wireframe .pulse-iso-legend-swatch { border-color: color-mix(in srgb, var(--text-muted) 70%, transparent); background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--text-muted) 55%, transparent) 0 1px, transparent 1px 3.5px); }
+.crisp-pulse-view .pulse-domain-week { justify-content: flex-start; }
+.crisp-pulse-view .pulse-domain-week[data-current]::after { inset-inline-start: var(--domain-elapsed, 50%); }
+.pulse-contribution-tip-row.is-zero { opacity: .45; }

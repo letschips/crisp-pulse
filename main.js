@@ -36,7 +36,7 @@ const PULSE_ZH = /^zh\b/i.test(PULSE_LANGUAGE);
 const PULSE_HANT = PULSE_ZH && /^zh[-_](tw|hk|mo|hant)\b/i.test(PULSE_LANGUAGE);
 /* 繁体文案由简体文案转出来（OpenCC s2twp：台湾正体 + 台湾用语），表由 scripts/gen-hant.cjs 生成，只收源码里用到的字词。
    分两段按最长匹配替换：s 简→繁，t 台湾用语。插值进来的内容（文件名、标签）也会被转，只影响显示。 */
-const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"82567f1108fe23a9","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|几个 幾個|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回到 回到|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|图表 圖表|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|平面 平面|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|当时 當時|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|样 樣|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每个 每個|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|的当 的當|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|领 領|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查找 查詢|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
+const PULSE_HANT_TABLE = /* crisp-hant:begin */{"fp":"f658693fedb3fa63","s":"一只 一隻|一周 一週|一致 一致|万 萬|万字 萬字|上一个 上一個|上个月 上個月|上周 上週|上面 上面|下一个 下一個|下个月 下個月|下周 下週|下面 下面|不一致 不一致|不属于 不屬於|不等于 不等於|与 與|专 專|专注 專注|丢 丟|两 兩|个 個|个人 個人|个数 個數|个核 個核|为 爲|主控台 主控台|么 麼|义 義|之后 之後|书 書|了话 了話|于 於|于今 於今|于此 於此|云 雲|产 產|产出 產出|什么 什麼|仅 僅|仅供参考 僅供參考|从 從|代表 代表|价 價|价值 價值|优 優|会 會|会出 會出|会升 會升|会发 會發|体 體|余 餘|依据 依據|侧 側|修复 修復|修改 修改|做了 做了|储 儲|像素 像素|儿 兒|全面 全面|共同 共同|关 關|关于 關於|其余 其餘|内 內|册 冊|写 寫|写了 寫了|写回 寫回|冬天 冬天|冲 衝|冲刺 衝刺|冲突 衝突|决 決|况 況|准 準|准备 準備|准备好 準備好|减 減|几 幾|几个 幾個|凭 憑|凭据 憑據|出上 出上|出到 出到|出发 出發|出处 出處|出现 出現|出的 出的|出错 出錯|击 擊|分布 分佈|分钟 分鐘|划 劃|列表 列表|则 則|创 創|删 刪|别 別|别到 別到|别的 別的|到了 到了|制台 制臺|制图 製圖|前后 前後|前面 前面|剩余 剩餘|办 辦|务 務|动 動|动了 動了|势 勢|区 區|升级 升級|升起 升起|协 協|协同 協同|单 單|占 佔|占比 佔比|历 歷|历史 歷史|历年 歷年|压 壓|去向 去向|参 參|参考 參考|发 發|发虚 發虛|变 變|变了 變了|叠 疊|只从 只從|只在 只在|只是 只是|只有 只有|只记 只記|台 臺|台后 臺後|台日 臺日|号 號|合约 合約|合计 合計|合适 合適|同一 同一|同一組 同一組|同一组 同一組|同区 同區|同名 同名|同日 同日|同期 同期|同步 同步|后 後|后台 後台|后周 後周|后点 後點|后续 後續|后读 後讀|后退 後退|后重 後重|听 聽|启 啓|周 週|周一 週一|周报 週報|周日 週日|周期 週期|响 響|哪个 哪個|哪里 哪裏|回了 回了|回到 回到|回定 回定|回收 回收|回收站 回收站|回看 回看|回转 迴轉|回顾 回顧|围 圍|图 圖|图表 圖表|在下面 在下面|坏 壞|块 塊|基于 基於|声 聲|处 處|处理 處理|备 備|备注 備註|复 復|复上 覆上|复制 複製|复文 覆文|复用 複用|复盘 復盤|多云 多雲|够 夠|头 頭|夹 夾|妈 媽|存录 存錄|完成后 完成後|实 實|宽 寬|对 對|导 導|导出 導出|将 將|小范 小范|小范围 小範圍|少于 少於|层 層|属 屬|属于 屬於|峰 峯|已于 已於|带 帶|平面 平面|并 並|并在 並在|库 庫|应 應|开 開|开复 開復|异 異|弃 棄|张 張|强 強|归 歸|当 當|当前 當前|当周 當週|当天 當天|当日 當日|当时 當時|录 錄|录到 錄到|录的 錄的|录音 錄音|彩虹 彩虹|彻 徹|径 徑|後台 後台|後周 後周|必须 必須|态 態|怎么 怎麼|总 總|恢复 恢復|悬 懸|成了 成了|户 戶|才开 纔開|才能 才能|执 執|扫 掃|批准 批准|找回 找回|折叠 摺疊|折算 折算|护 護|报 報|报复 報復|择 擇|挑出 挑出|捕获 捕獲|损 損|换 換|换了 換了|据 據|据此 據此|控制 控制|控制台 主控台|搜索 搜索|摘录 摘錄|放回 放回|数 數|数据 數據|断 斷|断了 斷了|方向 方向|无 無|日历 日曆|日子里 日子裏|日志 日誌|旧 舊|早于 早於|时 時|时针 時針|时间范围 時間範圍|显 顯|晚于 晚於|暂 暫|曲线 曲線|未通过 未通過|本周 本週|机 機|权 權|权限 權限|条 條|来 來|松开 鬆開|构 構|标 標|标出 標出|标签 標籤|栋 棟|栏 欄|树 樹|样 樣|核对 覈對|核心 核心|根目录 根目錄|档 檔|检 檢|楼 樓|模板 模板|横 橫|欢 歡|正确 正確|每个 每個|每分钟 每分鐘|每周 每週|气 氣|汇 匯|汇总 彙總|江面 江面|沉淀 沉澱|没 沒|注册 註冊|注记 註記|流向 流向|测 測|润 潤|淀 澱|渐 漸|游 遊|游船 遊船|湖面 湖面|满 滿|满了 滿了|灯 燈|点 點|烟 煙|烟花 煙花|热 熱|特别 特別|状 狀|献 獻|环 環|现 現|用于 用於|画 畫|番茄钟 番茄鐘|的当 的當|盏 盞|监 監|盖 蓋|盘 盤|目录 目錄|相同 相同|看板 看板|知道了 知道了|码 碼|确 確|确定 確定|确认 確認|离 離|秋天 秋天|积 積|稍后 稍後|突出 突出|竖 豎|笔 筆|符合 符合|第一个 第一個|等于 等於|等于零 等於零|筛 篩|签 籤|签名 簽名|算历 算曆|管理 管理|类 類|系列 系列|系数 係數|系统 系統|红 紅|约 約|级 級|纳 納|纸 紙|纹 紋|线 線|线上 線上|组 組|细 細|经 經|结 結|结合 結合|结合实际 結合實際|绘 繪|绘制 繪製|给 給|络 絡|绝 絕|统 統|统计数据 統計數據|继 繼|续 續|维 維|编 編|缩 縮|网 網|联 聯|脉 脈|脉冲 脈衝|脉冲数 脈衝數|脚 腳|节 節|范 範|范围 範圍|范围内 範圍內|获 獲|萤 螢|萤火虫 螢火蟲|虚 虛|虫 蟲|补 補|表格 表格|表示 表示|表示层 表示層|表示層 表示層|覆盖 覆蓋|见 見|规 規|视 視|览 覽|计 計|计划 計劃|计算 計算|认 認|议 議|记 記|记了 記了|记录 記錄|记录到 記錄到|设 設|证 證|证据 證據|识 識|识别 識別|词 詞|试 試|话 話|该 該|详 詳|语 語|语音识别 語音識別|误 誤|说 說|说了 說了|请 請|诺 諾|读 讀|调 調|贡 貢|败 敗|质 質|质量 品質|贴 貼|超出 超出|跃 躍|踪 蹤|转 轉|轮 輪|软 軟|载 載|较 較|辑 輯|输 輸|边 邊|达 達|过 過|运 運|返回 返回|还 還|这 這|这个 這個|这个月 這個月|这里 這裏|这里会 這裏會|进 進|进了 進了|连 連|适 適|选 選|递 遞|采 採|采集 採集|里 裏|里挑一 裏挑一|重复 重複|针 針|钟 鍾|链 鏈|链接 鏈接|错 錯|键 鍵|长 長|长出 長出|闭 閉|闭面 閉面|问 問|闲 閒|间 間|阅 閱|队 隊|阵 陣|际 際|限制 限制|随 隨|隐 隱|集合 集合|雾 霧|面会 面會|面板 面板|页 頁|顶 頂|项 項|顺 順|顺时针 順時針|须 須|顾 顧|预 預|领 領|频 頻|题 題|颜 顏|额 額|风 風|飞 飛|馈 饋|验 驗|验签 驗簽|验签通过 驗簽通過|高于 高於|鸟 鳥|鸭 鴨|鹤 鶴|麦 麥|麦克 麥克|麦克风 麥克風|黄 黃","t":"主控台 主控台|交互 互動|保存 儲存|信息 資訊|像素 像素|內存 記憶體|分辨率 解析度|刷新 重新整理|剪貼板 剪貼簿|創建 建立|加載 載入|品質 品質|啓 啟|在線 線上|字段 欄位|存儲 儲存|實例 例項|導入 匯入|導出 匯出|屏幕 螢幕|峯 峰|後台 後台|復盤 復盤|打開 開啟|接口 介面|插件 外掛|搜索 搜尋|支持 支援|數據 資料|文件 檔案|文件夾 資料夾|文本 文字|未通過 未通過|查找 查詢|查看 檢視|權限 權限|添加 新增|演算法 演算法|激活 啟用|爲 為|狀態欄 狀態列|用戶 使用者|番茄鐘 番茄鐘|着 著|磁盤 磁碟|算法 演算法|粘貼 貼上|網絡 網路|纔 才|腳本 指令碼|菜單 選單|裏 裡|覈 核|視圖 檢視|設備 裝置|設置 設定|軟件 軟體|通過 透過|連接 連線|運行 執行|鏈接 連結|隊列 佇列|項目 專案|類型 型別|驗簽 驗簽|驗簽通過 驗簽通過|高級 高階|默認 預設|點擊 點選|鼠標 滑鼠"}/* crisp-hant:end */;
 let pulseHantStages = null;
 function pulseHant(text) {
   if (typeof text !== "string" || !/\p{Script=Han}/u.test(text)) return text;
@@ -1966,7 +1966,7 @@ function validateAndRepairStore(store, defaultSettings = DEFAULT_SETTINGS) {
     if (key in defaultSettings && !allowed.includes(store.settings[key])) { store.settings[key] = defaultSettings[key]; repairedCount++; }
   }
   if (typeof store.settings.memoReviewTime === "string" && store.settings.memoReviewTime.trim() && !MEMO_REVIEW_TIME_RE.test(store.settings.memoReviewTime.trim())) { store.settings.memoReviewTime = ""; repairedCount++; }
-  // 领域时间带：最多 5 个标签；颜色按位置固定，不存进设置，换主题也不漂移。坏条目直接丢掉。
+  // 领域时间带：最多 8 个标签；颜色按位置固定，不存进设置，换主题也不漂移。坏条目直接丢掉。
   const domainColors = [...DOMAIN_TIMELINE_COLORS];
   const seenTags = new Set();
   const domains = Array.isArray(store.settings.domainTimeline) ? store.settings.domainTimeline : [];
@@ -9810,7 +9810,7 @@ class CrispPulseView extends ItemView {
         if (point.score !== null) head.createEl('strong', { text: scoreText(point) });
         if (!point.composition) tip.createDiv({ text: gapLabel(point) });
         else CONTRIBUTION_STREAM_PARTS.forEach((part, k) => {
-          const row = tip.createDiv({ cls: 'pulse-contribution-tip-row' });
+          const row = tip.createDiv({ cls: `pulse-contribution-tip-row${point.composition[k] > 0 ? '' : ' is-zero'}` });
           row.createSpan({ cls: `pulse-contribution-swatch pulse-contribution-${part.key}` });
           row.createSpan({ text: part.label });
           row.createEl('strong', { text: number(point.composition[k]) });
@@ -11141,6 +11141,7 @@ class CrispPulseView extends ItemView {
 
     let weeksGrid;
     let updateIsoHover = null;
+    const isoMuted = new Set();
 
     if (isIso) {
       const doc = gridWrap.ownerDocument;
@@ -11197,6 +11198,7 @@ class CrispPulseView extends ItemView {
           const isMutedPrism = h > 0 && (!inRange || isEstimated);
           const isWireframe = isMutedPrism && !useTint;
           const isTinted = isMutedPrism && useTint;
+          if (isMutedPrism) isoMuted.add(isEstimated && inRange ? "estimated" : "outside");
           const geom = isoCellPrism(w, d, h);
           geomByDate.set(day.dateKey, geom);
 
@@ -11355,6 +11357,13 @@ class CrispPulseView extends ItemView {
     if (this.heatLevelFilter !== null && this.heatLevelFilter !== undefined) setFilterAttr(this.heatLevelFilter);
 
     const legend = footer.createDiv({ cls: "crisp-pulse-legend", attr: { "aria-label": tr(`完整 53 周 · 统计：${rangeLabel} · 区间外淡化 · 范围: ${REVIEW_SCOPE_LABELS[this.currentScope] || REVIEW_SCOPE_LABELS.all} · 强度基于个人近期分位数`, `Full 53 weeks · stats: ${rangeLabel} · days outside are faded · scope: ${REVIEW_SCOPE_LABELS[this.currentScope] || REVIEW_SCOPE_LABELS.all} · intensity by your recent percentiles`), "data-tooltip-position": "top" } });
+    if (isoMuted.size) {
+      // 立体图里淡化的柱子单独说明：半透明或斜纹代表区间外、估算，不是数值低
+      const kinds = [isoMuted.has("outside") && tr("区间外", "outside range"), isoMuted.has("estimated") && tr("估算", "estimated")].filter(Boolean).join(tr("／", " / "));
+      const key = legend.createSpan({ cls: `pulse-iso-legend-key${useTint ? "" : " is-wireframe"}` });
+      key.createSpan({ cls: "pulse-iso-legend-swatch", attr: { "aria-hidden": "true" } });
+      key.createSpan({ text: kinds });
+    }
     legend.createSpan({ text: tr("少 ", "Less ") });
     const levelLabels = [tr("高亮没有数据的日子", "Highlight days with no data"), tr("高亮强度最低的 25%", "Highlight the lowest 25%"), tr("高亮强度 25–50% 的日子", "Highlight days at 25–50%"), tr("高亮强度 50–75% 的日子", "Highlight days at 50–75%"), tr("高亮强度 75–90% 的日子", "Highlight days at 75–90%"), tr("高亮强度最高的 10%", "Highlight the top 10%")];
     const swatches = [];
@@ -11441,6 +11450,7 @@ class CrispPulseView extends ItemView {
     return domains.map(domain => {
       const perWeek = new Map();
       const latest = new Map();
+      const latestInWeek = new Map();
       for (const [date, edited] of days) {
         const week = domainWeekStart(date, weekStartsOn);
         for (const path of edited) {
@@ -11449,9 +11459,11 @@ class CrispPulseView extends ItemView {
           set.add(path);
           perWeek.set(week, set);
           if (date > (latest.get(path) || '')) latest.set(path, date);
+          const weekPath = `${week}\u0000${path}`;
+          if (date > (latestInWeek.get(weekPath) || '')) latestInWeek.set(weekPath, date);
         }
       }
-      return { domain, perWeek, latest };
+      return { domain, perWeek, latest, latestInWeek };
     });
   }
 
@@ -11462,7 +11474,7 @@ class CrispPulseView extends ItemView {
     const card = this.analyticsSection(parent, tr('领域时间带', 'Domain timeline'), tr('按笔记的当前标签，看每个领域最近几周什么时候有过编辑；点一段回到当时改过的笔记。', 'By each note’s current tags: when each domain was edited in recent weeks. Select a segment to open the notes.'), 'layers');
     const head = card.createDiv({ cls: 'pulse-domain-head' });
     const pickerButton = head.createEl('button', { cls: 'pulse-domain-pick-button', text: tr('选择标签', 'Choose tags'), attr: { type: 'button', 'aria-expanded': String(!!this.domainPickerOpen), 'aria-controls': 'pulse-domain-picker' } });
-    if (!this.domainPickerOpen) this.domainPickerHint = null;
+    if (!this.domainPickerOpen) { this.domainPickerHint = null; this.domainPickerQuery = ''; }
     pickerButton.createSpan({ cls: 'pulse-domain-pick-count', text: domains.length ? `${domains.length}/${DOMAIN_TIMELINE_LIMIT}` : '' });
     pickerButton.addEventListener('click', () => { this.domainPickerOpen = !this.domainPickerOpen; this.domainPickerHint = null; this.render(); });
     if (this.domainPickerOpen) this.renderDomainPicker(card, domains);
@@ -11474,7 +11486,7 @@ class CrispPulseView extends ItemView {
     const seg = head.createDiv({ cls: 'pulse-v2-seg pulse-domain-spans', attr: { role: 'group', 'aria-label': tr('时间范围', 'Time range') } });
     for (const weeks of [6, 12, 24]) {
       const button = seg.createEl('button', { text: tr(`${weeks} 周`, `${weeks} weeks`), attr: { type: 'button', 'aria-pressed': String(weeks === span) } });
-      button.addEventListener('click', () => { this.plugin.settings.domainTimelineSpan = weeks; this.domainTimelineWeek = null; this.render(); });
+      button.addEventListener('click', () => { this.rememberChoice('domainTimelineSpan', weeks); this.domainTimelineWeek = null; this.render(); });
     }
 
     const body = card.createDiv({ cls: 'pulse-domain-body' });
@@ -11528,12 +11540,15 @@ class CrispPulseView extends ItemView {
           this.domainTimelineWeek = null;
           this.domainPickerHint = null;
           this.render();
+          // 选完一个还在原处：搜索词保留，焦点回到同一个标签
+          [...(this.containerEl.querySelectorAll?.('.pulse-domain-tag') || [])].find(el => el.getAttribute?.('data-tag') === item.tag)?.focus?.({ preventScroll: true });
         });
       }
     };
     // Search the whole vault list, then cap the rendered suggestions; keep the focused input intact.
-    input.addEventListener('input', () => renderMatches(input.value));
-    renderMatches();
+    input.value = this.domainPickerQuery || '';
+    input.addEventListener('input', () => { this.domainPickerQuery = input.value; renderMatches(input.value); });
+    renderMatches(input.value);
     if (this.domainPickerHint) panel.createDiv({ cls: 'pulse-domain-hint', attr: { role: 'status' }, text: this.domainPickerHint });
   }
 
@@ -11581,7 +11596,8 @@ class CrispPulseView extends ItemView {
       name.addEventListener('click', () => { this.domainTimelineMode = 'domain'; this.domainTimelineRow = index; this.render(); });
       axis.dates.forEach((date, i) => {
         const notes = [...(perWeek.get(date) || [])];
-        const weekEnd = dateKey(new Date(new Date(`${date}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+        const fullEnd = dateKey(new Date(new Date(`${date}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+        const weekEnd = fullEnd > todayKey ? todayKey : fullEnd;
         const button = grid.createEl('button', { cls: 'pulse-domain-week', attr: { type: 'button', 'data-domain': domain.tag, 'data-week': date, 'data-row': index, 'data-col': i, 'data-count': notes.length } });
         button.style.gridColumn = String(i + 1);
         button.style.gridRow = String(index + 1);
@@ -11644,7 +11660,8 @@ class CrispPulseView extends ItemView {
     const notes = whole
       ? [...new Set([...entry.perWeek.values()].flatMap(set => [...set]))]
       : [...(entry.perWeek.get(week) || [])];
-    const weekEnd = dateKey(new Date(new Date(`${week}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+    const fullEnd = dateKey(new Date(new Date(`${week}T00:00:00`).getTime() + 6 * PULSE_DAY_MS));
+    const weekEnd = fullEnd > todayKey ? todayKey : fullEnd;
     const first = axis.dates[0];
     const panel = detail.createDiv({ cls: 'pulse-domain-detail' });
     panel.style.setProperty('--domain-color', `var(--pulse-domain-${domain.color})`);
@@ -11659,7 +11676,7 @@ class CrispPulseView extends ItemView {
     const items = notes.map(path => {
       const file = vaultFiles.get(path) || this.app.vault.getAbstractFileByPath(path);
       if (!file) return null;
-      return { file, title: this.domainNoteTitle(file), folder: file.parent?.path && file.parent.path !== '/' ? file.parent.path.split('/').pop() : '', date: entry.latest.get(path) || week };
+      return { file, title: this.domainNoteTitle(file), folder: file.parent?.path && file.parent.path !== '/' ? file.parent.path.split('/').pop() : '', date: (whole ? entry.latest.get(path) : entry.latestInWeek?.get(`${week}\u0000${path}`)) || week };
     }).filter(Boolean).sort((a, b) => String(b.date).localeCompare(String(a.date)) || a.title.localeCompare(b.title));
     const titles = new Map();
     for (const item of items) titles.set(item.title, (titles.get(item.title) || 0) + 1);

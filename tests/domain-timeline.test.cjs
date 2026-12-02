@@ -258,3 +258,43 @@ test('choosing a domain writes it back to settings and stops at eight', async ()
   assert.ok(all(after).some((n) => n.classList?.contains('pulse-domain-hint')));
   assert.equal(Pulse.validateAndRepairStore({ settings: { domainTimeline: names.map((tag) => ({ tag })) } }).store.settings.domainTimeline.length, 8);
 });
+
+// 1.54.2 回归：切周数要落盘（之前只改内存，重开就回到 12 周）；本周明细不写到未来日期；
+// 选标签后搜索词保留；单周明细按这一周内最后一次编辑排序，不按整个区间。
+test('span choice is saved, the current week ends today, and the picker keeps its search', async () => {
+  const { Pulse, plugin, element } = await setup({
+    tags: { 'a/old.md': ['#写作'], 'b/new.md': ['#写作'] },
+    // 今天 12/2（周三）：old 今天又改过、但本周内更早的是 new 昨天
+    files: { 0: { 'a/old.md': {} }, 1: { 'b/new.md': {} }, 9: { 'b/new.md': {} } },
+  });
+  let saves = 0;
+  plugin.savePluginData = async () => { saves++; };
+  const view = new Pulse.CrispPulseView({}, plugin);
+  view.app = plugin.app;
+  view.analyticsSection = (parent) => parent.createDiv();
+  const originalDraw = view.drawDomainTimeline.bind(view);
+  view.drawDomainTimeline = (card, domains, span, starts, weeks) => originalDraw(card, domains, span, starts, weeks, '2026-12-02');
+  const host = element('div');
+  view.render = () => { host.empty(); view.renderDomainTimeline(host); };
+  view.renderDomainTimeline(host);
+  await new Promise((r) => setTimeout(r, 20));
+  const meta = all(host).find((n) => n.classList?.contains('pulse-domain-detail-meta'));
+  assert.match(meta.textContent, /^11\/29–12\/2 /, 'current week is shown up to today, not 12/5');
+  const titles = all(host).filter((n) => n.classList?.contains('pulse-domain-note-title')).map((n) => n.textContent);
+  assert.deepEqual(titles, ['old', 'new'], 'newest edit within the week first');
+  const six = all(host).filter((n) => n.tag === 'button').find((n) => n.textContent === '6 周');
+  six.handlers.click();
+  assert.equal(plugin.settings.domainTimelineSpan, 6);
+  assert.ok(saves > 0, 'span change is persisted');
+
+  view.domainPickerOpen = true;
+  const panel = element('div');
+  view.renderDomainPicker(panel, plugin.settings.domainTimeline);
+  const input = all(panel).find((n) => n.tag === 'input');
+  input.value = '写';
+  input.handlers.input();
+  assert.equal(view.domainPickerQuery, '写');
+  const again = element('div');
+  view.renderDomainPicker(again, plugin.settings.domainTimeline);
+  assert.equal(all(again).find((n) => n.tag === 'input').value, '写', 'search survives a re-render');
+});
