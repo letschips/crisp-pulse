@@ -1101,6 +1101,9 @@ body.theme-dark .crisp-pulse-view .pulse-tl-capsule { fill-opacity: 0.28; }
 .crisp-pulse-view .pulse-tl-mini-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--domain-color, var(--text-muted)); }
 .crisp-pulse-view .pulse-tl-pill-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
 .crisp-pulse-view .pulse-tl-pill-date { flex: none; color: var(--text-muted); font-size: 10.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 窄栏：泳道压到 15px 时去掉按钮左右内边距；胶囊日期与左侧刻度重复，让给标题（悬停和读屏仍有日期） */
+.crisp-pulse-view .pulse-tl-board.is-compact .pulse-tl-lane-head { padding-inline: 0; }
+.crisp-pulse-view .pulse-tl-board.is-compact .pulse-tl-pill-date { display: none; }
 .crisp-pulse-view .pulse-tl-badge { flex: none; padding: 1px 6px; border-radius: 999px; background: var(--interactive-accent); color: var(--text-on-accent, #fff); font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; }
 .crisp-pulse-view .pulse-tl-hover { position: absolute; z-index: 4; pointer-events: none; padding: 10px 12px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); box-shadow: 0 6px 20px rgb(0 0 0 / 0.14); }
 body.theme-dark .crisp-pulse-view .pulse-tl-hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.44); }
