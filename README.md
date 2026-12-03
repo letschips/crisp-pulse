@@ -149,6 +149,24 @@
 
 ---
 
+## 🛠️ 开发者与回归测试
+
+本项目内置完整的本地自动化测试套件：
+
+```sh
+npm test
+```
+
+覆盖单元与回归场景，实际用例数量以 `npm run check` 输出为准（包括 Ed25519 签名验证、设备激活管理、有效行差异算法、任务状态机、多时间跨度过滤、周复盘生成、ANKS 归档与并发读写安全）。
+
+速记文件流程检查：`npm run test:e2e:memo`，仅在操作系统临时目录创建测试文件。结果写入临时目录的 `crisp-pulse-memo-workflow-results.json`，可通过 `PULSE_MEMO_REPORT` 指定路径。
+
+回收站与录音的并发安全检查：`npm run test:e2e:safety`。速记转 Tempo 任务的跨插件检查：`npm run test:e2e:tempo`，默认使用相邻目录的 `crisp-tempo` 源码（可用 `CRISP_TEMPO_REPO` 指定），找不到时跳过。批注记为想法的跨插件检查：`npm run test:e2e:annotations`，默认使用相邻目录的 `crisp-annotations` 源码（可用 `CRISP_ANNOTATIONS_REPO` 指定），找不到时跳过。速记录音转写的跨插件检查：`npm run test:e2e:asr`，默认使用相邻目录的 `crisp-asr` 源码（可用 `CRISP_ASR_REPO` 指定），只在临时目录写文件，识别服务的 HTTP 返回值是模拟的，不用真实密钥；找不到 ASR 源码时跳过。
+
+速记界面检查：在已加载当前插件的 Obsidian 中执行 `scripts/memo-runtime.e2e.js`（通过 `obsidian vault="库名" eval code="$(cat scripts/memo-runtime.e2e.js)"`）。它使用隔离 DOM 和延迟的内存保存，验证重复提交、草稿、Markdown、选区与筛选反馈，不写用户笔记；JSON 中 `passed: true` 表示全部通过。
+
+---
+
 ## 👨‍💻 作者与社区
 
 - **作者**：小红书 [@letschips](https://xhslink.cn/m/3MwtKu4822b)
