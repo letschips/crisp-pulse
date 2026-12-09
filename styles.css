@@ -1020,6 +1020,7 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pulse-tl-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-top: -10px; }
 .crisp-pulse-view .pulse-tl-bar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; min-width: 0; }
 .crisp-pulse-view .pulse-tl-summary { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.crisp-pulse-view .pulse-tl-minor-toggle[aria-pressed="true"] { color: var(--text-normal); border-color: color-mix(in srgb, var(--interactive-accent) 45%, var(--background-modifier-border)); background: color-mix(in srgb, var(--interactive-accent) 10%, transparent) !important; }
 .crisp-pulse-view .pulse-tl-focus-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--domain-color, var(--text-muted)); }
 .crisp-pulse-view .pulse-tl-focus-clear { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: none !important; box-shadow: none !important; color: var(--text-muted); font-size: 13px; line-height: 1; cursor: pointer; }
 .crisp-pulse-view .pulse-tl-focus-clear:hover { color: var(--text-normal); background: var(--background-modifier-hover) !important; }
@@ -1057,10 +1058,17 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pulse-tl-lane-head:focus-visible { outline: 2px solid var(--domain-color, var(--interactive-accent)); outline-offset: -2px; }
 .crisp-pulse-view .pulse-tl-lane-head.is-dim { opacity: 0.28; }
 .crisp-pulse-view .pulse-tl-lane-head.is-dim:hover { opacity: 0.72; }
+/* 14 天以上没编辑的主题：只淡化文字和圆点，不动整个按钮的 opacity（那是聚焦变暗用的） */
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet .pulse-tl-lane-label { color: var(--text-faint); }
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet .pulse-tl-lane-dot { opacity: 0.4; }
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet[aria-pressed="true"] .pulse-tl-lane-label { color: var(--text-normal); }
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet[aria-pressed="true"] .pulse-tl-lane-dot { opacity: 1; }
 .crisp-pulse-view .pulse-tl-lane-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--domain-color, var(--text-muted)); }
 .crisp-pulse-view .pulse-tl-lane-label { writing-mode: vertical-rl; text-orientation: mixed; max-height: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 550; line-height: 1.2; color: var(--text-normal); }
 .crisp-pulse-view .pulse-tl-head-right { flex: 1; min-width: 0; display: flex; align-items: center; padding-right: 14px; }
 .crisp-pulse-view .pulse-tl-head-status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 5px 0 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--domain-color, var(--text-muted)) 38%, var(--background-modifier-border)); background: color-mix(in srgb, var(--domain-color, var(--text-normal)) 9%, var(--background-primary)); font-size: 11.5px; font-weight: 550; color: var(--text-normal); white-space: nowrap; }
+.crisp-pulse-view .pulse-tl-head-status { max-width: 100%; min-width: 0; }
+.crisp-pulse-view .pulse-tl-head-stats { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-muted); font-weight: 450; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-tl-stage { position: relative; background: var(--background-primary); }
 .crisp-pulse-view .pulse-tl-svg { position: absolute; inset: 0; display: block; pointer-events: none; z-index: 0; }
 .crisp-pulse-view .pulse-tl-grid { stroke: var(--background-modifier-border); stroke-opacity: 0.44; stroke-width: 1; }
@@ -1083,11 +1091,14 @@ body.theme-dark .crisp-pulse-view .pulse-tl-capsule { fill-opacity: 0.28; }
 .crisp-pulse-view .pulse-tl-thread { stroke: color-mix(in srgb, var(--text-normal) 22%, transparent); stroke-width: 1; }
 .crisp-pulse-view .pulse-tl-dot { fill: var(--domain-color); }
 .crisp-pulse-view .pulse-tl-dot.is-dim { opacity: 0.18; }
+/* 当天新建：实心；只是修改：空心描边 */
+.crisp-pulse-view .pulse-tl-dot.is-edited { fill: var(--background-primary); stroke: var(--domain-color); stroke-width: 1.4; }
 .crisp-pulse-view .pulse-tl-spine-dot { fill: var(--domain-color); stroke: var(--background-primary); stroke-width: 1.25; }
 .crisp-pulse-view .pulse-tl-leader { stroke: color-mix(in srgb, var(--text-normal) 20%, transparent); stroke-width: 1; }
 .crisp-pulse-view .pulse-tl-leader.is-branch { stroke: color-mix(in srgb, var(--text-normal) 24%, transparent); stroke-dasharray: 2 2; }
 .crisp-pulse-view .pulse-tl-ev-group.pulse-tl-hl .pulse-tl-thread { stroke: var(--domain-color); stroke-width: 1.75; }
 .crisp-pulse-view .pulse-tl-ev-group.pulse-tl-hl .pulse-tl-dot { stroke: var(--background-primary); stroke-width: 1.5; }
+.crisp-pulse-view .pulse-tl-ev-group.pulse-tl-hl .pulse-tl-dot.is-edited { stroke: var(--domain-color); stroke-width: 2; }
 .crisp-pulse-view .pulse-tl-ev-group.pulse-tl-hl .pulse-tl-spine-dot { stroke: var(--domain-color); stroke-width: 2; }
 .crisp-pulse-view .pulse-tl-leader.pulse-tl-hl { stroke: color-mix(in srgb, var(--text-normal) 60%, transparent); stroke-width: 1.5; stroke-dasharray: none; }
 .crisp-pulse-view .pulse-tl-cards { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -1110,6 +1121,7 @@ body.theme-dark .crisp-pulse-view .pulse-tl-hover { box-shadow: 0 8px 24px rgb(0
 .crisp-pulse-view .pulse-tl-hover[hidden] { display: none; }
 .crisp-pulse-view .pulse-tl-hover-title { color: var(--text-normal); font-size: 12.5px; font-weight: 600; line-height: 1.35; word-break: break-word; }
 .crisp-pulse-view .pulse-tl-hover-meta { margin-top: 3px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.crisp-pulse-view .pulse-tl-hover-work { margin-top: 2px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-tl-hover-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
 .crisp-pulse-view .pulse-tl-hover-tag { padding: 1px 6px; border-radius: 5px; background: var(--background-modifier-hover); color: var(--text-muted); font-size: 10.5px; }
 .crisp-pulse-view .pulse-tl-hover-tag.is-matched { color: var(--text-normal); background: color-mix(in srgb, var(--domain-color) 14%, var(--background-primary)); border: 1px solid color-mix(in srgb, var(--domain-color) 35%, transparent); }
