@@ -4296,3 +4296,15 @@ body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-righ
 .crisp-pulse-view .pulse-domain-week { justify-content: flex-start; }
 .crisp-pulse-view .pulse-domain-week[data-current]::after { inset-inline-start: var(--domain-elapsed, 50%); }
 .pulse-contribution-tip-row.is-zero { opacity: .45; }
+
+/* 引用速记的选择框：正文最多两行，日期和相关词在下方 */
+.crisp-pulse-memo-quote-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.crisp-pulse-memo-quote-meta {
+  display: block;
+  color: var(--text-muted);
+}
