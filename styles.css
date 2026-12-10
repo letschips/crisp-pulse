@@ -3509,6 +3509,14 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
 }
+/* 地形扫描画风的动画层：盖在地平线上，沿用同样的上沿渐隐 */
+.crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-terrain-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: auto;
+  pointer-events: none;
+}
 .crisp-pulse-view .crisp-pulse-footer-tip {
   position: absolute;
   transform: translate(-50%, calc(-100% - 8px));
