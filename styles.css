@@ -1064,7 +1064,20 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pulse-tl-lane-head.is-quiet[aria-pressed="true"] .pulse-tl-lane-label { color: var(--text-normal); }
 .crisp-pulse-view .pulse-tl-lane-head.is-quiet[aria-pressed="true"] .pulse-tl-lane-dot { opacity: 1; }
 .crisp-pulse-view .pulse-tl-lane-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--domain-color, var(--text-muted)); }
-.crisp-pulse-view .pulse-tl-lane-label { writing-mode: vertical-rl; text-orientation: mixed; max-height: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 550; line-height: 1.2; color: var(--text-normal); }
+.crisp-pulse-view .pulse-tl-lane-label { writing-mode: vertical-rl; text-orientation: mixed; max-height: 50px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 550; line-height: 1.2; color: var(--text-normal); }
+/* 列头迷你活跃条：竖排列头贴底；宽屏横排列头里绝对定位在底部 */
+.crisp-pulse-view .pulse-tl-spark { display: flex; align-items: flex-end; gap: 0.5px; flex: none; width: 100%; height: 12px; margin-top: auto; padding: 0 2px; box-sizing: border-box; pointer-events: none; }
+.crisp-pulse-view .pulse-tl-spark i { flex: 1 1 0; min-width: 0; border-radius: 1px 1px 0 0; background: var(--domain-color, var(--text-muted)); opacity: 0.85; }
+.crisp-pulse-view .pulse-tl-spark i.is-empty { height: 1px !important; background: var(--background-modifier-border); opacity: 1; }
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet .pulse-tl-spark i:not(.is-empty) { opacity: 0.38; }
+.crisp-pulse-view .pulse-tl-lane-head.is-quiet[aria-pressed="true"] .pulse-tl-spark i:not(.is-empty) { opacity: 0.85; }
+/* 宽屏：标签横排、相邻两列上下错开，每个标签可用约两列宽 */
+.crisp-pulse-view .pulse-tl-board.has-row-heads .pulse-tl-head-track { min-height: 58px; }
+.crisp-pulse-view .pulse-tl-lane-head.is-row { position: relative; display: block; min-height: 0; height: 58px !important; padding: 0; overflow: visible; }
+.crisp-pulse-view .pulse-tl-lane-chip { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; max-width: calc(var(--pulse-tl-lane-w, 40px) * 2 - 8px); white-space: nowrap; line-height: 16px; }
+.crisp-pulse-view .pulse-tl-lane-head.is-row-b .pulse-tl-lane-chip { top: 27px; }
+.crisp-pulse-view .pulse-tl-lane-head.is-row .pulse-tl-lane-label { writing-mode: horizontal-tb; max-height: none; min-width: 0; line-height: 16px; }
+.crisp-pulse-view .pulse-tl-lane-head.is-row .pulse-tl-spark { position: absolute; left: 3px; right: 3px; bottom: 4px; width: auto; height: 14px; gap: 1px; padding: 0; }
 .crisp-pulse-view .pulse-tl-head-right { flex: 1; min-width: 0; display: flex; align-items: center; padding-right: 14px; }
 .crisp-pulse-view .pulse-tl-head-status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 5px 0 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--domain-color, var(--text-muted)) 38%, var(--background-modifier-border)); background: color-mix(in srgb, var(--domain-color, var(--text-normal)) 9%, var(--background-primary)); font-size: 11.5px; font-weight: 550; color: var(--text-normal); white-space: nowrap; }
 .crisp-pulse-view .pulse-tl-head-status { max-width: 100%; min-width: 0; }
@@ -1123,6 +1136,25 @@ body.theme-dark .crisp-pulse-view .pulse-tl-hover { box-shadow: 0 8px 24px rgb(0
 .crisp-pulse-view .pulse-tl-hover-meta { margin-top: 3px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-tl-hover-work { margin-top: 2px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-tl-hover-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+/* 笔记生命线：悬停一篇时只留这篇的所有编辑日，其余淡出 */
+.crisp-pulse-view .pulse-tl-stage.is-life .pulse-tl-ev-group:not(.is-life),
+.crisp-pulse-view .pulse-tl-stage.is-life .pulse-tl-leader:not(.is-life),
+.crisp-pulse-view .pulse-tl-stage.is-life .pulse-tl-capsule { opacity: 0.18; }
+/* 背景保持不透明：后面穿过的引线不会透出来 */
+.crisp-pulse-view .pulse-tl-stage.is-life .pulse-tl-pill:not(.is-life) { border-color: color-mix(in srgb, var(--background-modifier-border) 45%, transparent); box-shadow: none !important; }
+.crisp-pulse-view .pulse-tl-stage.is-life .pulse-tl-pill:not(.is-life) > * { opacity: 0.28; }
+.crisp-pulse-view .pulse-tl-pill.is-life { border-color: color-mix(in srgb, var(--domain-color, var(--interactive-accent)) 70%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--domain-color, var(--interactive-accent)) 16%, transparent) !important; }
+.crisp-pulse-view .pulse-tl-life { pointer-events: none; }
+.crisp-pulse-view .pulse-tl-life-line { stroke: var(--domain-color); stroke-width: 2.5; stroke-linecap: round; }
+.crisp-pulse-view .pulse-tl-life-stub { stroke: var(--domain-color); stroke-width: 1.4; }
+.crisp-pulse-view .pulse-tl-life-node { fill: var(--background-primary); stroke: var(--domain-color); stroke-width: 2; }
+.crisp-pulse-view .pulse-tl-hover-life { margin-top: 8px; padding: 7px 9px 9px; border-radius: 8px; background: color-mix(in srgb, var(--domain-color) 9%, var(--background-primary)); }
+.crisp-pulse-view .pulse-tl-life-title { color: var(--text-normal); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.crisp-pulse-view .pulse-tl-life-stats { margin-top: 2px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.crisp-pulse-view .pulse-tl-life-strip { position: relative; height: 12px; margin: 8px 5px 0; }
+.crisp-pulse-view .pulse-tl-life-strip::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px solid color-mix(in srgb, var(--domain-color) 45%, transparent); }
+.crisp-pulse-view .pulse-tl-life-strip i { position: absolute; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: var(--domain-color); }
+.crisp-pulse-view .pulse-tl-life-strip i:not(.is-created) { background: var(--background-primary); box-shadow: inset 0 0 0 1.5px var(--domain-color); }
 .crisp-pulse-view .pulse-tl-hover-tag { padding: 1px 6px; border-radius: 5px; background: var(--background-modifier-hover); color: var(--text-muted); font-size: 10.5px; }
 .crisp-pulse-view .pulse-tl-hover-tag.is-matched { color: var(--text-normal); background: color-mix(in srgb, var(--domain-color) 14%, var(--background-primary)); border: 1px solid color-mix(in srgb, var(--domain-color) 35%, transparent); }
 .crisp-pulse-view .pulse-tl-popover { position: absolute; z-index: 5; display: flex; flex-direction: column; max-height: 280px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); box-shadow: 0 8px 26px rgb(0 0 0 / 0.18); overflow: hidden; }
@@ -2540,6 +2572,10 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 .crisp-pulse-poster-frame { align-self: center; width: fit-content; max-width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--background-modifier-border); line-height: 0; }
 .crisp-pulse-poster-frame img { display: block; width: auto; max-width: 100%; height: auto; max-height: 68vh; }
 .crisp-pulse-poster-frame img.is-feeding { animation: crisp-pulse-receipt-feed 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pulse-tl-export-toggle { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--text-muted); font-size: var(--font-ui-small); cursor: pointer; }
+.pulse-tl-export-frame { max-height: 68vh; overflow-y: auto; }
+.pulse-tl-export-frame img { width: min(540px, 100%); max-height: none; }
+.pulse-tl-export-probe { position: absolute; width: 0; height: 0; overflow: hidden; }
 @keyframes crisp-pulse-receipt-feed {
   from { opacity: 0.35; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
