@@ -2239,8 +2239,6 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   inset: 0;
   z-index: 29;
   background: color-mix(in srgb, var(--background-primary) 60%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 
 /* 只为接住 Obsidian 给最后一个 div 的底部留白，本身不占位 */
