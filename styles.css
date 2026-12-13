@@ -1907,6 +1907,10 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   min-width: 0;
 }
 
+.crisp-pulse-memo-advanced-fields input[type="date"] {
+  flex-basis: 11em;
+}
+
 .crisp-pulse-memo-check {
   display: inline-flex;
   align-items: center;
