@@ -1041,6 +1041,10 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pulse-tl-week:hover .pulse-tl-week-bar,
 .crisp-pulse-view .pulse-tl-week[aria-expanded="true"] .pulse-tl-week-bar { opacity: 1; }
 .crisp-pulse-view .pulse-tl-week-detail { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--background-modifier-border); }
+.crisp-pulse-view .pulse-tl-week-actions { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.crisp-pulse-view .pulse-tl-week-actions button.pulse-tl-nav-button { height: auto !important; max-width: 100%; padding-block: 5px; line-height: 1.35; white-space: normal; }
+.crisp-pulse-view .pulse-tl-week-actions button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
+.is-phone .crisp-pulse-view .pulse-tl-week-actions button.pulse-tl-nav-button { min-height: 40px; }
 .crisp-pulse-view .pulse-tl-week-list { max-height: min(30vh, 240px); overflow-y: auto; margin-top: 6px; scrollbar-width: thin; }
 .crisp-pulse-view .pulse-tl-week-day { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
 .crisp-pulse-view .pulse-tl-week-day time { padding-top: 7px; }
@@ -2119,9 +2123,50 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 }
 
 /* Tempo 任务状态 */
-.crisp-pulse-memo-tempo {
+.crisp-pulse-memo-tempo,
+.crisp-pulse-memo-tempo-preview {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  min-width: 0;
   margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.crisp-pulse-memo-tempo-preview {
+  padding: 5px 8px;
+  border-inline-start: 2px solid var(--memo-accent);
+  background: var(--memo-accent-soft);
+  border-radius: 4px;
+}
+
+.crisp-pulse-memo-tempo-preview:empty,
+.crisp-pulse-memo-composer.is-docked:not(.is-open) .crisp-pulse-memo-tempo-preview {
+  display: none;
+}
+
+.crisp-pulse-memo-tempo-title {
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.crisp-pulse-memo-view button.crisp-pulse-memo-tempo-retry,
+.crisp-pulse-memo-tempo-preview button:first-of-type {
+  color: var(--text-accent);
+}
+
+.crisp-pulse-memo-view :is(.crisp-pulse-memo-tempo, .crisp-pulse-memo-tempo-preview) button {
+  max-width: 100%;
+  white-space: normal;
+  min-height: 26px;
+}
+
+.is-mobile .crisp-pulse-memo-view :is(.crisp-pulse-memo-tempo, .crisp-pulse-memo-tempo-preview) button {
+  min-height: 36px;
 }
 
 .crisp-pulse-memo-view button.crisp-pulse-memo-tempo-chip {
@@ -2568,6 +2613,66 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   padding: 24px 0;
 }
 
+/* 最近七天逐条处理：窄侧栏和手机允许换行，长速记在卡片内滚动。 */
+.crisp-pulse-memo-view button.crisp-pulse-triage-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+  height: auto;
+  padding: 8px 12px;
+  border-radius: var(--memo-radius);
+  background-color: var(--memo-accent-soft);
+  color: var(--memo-accent);
+  box-shadow: none;
+  white-space: normal;
+}
+
+.crisp-pulse-triage-entry span:last-child,
+.crisp-pulse-triage-meta {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+}
+
+.crisp-pulse-memo-triage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.crisp-pulse-memo-triage h3 { margin: 0; }
+
+.crisp-pulse-triage-text {
+  padding: 12px;
+  background-color: var(--background-secondary);
+  border-radius: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 36vh;
+  min-height: 4em;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.crisp-pulse-triage-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.crisp-pulse-memo-triage button {
+  min-height: 40px;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.crisp-pulse-memo-triage button:disabled { opacity: 0.5; }
+.is-mobile .crisp-pulse-memo-triage button,
+.is-mobile .crisp-pulse-memo-view button.crisp-pulse-triage-entry { min-height: 44px; }
+
 .crisp-pulse-memo-modal-input {
   width: 100%;
   min-height: 80px;
@@ -2873,7 +2978,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   background: color-mix(in srgb, var(--background-primary) 28%, transparent);
 }
 body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-view
-:is(button.crisp-pulse-tab-btn:not(.is-active):not(:disabled),select.crisp-pulse-scope-select) {
+:is(button.crisp-pulse-tab-btn:not(.is-active):not(:disabled),select.crisp-pulse-scope-select):not(:where(.crisp-pulse-view .crisp-pulse-header *)) {
   background-color: var(--pulse-ui-soft) !important;
   box-shadow: inset 0 1px 0 var(--pulse-glass-rim) !important;
 }
@@ -3449,6 +3554,112 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 }
 .crisp-pulse-view .crisp-pulse-banner canvas { object-position: left center; image-rendering: pixelated; }
 .crisp-pulse-view .crisp-pulse-banner img { object-position: center 35%; }
+.crisp-pulse-view .crisp-pulse-banner.pulse-landscape-sky {
+  margin-bottom: -52px;
+  background: var(--background-primary);
+  mask-image: linear-gradient(#000 54%, rgba(0,0,0,.94) 59%, rgba(0,0,0,.32) 66%, transparent 75%);
+}
+.crisp-pulse-view .crisp-pulse-banner.pulse-terrain-sky {
+  margin-bottom: -76px;
+  background: linear-gradient(var(--background-primary) 36%, transparent 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.pulse-terrain-sky canvas:not(.crisp-pulse-celestial) {
+  -webkit-mask-image: linear-gradient(#000 39%, rgba(0,0,0,.85) 48%, transparent 64%);
+  mask-image: linear-gradient(#000 39%, rgba(0,0,0,.85) 48%, transparent 64%);
+}
+.crisp-pulse-header-scope { position: relative; min-width: 0; }
+.crisp-pulse-header-scope select.crisp-pulse-scope-select {
+  appearance: none;
+  padding-right: 26px;
+  background-image: none;
+}
+.crisp-pulse-header-scope span {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%);
+  display: flex;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.crisp-pulse-header-scope span svg { width: 13px; height: 13px; }
+.crisp-pulse-view .crisp-pulse-header { padding-bottom: 10px; gap: 8px 18px; }
+.crisp-pulse-view .crisp-pulse-header::after {
+  background: linear-gradient(to right, transparent, var(--pulse-ui-border) 10% 90%, transparent);
+}
+.crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-icon {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  width: 24px;
+}
+.crisp-pulse-view .crisp-pulse-title-icon-svg rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.7);
+}
+.crisp-pulse-view .crisp-pulse-header button.crisp-pulse-tab-btn,
+.crisp-pulse-view .crisp-pulse-header select.crisp-pulse-scope-select {
+  border: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  font-size: var(--font-ui-small);
+}
+.crisp-pulse-view .crisp-pulse-header :is(button,select):focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+.crisp-pulse-view .crisp-pulse-header :is(button,select):hover {
+  background-color: var(--background-modifier-hover) !important;
+  color: var(--text-normal) !important;
+}
+.crisp-pulse-view .crisp-pulse-header button.crisp-pulse-tab-btn.is-active {
+  position: relative;
+  background: transparent !important;
+  color: var(--text-normal) !important;
+  font-weight: 600;
+}
+.crisp-pulse-view .crisp-pulse-header button.is-active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--interactive-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--interactive-accent) 40%, transparent);
+}
+.crisp-pulse-view .crisp-pulse-header > .crisp-pulse-actions button.crisp-pulse-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+}
+.crisp-pulse-view .crisp-pulse-header button svg { width: 16px; height: 16px; }
+.crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-group { max-width: 100%; }
+.crisp-pulse-view .crisp-pulse-title-group > .crisp-pulse-actions { min-width: 0; max-width: 100%; }
+@container (max-width: 680px) {
+  .crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-icon { display: none; }
+  .crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-group { width: 100%; }
+  .crisp-pulse-view .crisp-pulse-title-group > .crisp-pulse-actions { width: 100%; gap: 2px; }
+  .crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-group button.crisp-pulse-tab-btn {
+    flex: 1 0 auto;
+    font-size: clamp(12px, 3.8cqi, var(--font-ui-small));
+    padding-inline: 3px;
+  }
+  .crisp-pulse-view .crisp-pulse-header > .crisp-pulse-actions { margin-left: auto; }
+}
+@container (max-width: 320px) {
+  .crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-group button.crisp-pulse-tab-btn { flex-basis: 30%; }
+}
 /* Sun by day, moon by night: a small pixel canvas placed in percent so narrow panes never crop it. */
 .crisp-pulse-view .crisp-pulse-banner { position: relative; }
 .crisp-pulse-view .crisp-pulse-banner canvas.crisp-pulse-celestial { position: absolute; left: 0; top: 0; width: auto; height: 22.32%; aspect-ratio: 1; transform: translate(-50%, -50%); image-rendering: pixelated; }
@@ -3457,6 +3668,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view.has-banner .crisp-pulse-wrapper { position: relative; }
 @container (max-width: 500px) {
   .crisp-pulse-view .crisp-pulse-banner { height: 150px; margin-bottom: -56px; }
+  .crisp-pulse-view .crisp-pulse-banner.pulse-terrain-sky { margin-bottom: -51px; }
+  .crisp-pulse-view .crisp-pulse-banner.pulse-landscape-sky { margin-bottom: -36px; }
 }
 .crisp-pulse-banner-status:empty { display: none; }
 
@@ -3529,6 +3742,9 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   image-rendering: pixelated;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
+}
+.crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-ground > canvas:first-child {
+  mask-image: linear-gradient(transparent 12%, rgba(0,0,0,.12) 23%, #000 52%);
 }
 /* 地形扫描画风的动画层：盖在地平线上，沿用同样的上沿渐隐 */
 .crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-terrain-scan {
@@ -3618,6 +3834,15 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   .crisp-pulse-view .crisp-pulse-footer-links { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
   .crisp-pulse-view .crisp-pulse-footer-caption { grid-column: 1 / -1; grid-row: 3; text-align: left; }
   .crisp-pulse-view .crisp-pulse-footer-ground { height: 168px; }
+  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-info {
+    position: relative;
+    padding-top: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-caption { grid-row: 2; }
+  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-links { justify-content: space-between; gap: 0 10px; }
+  .crisp-pulse-view:not(.pulse-scene-terrain) button.crisp-pulse-footer-link { min-height: 44px; min-width: 44px; }
 }
 
 /* Today's pomodoros: pixel tomatoes in the same pixel language as the banner and footer. */
