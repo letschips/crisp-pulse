@@ -3555,19 +3555,13 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view .crisp-pulse-banner canvas { object-position: left center; image-rendering: pixelated; }
 .crisp-pulse-view .crisp-pulse-banner img { object-position: center 35%; }
 .crisp-pulse-view .crisp-pulse-banner.pulse-landscape-sky {
-  margin-bottom: -52px;
   background: var(--background-primary);
-  mask-image: linear-gradient(#000 54%, rgba(0,0,0,.94) 59%, rgba(0,0,0,.32) 66%, transparent 75%);
+}
+.crisp-pulse-view.has-banner .crisp-pulse-header :is(button, select) {
+  text-shadow: 0 1px 3px var(--background-primary);
 }
 .crisp-pulse-view .crisp-pulse-banner.pulse-terrain-sky {
-  margin-bottom: -76px;
   background: linear-gradient(var(--background-primary) 36%, transparent 100%);
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-.pulse-terrain-sky canvas:not(.crisp-pulse-celestial) {
-  -webkit-mask-image: linear-gradient(#000 39%, rgba(0,0,0,.85) 48%, transparent 64%);
-  mask-image: linear-gradient(#000 39%, rgba(0,0,0,.85) 48%, transparent 64%);
 }
 .crisp-pulse-header-scope { position: relative; min-width: 0; }
 .crisp-pulse-header-scope select.crisp-pulse-scope-select {
@@ -3595,6 +3589,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   color: var(--text-muted);
   width: 24px;
 }
+svg.crisp-pulse rect,
 .crisp-pulse-view .crisp-pulse-title-icon-svg rect {
   fill: none;
   stroke: currentColor;
@@ -3668,8 +3663,6 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view.has-banner .crisp-pulse-wrapper { position: relative; }
 @container (max-width: 500px) {
   .crisp-pulse-view .crisp-pulse-banner { height: 150px; margin-bottom: -56px; }
-  .crisp-pulse-view .crisp-pulse-banner.pulse-terrain-sky { margin-bottom: -51px; }
-  .crisp-pulse-view .crisp-pulse-banner.pulse-landscape-sky { margin-bottom: -36px; }
 }
 .crisp-pulse-banner-status:empty { display: none; }
 
@@ -3742,9 +3735,6 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   image-rendering: pixelated;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 45%);
-}
-.crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-ground > canvas:first-child {
-  mask-image: linear-gradient(transparent 12%, rgba(0,0,0,.12) 23%, #000 52%);
 }
 /* 地形扫描画风的动画层：盖在地平线上，沿用同样的上沿渐隐 */
 .crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-terrain-scan {
@@ -3829,20 +3819,16 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 @media (prefers-reduced-motion: reduce) { .crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-voyager { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .crisp-pulse-view .crisp-pulse-footer-tip { transition: none; } }
 @container (max-width: 600px) {
-  /* 品牌和入口共一行；面板太窄放不下时入口在右侧换行，不挤出面板 */
-  .crisp-pulse-view .crisp-pulse-footer-info { grid-template-columns: auto minmax(0, 1fr); }
-  .crisp-pulse-view .crisp-pulse-footer-links { flex-wrap: wrap; justify-content: flex-end; row-gap: 2px; }
-  .crisp-pulse-view .crisp-pulse-footer-caption { grid-column: 1 / -1; grid-row: 3; text-align: left; }
-  .crisp-pulse-view .crisp-pulse-footer-ground { height: 168px; }
-  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-info {
+  .crisp-pulse-view .crisp-pulse-footer-ground { height: 168px; margin-top: -64px; }
+  .crisp-pulse-view .crisp-pulse-footer-info {
     position: relative;
     padding-top: 8px;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 4px;
   }
-  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-caption { grid-row: 2; }
-  .crisp-pulse-view:not(.pulse-scene-terrain) .crisp-pulse-footer-links { justify-content: space-between; gap: 0 10px; }
-  .crisp-pulse-view:not(.pulse-scene-terrain) button.crisp-pulse-footer-link { min-height: 44px; min-width: 44px; }
+  .crisp-pulse-view .crisp-pulse-footer-caption { grid-row: 2; text-align: left; }
+  .crisp-pulse-view .crisp-pulse-footer-links { flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+  .crisp-pulse-view button.crisp-pulse-footer-link { min-height: 44px; min-width: 44px; }
 }
 
 /* Today's pomodoros: pixel tomatoes in the same pixel language as the banner and footer. */
