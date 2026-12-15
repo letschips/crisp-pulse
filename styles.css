@@ -3707,9 +3707,6 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view .crisp-pulse-banner.pulse-landscape-sky {
   background: var(--background-primary);
 }
-.crisp-pulse-view.has-banner .crisp-pulse-header :is(button, select) {
-  text-shadow: 0 1px 3px var(--background-primary);
-}
 .crisp-pulse-view .crisp-pulse-banner.pulse-terrain-sky {
   background: linear-gradient(var(--background-primary) 36%, transparent 100%);
 }
@@ -3804,6 +3801,44 @@ svg.crisp-pulse rect,
 }
 @container (max-width: 320px) {
   .crisp-pulse-view .crisp-pulse-header .crisp-pulse-title-group button.crisp-pulse-tab-btn { flex-basis: 30%; }
+}
+/* Glass chips over the scenery: the landscape shows through a tinted fill, a hairline edge and a top highlight.
+   No backdrop-filter: it leaves ghost frames in translucent windows. */
+.crisp-pulse-view.has-banner .crisp-pulse-header {
+  --pulse-glass-fill: color-mix(in srgb, var(--background-primary) 42%, transparent);
+  --pulse-glass-hover: color-mix(in srgb, var(--background-primary) 64%, transparent);
+  --pulse-glass-edge: color-mix(in srgb, var(--text-normal) 15%, transparent);
+  --pulse-glass-shine: rgba(255, 255, 255, .45);
+}
+body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
+  --pulse-glass-fill: color-mix(in srgb, var(--background-primary) 34%, transparent);
+  --pulse-glass-hover: color-mix(in srgb, var(--background-primary) 56%, transparent);
+  --pulse-glass-edge: rgba(255, 255, 255, .14);
+  --pulse-glass-shine: rgba(255, 255, 255, .08);
+}
+.crisp-pulse-view.has-banner .crisp-pulse-header :is(button.crisp-pulse-tab-btn, select.crisp-pulse-scope-select, .crisp-pulse-title-icon) {
+  border: 1px solid var(--pulse-glass-edge) !important;
+  border-radius: 10px !important;
+  background-color: var(--pulse-glass-fill) !important;
+  box-shadow: inset 0 1px 0 var(--pulse-glass-shine), 0 1px 2px rgba(0, 0, 0, .06) !important;
+  color: var(--text-normal) !important;
+}
+.crisp-pulse-view.has-banner .crisp-pulse-header button.crisp-pulse-tab-btn { min-height: 34px; padding-inline: 14px; }
+.crisp-pulse-view.has-banner .crisp-pulse-header > .crisp-pulse-actions button.crisp-pulse-tab-btn { width: 34px; padding: 0; }
+.crisp-pulse-view.has-banner .crisp-pulse-header .crisp-pulse-title-icon { width: 34px; height: 34px; }
+.crisp-pulse-view.has-banner .crisp-pulse-header select.crisp-pulse-scope-select { height: 34px; }
+.crisp-pulse-view.has-banner .crisp-pulse-header :is(button, select):hover { background-color: var(--pulse-glass-hover) !important; }
+.crisp-pulse-view.has-banner .crisp-pulse-header button.crisp-pulse-tab-btn.is-active {
+  border-color: transparent !important;
+  background-color: var(--interactive-accent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 3px rgba(0, 0, 0, .12) !important;
+  color: var(--text-on-accent) !important;
+}
+.crisp-pulse-view.has-banner .crisp-pulse-header button.is-active::after { display: none; }
+.crisp-pulse-view.has-banner .crisp-pulse-title-group > .crisp-pulse-actions { gap: 8px; }
+@container (max-width: 680px) {
+  .crisp-pulse-view.has-banner .crisp-pulse-title-group > .crisp-pulse-actions { gap: 4px; }
+  .crisp-pulse-view.has-banner .crisp-pulse-header .crisp-pulse-title-group button.crisp-pulse-tab-btn { padding-inline: 6px; }
 }
 /* Sun by day, moon by night: a small pixel canvas placed in percent so narrow panes never crop it. */
 .crisp-pulse-view .crisp-pulse-banner { position: relative; }
