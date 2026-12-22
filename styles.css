@@ -2997,6 +2997,10 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   .crisp-pulse-poster-frame img.is-feeding { animation: none; }
 }
 .crisp-pulse-poster-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.crisp-pulse-export-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: var(--font-ui-small); }
+.crisp-pulse-export-saved:empty { display: none; }
+.crisp-pulse-export-saved span { min-width: 0; overflow-wrap: anywhere; user-select: text; }
+.crisp-pulse-export-saved button { flex: none; }
 /* 年度放映 */
 .crisp-pulse-yearly-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .crisp-pulse-yearly-tools .pulse-v2-seg { margin-bottom: 0; }
