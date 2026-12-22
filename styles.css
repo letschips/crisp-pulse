@@ -1427,9 +1427,9 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 /* Moon calendar: warm moonlight on a quiet disc; unrecorded days are only an outline. */
 .crisp-pulse-analytics { --pulse-moon-lit: #dea648; --pulse-moon-dark: #e1ddd6; --pulse-moon-halo: #dea648; }
 .theme-dark .crisp-pulse-analytics { --pulse-moon-lit: #f2dca2; --pulse-moon-dark: #2a2d33; --pulse-moon-halo: #f2dca2; }
-.crisp-pulse-moon-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px 36px; }
+.crisp-pulse-moon-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 28px 36px; }
 /* One or two months: give the calendar room instead of a narrow column beside empty space. */
-.crisp-pulse-moon-months.is-few { grid-template-columns: repeat(auto-fit, minmax(280px, 520px)); justify-content: center; }
+.crisp-pulse-moon-months.is-few { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 520px)); justify-content: center; }
 .crisp-pulse-moon-months.is-few .crisp-pulse-moon svg { max-width: 44px; }
 .crisp-pulse-moon-months.is-few .crisp-pulse-moon-grid { gap: 8px 4px; }
 .crisp-pulse-moon-months.is-few .crisp-pulse-moon-title { text-align: center; font-size: 14px; }
@@ -3673,7 +3673,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view .crisp-pulse-review-workspace .crisp-pulse-review-more { margin-left: -8px; }
 .crisp-pulse-view .crisp-pulse-review-workspace .crisp-pulse-review-memo-results .crisp-pulse-review-more { margin-left: 0; }
 .crisp-pulse-review-crumbs { margin-left: -6px; }
-.crisp-pulse-view .crisp-pulse-review-change { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(150px, auto); align-items: center; gap: 16px; width: 100%; height: auto; margin: 0; padding: 10px 8px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; text-align: left; color: var(--text-normal); font-weight: 400; }
+.crisp-pulse-view .crisp-pulse-review-change { display: grid; grid-template-columns: var(--pulse-change-name, 92px) minmax(0, 1fr) minmax(150px, auto); align-items: center; gap: 16px; width: 100%; height: auto; margin: 0; padding: 10px 8px; border: 0; border-radius: 10px; background: transparent; box-shadow: none; text-align: left; color: var(--text-normal); font-weight: 400; }
 .crisp-pulse-view button.crisp-pulse-review-change:hover { background: var(--background-modifier-hover); }
 .crisp-pulse-review-change + .crisp-pulse-review-change { border-top: 1px solid color-mix(in srgb, var(--pulse-ui-border, var(--background-modifier-border)) 60%, transparent); }
 .crisp-pulse-review-change-name { font-size: 13px; color: var(--text-muted); }
@@ -3796,10 +3796,10 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 @container (max-width: 560px) {
   .crisp-pulse-view.pulse-v2 .pulse-v2-inset.crisp-pulse-review-period { padding: 14px; }
   .crisp-pulse-review-period-range { font-size: 18px; }
-  .crisp-pulse-view .crisp-pulse-review-change { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name figures" "bars bars"; row-gap: 6px; }
-  .crisp-pulse-review-change-name { grid-area: name; }
+  .crisp-pulse-view .crisp-pulse-review-change { grid-template-columns: minmax(min(var(--pulse-change-name, 92px), 38%), 1fr) auto; grid-template-areas: "name figures" "bars bars"; row-gap: 6px; }
+  .crisp-pulse-review-change-name { grid-area: name; white-space: normal; }
   .crisp-pulse-review-change-bars { grid-area: bars; }
-  .crisp-pulse-review-change-figures { grid-area: figures; flex-direction: row; align-items: baseline; gap: 8px; }
+  .crisp-pulse-review-change-figures { grid-area: figures; flex-flow: row wrap; justify-content: flex-end; align-items: baseline; gap: 0 8px; }
   .crisp-pulse-review-change-prev { display: none; }
   .crisp-pulse-view .crisp-pulse-review-folder { grid-template-columns: minmax(70px, 34%) minmax(0, 1fr) auto; gap: 8px; }
   .crisp-pulse-review-flow { grid-template-columns: minmax(0, 1fr); gap: 14px; }
