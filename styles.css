@@ -899,7 +899,7 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 .theme-dark .pulse-contribution-edits { --pulse-band: #6099d3; }
 .theme-dark .pulse-contribution-links { --pulse-band: #6ca341; }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) > .crisp-pulse-analytics-summary { align-items: center; gap: 8px 12px; margin-bottom: 6px; }
-.crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) > .crisp-pulse-analytics-summary > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) > .crisp-pulse-analytics-summary > div.pulse-contribution-primary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) .crisp-pulse-analytics-label { margin: 0; font-size: 12px; }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) .crisp-pulse-analytics-total { order: -1; white-space: nowrap; font-size: clamp(23px, 4cqw, 30px); }
 .crisp-pulse-view.pulse-v2 .pulse-v2-seg.pulse-contribution-mode { margin: 0; align-self: center; }
