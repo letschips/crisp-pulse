@@ -885,19 +885,23 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 .pulse-chart-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
 .crisp-pulse-analytics-empty { padding: 10px 0 16px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
 
-/* Contribution stream: quieter area fills in the day-strip hue families. */
-.pulse-contribution-notes { --pulse-band: #b85572; }
-.pulse-contribution-words { --pulse-band: #625095; }
-.pulse-contribution-tasks { --pulse-band: #008674; }
-.pulse-contribution-focus { --pulse-band: #b3613b; }
-.pulse-contribution-edits { --pulse-band: #386ea7; }
-.pulse-contribution-links { --pulse-band: #507c23; }
-.theme-dark .pulse-contribution-notes { --pulse-band: #c65d7c; }
-.theme-dark .pulse-contribution-words { --pulse-band: #9181d0; }
-.theme-dark .pulse-contribution-tasks { --pulse-band: #159b83; }
-.theme-dark .pulse-contribution-focus { --pulse-band: #c77d46; }
-.theme-dark .pulse-contribution-edits { --pulse-band: #6099d3; }
-.theme-dark .pulse-contribution-links { --pulse-band: #6ca341; }
+/* One colour per kind of effort, shared by every page: stream, spectrum, river, year ring and comparisons. */
+.crisp-pulse-view { --pulse-chart-notes: #b85572; --pulse-chart-words: #625095; --pulse-chart-tasks: #008674; --pulse-chart-focus: #b3613b; --pulse-chart-edits: #386ea7; --pulse-chart-links: #507c23; --pulse-chart-active: #4fae8c; --pulse-chart-score: color-mix(in srgb, var(--text-normal) 68%, transparent); }
+.theme-dark .crisp-pulse-view { --pulse-chart-notes: #c65d7c; --pulse-chart-words: #9181d0; --pulse-chart-tasks: #159b83; --pulse-chart-focus: #c77d46; --pulse-chart-edits: #6099d3; --pulse-chart-links: #6ca341; --pulse-chart-active: #74cfa0; }
+.pulse-chart-fill-notes { fill: var(--pulse-chart-notes); background: var(--pulse-chart-notes); } .pulse-chart-stroke-notes { stroke: var(--pulse-chart-notes); } .pulse-chart-stop-notes { stop-color: var(--pulse-chart-notes); }
+.pulse-chart-fill-words { fill: var(--pulse-chart-words); background: var(--pulse-chart-words); } .pulse-chart-stroke-words { stroke: var(--pulse-chart-words); } .pulse-chart-stop-words { stop-color: var(--pulse-chart-words); }
+.pulse-chart-fill-tasks { fill: var(--pulse-chart-tasks); background: var(--pulse-chart-tasks); } .pulse-chart-stroke-tasks { stroke: var(--pulse-chart-tasks); } .pulse-chart-stop-tasks { stop-color: var(--pulse-chart-tasks); }
+.pulse-chart-fill-focus { fill: var(--pulse-chart-focus); background: var(--pulse-chart-focus); } .pulse-chart-stroke-focus { stroke: var(--pulse-chart-focus); } .pulse-chart-stop-focus { stop-color: var(--pulse-chart-focus); }
+.pulse-chart-fill-edits { fill: var(--pulse-chart-edits); background: var(--pulse-chart-edits); } .pulse-chart-stroke-edits { stroke: var(--pulse-chart-edits); } .pulse-chart-stop-edits { stop-color: var(--pulse-chart-edits); }
+.pulse-chart-fill-links { fill: var(--pulse-chart-links); background: var(--pulse-chart-links); } .pulse-chart-stroke-links { stroke: var(--pulse-chart-links); } .pulse-chart-stop-links { stop-color: var(--pulse-chart-links); }
+.pulse-chart-fill-active { fill: var(--pulse-chart-active); background: var(--pulse-chart-active); } .pulse-chart-stroke-active { stroke: var(--pulse-chart-active); } .pulse-chart-stop-active { stop-color: var(--pulse-chart-active); }
+.pulse-chart-fill-score { fill: var(--pulse-chart-score); background: var(--pulse-chart-score); } .pulse-chart-stroke-score { stroke: var(--pulse-chart-score); } .pulse-chart-stop-score { stop-color: var(--pulse-chart-score); }
+.pulse-contribution-notes { --pulse-band: var(--pulse-chart-notes); }
+.pulse-contribution-words { --pulse-band: var(--pulse-chart-words); }
+.pulse-contribution-tasks { --pulse-band: var(--pulse-chart-tasks); }
+.pulse-contribution-focus { --pulse-band: var(--pulse-chart-focus); }
+.pulse-contribution-edits { --pulse-band: var(--pulse-chart-edits); }
+.pulse-contribution-links { --pulse-band: var(--pulse-chart-links); }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) > .crisp-pulse-analytics-summary { align-items: center; gap: 8px 12px; margin-bottom: 6px; }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) > .crisp-pulse-analytics-summary > div.pulse-contribution-primary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .crisp-pulse-view .crisp-pulse-analytics-card:has(> .pulse-contribution-plot) .crisp-pulse-analytics-label { margin: 0; font-size: 12px; }
@@ -1294,23 +1298,112 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 .crisp-pulse-folder-pct { text-align: right; font-weight: 550; }
 @media (prefers-reduced-motion: reduce) { .pulse-rhythm-selector, .pulse-folder-arc { transition: none; } }
 /* Yearly portraits: ring, fingerprint and strata. */
-.crisp-pulse-ring-wrap { position: relative; margin: 4px auto 0; width: 100%; }
+.crisp-pulse-view .pulse-year-hero { border: 1px solid var(--background-modifier-border); border-radius: 16px; background: var(--background-primary); overflow: hidden; }
+.crisp-pulse-view .pulse-year-hero > svg { display: block; width: 100%; height: auto; }
 .crisp-pulse-ring { outline: none; cursor: crosshair; }
-.crisp-pulse-ring:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 4px; border-radius: 50%; }
-.pulse-ring-guide { fill: none; stroke: var(--background-modifier-border); stroke-opacity: .55; stroke-dasharray: 1 4; }
-.pulse-ring-month { fill: var(--text-muted); font-family: var(--font-interface); font-size: 12px; }
-.pulse-ring-tick { stroke-linecap: round; transition: opacity .15s ease; }
-.pulse-ring-zero { stroke: var(--background-modifier-border); }
-.pulse-ring-missing { fill: var(--background-modifier-border); }
+.crisp-pulse-ring:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -4px; border-radius: 16px; }
+.pulse-ring-guide { fill: none; stroke: var(--background-modifier-border); stroke-opacity: .7; stroke-dasharray: 1 5; }
+.pulse-ring-month { fill: var(--text-muted); font-family: var(--font-interface); font-size: 11px; }
+.pulse-ring-zero, .pulse-ring-missing { fill: var(--background-modifier-border); }
 /* Dense marks switch instantly: per-mark fades turned a quick sweep into a flickering trail. */
-.crisp-pulse-ring.is-inspecting .pulse-ring-petal:not(.is-hot) { opacity: .32; }
-.crisp-pulse-ring .pulse-ring-tick.is-hot { stroke-opacity: 1; }
-.pulse-ring-edge { fill: var(--text-faint); font-family: var(--font-interface); font-size: 11px; }
-.crisp-pulse-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; }
-.crisp-pulse-ring-center .crisp-pulse-analytics-label { margin-bottom: 2px; }
-.crisp-pulse-ring-year { font-size: 38px; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; font-weight: 500; }
-.crisp-pulse-ring-sub { color: var(--text-muted); font-size: 12px; }
-.crisp-pulse-legend-note { color: var(--text-faint); }
+.crisp-pulse-ring.is-inspecting .pulse-ring-petal:not(.is-hot) { opacity: .28; }
+.crisp-pulse-ring.is-inspecting .pulse-ring-label:not(.is-hot) { opacity: .45; }
+.pulse-ring-label { cursor: pointer; outline: none; }
+.pulse-ring-label-hit { fill: transparent; }
+.pulse-ring-label:is(:hover, :focus-visible) .pulse-ring-label-hit { fill: var(--background-modifier-hover); }
+.pulse-ring-leader { fill: none; stroke: var(--text-faint); stroke-width: 1; stroke-opacity: .45; }
+.pulse-ring-label:is(:hover, :focus-visible, .is-hot) .pulse-ring-leader { stroke: var(--text-muted); stroke-opacity: 1; }
+.pulse-ring-label-title { fill: var(--text-normal); font-family: var(--font-interface); font-size: 12.5px; }
+.pulse-ring-label-sub { fill: var(--text-faint); font-family: var(--font-interface); font-size: 11px; font-variant-numeric: tabular-nums; }
+.pulse-ring-center-top, .pulse-ring-center-sub { fill: var(--text-muted); font-family: var(--font-interface); font-size: 12px; }
+.pulse-ring-center-main { fill: var(--text-normal); font-family: var(--font-monospace); font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pulse-year-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 0 22px 16px; }
+.pulse-year-foot > .crisp-pulse-analytics-legend { flex: none; margin: 0; }
+.pulse-year-foot-tools { flex: 1 1 440px; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
+.pulse-year-foot-tools button { flex: none; }
+/* The longest reading sizes the box, so hovering never changes the card height and nothing is cut off. */
+.pulse-year-hero .pulse-chart-readout { display: grid; min-width: 0; min-height: 0; margin: 0; padding: 8px 18px 12px; overflow-wrap: anywhere; }
+.pulse-chart-readout::before { content: attr(data-longest); visibility: hidden; }
+.pulse-chart-readout::before, .pulse-chart-readout > span { grid-area: 1 / 1; min-width: 0; }
+.pulse-year-foot .pulse-chart-readout { flex: 1; align-items: center; padding: 0; text-align: right; }
+.crisp-pulse-view button.pulse-year-restore { background: none; border: 0; box-shadow: none; padding: 0; height: auto; color: var(--pulse-ui-accent); font-size: 12px; cursor: pointer; }
+.pulse-year-notes { display: flex; flex-direction: column; padding: 0 14px 14px; }
+.pulse-year-note-line { display: flex; align-items: center; gap: 2px; }
+.crisp-pulse-view button.pulse-year-note-more { flex: none; width: 32px; height: 32px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--text-faint); }
+.crisp-pulse-view button.pulse-year-note-more:is(:hover, :focus-visible) { background: var(--background-modifier-hover); color: var(--text-normal); }
+.pulse-year-note { flex: 1; min-width: 0; display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 40px; padding: 4px 8px; border-radius: 8px; font-size: 13px; cursor: pointer; outline: none; }
+.pulse-year-note:is(:hover, :focus-visible) { background: var(--background-modifier-hover); }
+.pulse-year-note-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pulse-year-note-sub { color: var(--text-faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+/* Three small portraits double as tabs for the chart below. */
+.pulse-year-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.crisp-pulse-view button.pulse-year-tab { display: flex; flex-direction: column; align-items: stretch; gap: 10px; height: auto; padding: 12px 14px 14px; border: 1px solid var(--background-modifier-border); border-radius: 12px; background: var(--background-primary); box-shadow: none; color: var(--text-muted); font-size: 13px; text-align: left; white-space: normal; cursor: pointer; }
+.crisp-pulse-view button.pulse-year-tab:hover { color: var(--text-normal); }
+.crisp-pulse-view button.pulse-year-tab.is-active { border-color: var(--pulse-ui-accent); color: var(--text-normal); font-weight: 600; }
+.crisp-pulse-view button.pulse-year-tab > svg { width: 100%; height: 72px; pointer-events: none; }
+.crisp-pulse-view button.pulse-year-tab:not(.is-active) > svg { opacity: .7; }
+@container (max-width: 760px) {
+  .pulse-year-foot { flex-direction: column; align-items: stretch; }
+  .pulse-year-foot-tools { flex: none; }
+  .pulse-year-foot-tools:empty { display: none; }
+}
+@container (max-width: 560px) {
+  .pulse-year-tabs { gap: 8px; }
+  .crisp-pulse-view button.pulse-year-tab { padding: 10px; font-size: 12px; }
+  .crisp-pulse-view button.pulse-year-tab > svg { height: 44px; }
+}
+/* Review river and analytics spectrum: the same card, fed by the six score colours. */
+.pulse-contribution-other { --pulse-band: var(--text-faint); }
+.pulse-band { fill: var(--pulse-band); }
+.pulse-year-note > .pulse-chart-dot[class*="pulse-contribution-"] { background: var(--pulse-band); }
+.pulse-hero-figures { display: flex; flex-wrap: wrap; gap: 12px 44px; padding: 24px 30px 10px; }
+.pulse-hero-figure { font-family: var(--font-monospace); font-size: 44px; font-weight: 500; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.pulse-hero-figure-label { margin-top: 6px; color: var(--text-muted); font-size: 12.5px; }
+:is(.pulse-spectrum-chart, .pulse-river-chart) { outline: none; cursor: crosshair; }
+:is(.pulse-spectrum-chart, .pulse-river-chart):focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -4px; border-radius: 16px; }
+.pulse-spectrum-cursor { fill: var(--background-modifier-hover); pointer-events: none; }
+.pulse-spectrum-chart.is-inspecting .pulse-spectrum-col:not(.is-hot) { opacity: .45; }
+.pulse-spectrum-cut { fill: none; stroke: var(--background-primary); stroke-width: 2.5; }
+.pulse-spectrum-weekend { fill: var(--text-normal); fill-opacity: .025; }
+.pulse-spectrum-peak { fill: var(--interactive-accent); fill-opacity: .07; }
+.pulse-spectrum-empty { fill: none; stroke: var(--text-faint); stroke-width: 1.6; stroke-opacity: .4; stroke-linecap: round; }
+.pulse-spectrum-cell { fill: none; stroke: var(--interactive-accent); stroke-linecap: round; }
+.pulse-spectrum-focus { fill: none; stroke: var(--pulse-chart-focus); stroke-linecap: round; }
+.pulse-spectrum-focus.is-interrupted { stroke-opacity: .4; }
+/* 90 days on a phone: the days scroll, the hours stay put. */
+.pulse-spectrum-stage { position: relative; }
+.pulse-spectrum-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.pulse-spectrum-stage .pulse-spectrum-axis { position: absolute; top: 0; left: 0; background: var(--background-primary); pointer-events: none; }
+.pulse-spectrum-sum { fill: var(--interactive-accent); fill-opacity: .3; }
+.pulse-spectrum-sum.is-peak { fill-opacity: 1; }
+.crisp-pulse-view .pulse-detail-bar { justify-content: flex-start; }
+.pulse-river-slot { display: contents; }
+.pulse-river-stage { position: relative; }
+.pulse-river-chart.is-inspecting .pulse-river-day:not(.is-hot) { opacity: .4; }
+.pulse-river-stage > svg { display: block; width: 100%; height: auto; }
+.pulse-river-band { stroke: var(--background-primary); stroke-width: 1.2; }
+.pulse-river-stream { fill: none; stroke: #b85572; stroke-opacity: .42; stroke-linecap: round; }
+.pulse-river-pill { fill: var(--background-primary); stroke: #b85572; }
+.theme-dark :is(.pulse-river-stream, .pulse-river-pill) { stroke: #c65d7c; }
+.pulse-river-note:is(:hover, :focus-visible, .is-hot) .pulse-river-stream { stroke-opacity: .85; }
+.pulse-river-note:is(:hover, :focus-visible) .pulse-river-pill { stroke-width: 2; }
+.pulse-river-mouth { margin: 6px 14px 16px; padding: 18px; border: 1px solid color-mix(in srgb, var(--interactive-accent) 40%, var(--background-modifier-border)); border-radius: 16px; background: var(--background-primary); }
+.pulse-river-mouth.is-side { position: absolute; right: 30px; width: 250px; margin: 0; transform: translateY(-50%); }
+.crisp-pulse-view .crisp-pulse-review-workspace button.pulse-river-learning { display: block; width: 100%; height: auto; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; color: inherit; font: inherit; text-align: left; white-space: normal; }
+.pulse-river-learning-title { font-size: 15px; font-weight: 600; }
+.pulse-river-learning-text { display: -webkit-box; min-height: 2.9em; margin-top: 10px; overflow: hidden; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.pulse-river-learning-text.is-empty { color: var(--text-muted); }
+.pulse-river-facts { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; margin-top: 14px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.pulse-river-facts > .is-previous { color: var(--text-faint); text-align: right; }
+@container (max-width: 800px) {
+  .pulse-hero-figures { gap: 12px 28px; padding: 18px 18px 8px; }
+  .pulse-hero-figure { font-size: 34px; }
+}
+.pulse-year-export { position: absolute; visibility: hidden; pointer-events: none; }
+.pulse-year-export-bg { fill: var(--background-primary); }
+.pulse-year-export-title { fill: var(--text-normal); font-family: var(--font-interface); font-size: 28px; font-weight: 600; }
+.pulse-year-export-span { fill: var(--text-muted); font-family: var(--font-monospace); font-size: 20px; }
+.pulse-year-export-stat { fill: var(--text-normal); font-family: var(--font-interface); font-size: 14px; }
 .crisp-pulse-view .crisp-pulse-analytics-card.crisp-pulse-fingerprint-card { padding: 0; overflow: hidden; }
 .crisp-pulse-fingerprint-card > svg { display: block; }
 /* The fingerprint draws edge to edge; the shared inset padding (same specificity, later in the file) must not add a second frame. */
@@ -1330,7 +1423,6 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 .pulse-strata-gap-label { fill: var(--text-faint); font-family: var(--font-interface); font-size: 10px; }
 .pulse-strata-label { fill: var(--text-muted); font-family: var(--font-interface); font-size: 11px; }
 @media (prefers-reduced-motion: reduce) { .pulse-strata-layer { transition: none; } }
-@container (max-width: 460px) { .crisp-pulse-ring-year { font-size: 28px; } }
 
 /* Moon calendar: warm moonlight on a quiet disc; unrecorded days are only an outline. */
 .crisp-pulse-analytics { --pulse-moon-lit: #dea648; --pulse-moon-dark: #e1ddd6; --pulse-moon-halo: #dea648; }
@@ -4256,6 +4348,7 @@ input.is-invalid[aria-invalid="true"] { border-color: var(--text-error); box-sha
 @container (max-width: 500px) {
   .crisp-pulse-view .crisp-pulse-heatmap-footer > .crisp-pulse-heat-readout { flex: 0 0 auto; width: 100%; }
   .crisp-pulse-view .pulse-range-bar { justify-content: stretch; }
+  .crisp-pulse-review-period-tools { width: 100%; }
   .crisp-pulse-view.pulse-v2 .pulse-v2-seg.pulse-range-seg { display: flex; flex-wrap: nowrap; width: 100%; }
   .crisp-pulse-view.pulse-v2 .pulse-v2-seg.pulse-range-seg button { flex: 1 1 0; min-width: 0; padding-inline: 4px; white-space: nowrap; }
 }
