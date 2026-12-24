@@ -1399,11 +1399,6 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   .pulse-hero-figures { gap: 12px 28px; padding: 18px 18px 8px; }
   .pulse-hero-figure { font-size: 34px; }
 }
-.pulse-year-export { position: absolute; visibility: hidden; pointer-events: none; }
-.pulse-year-export-bg { fill: var(--background-primary); }
-.pulse-year-export-title { fill: var(--text-normal); font-family: var(--font-interface); font-size: 28px; font-weight: 600; }
-.pulse-year-export-span { fill: var(--text-muted); font-family: var(--font-monospace); font-size: 20px; }
-.pulse-year-export-stat { fill: var(--text-normal); font-family: var(--font-interface); font-size: 14px; }
 .crisp-pulse-view .crisp-pulse-analytics-card.crisp-pulse-fingerprint-card { padding: 0; overflow: hidden; }
 .crisp-pulse-fingerprint-card > svg { display: block; }
 /* The fingerprint draws edge to edge; the shared inset padding (same specificity, later in the file) must not add a second frame. */
@@ -2976,27 +2971,29 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   .crisp-pulse-memo-item { transition: none; }
 }
 
-/* 月报小票 */
-.crisp-pulse-poster-modal { width: min(560px, 92vw); }
-.crisp-pulse-poster-modal .modal-content { display: flex; flex-direction: column; gap: 14px; }
-.crisp-pulse-poster-bar { display: flex; align-items: center; justify-content: center; gap: 8px; }
-.crisp-pulse-poster-title { min-width: 9em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.crisp-pulse-poster-bar button[disabled] { opacity: 0.3; pointer-events: none; }
-.crisp-pulse-poster-frame { align-self: center; width: fit-content; max-width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--background-modifier-border); line-height: 0; }
-.crisp-pulse-poster-frame img { display: block; width: auto; max-width: 100%; height: auto; max-height: 68vh; }
-.crisp-pulse-poster-frame img.is-feeding { animation: crisp-pulse-receipt-feed 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.pulse-tl-export-toggle { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; color: var(--text-muted); font-size: var(--font-ui-small); cursor: pointer; }
-.pulse-tl-export-frame { max-height: 68vh; overflow-y: auto; }
-.pulse-tl-export-frame img { width: min(540px, 100%); max-height: none; }
-.pulse-tl-export-probe { position: absolute; width: 0; height: 0; overflow: hidden; }
-@keyframes crisp-pulse-receipt-feed {
-  from { opacity: 0.35; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .crisp-pulse-poster-frame img.is-feeding { animation: none; }
-}
-.crisp-pulse-poster-actions { display: flex; justify-content: flex-end; gap: 8px; }
+/* 导出图片 */
+.crisp-pulse-export-modal { width: min(680px, 94vw); }
+.crisp-pulse-export-modal .modal-content { display: flex; flex-direction: column; gap: 14px; }
+.crisp-pulse-export-modal [hidden] { display: none !important; }
+.crisp-pulse-export-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--text-normal) 5%, transparent); }
+.crisp-pulse-export-seg.is-main { align-self: center; justify-content: center; }
+.crisp-pulse-export-seg button { height: 28px; padding: 0 14px; border-radius: 8px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-small); }
+.crisp-pulse-export-seg button:hover { color: var(--text-normal); }
+.crisp-pulse-export-seg button[aria-pressed="true"] { background: var(--background-primary); color: var(--text-normal); font-weight: 600; box-shadow: 0 0 0 1px var(--background-modifier-border); }
+.crisp-pulse-export-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+.crisp-pulse-export-month { display: flex; align-items: center; gap: 4px; font-size: var(--font-ui-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.crisp-pulse-export-month span { min-width: 7.5em; text-align: center; }
+.crisp-pulse-export-month button[disabled] { opacity: 0.3; pointer-events: none; }
+.crisp-pulse-export-toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--font-ui-small); cursor: pointer; }
+.crisp-pulse-export-toggle input { margin: 0; }
+/* 预览区高度固定：换内容时窗口不跳。长图在里面滚动。 */
+.crisp-pulse-export-frame { display: flex; justify-content: center; align-items: center; height: min(56vh, 600px); }
+.crisp-pulse-export-frame img { display: block; max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--background-modifier-border); }
+.crisp-pulse-export-frame.is-long { align-items: flex-start; overflow-y: auto; padding: 1px; }
+.crisp-pulse-export-frame.is-long img { width: min(520px, 100%); max-height: none; }
+.crisp-pulse-export-empty { color: var(--text-muted); font-size: var(--font-ui-small); }
+.crisp-pulse-export-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.crisp-pulse-export-modal.is-recording .crisp-pulse-export-seg, .crisp-pulse-export-modal.is-recording .crisp-pulse-export-options { opacity: 0.5; pointer-events: none; }
 .crisp-pulse-export-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: var(--font-ui-small); }
 .crisp-pulse-export-saved:empty { display: none; }
 .crisp-pulse-export-saved span { min-width: 0; overflow-wrap: anywhere; user-select: text; }
@@ -3008,12 +3005,8 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
 .crisp-pulse-replay-button svg { width: 15px; height: 15px; }
 .crisp-pulse-replay-modal { width: auto; max-width: 94vw; }
 .crisp-pulse-replay-modal .modal-content { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.crisp-pulse-replay-styles { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--text-normal) 5%, transparent); }
-.crisp-pulse-replay-styles button { height: 26px; padding: 0 14px; border-radius: 8px; background: transparent; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-small); }
-.crisp-pulse-replay-styles button[aria-checked="true"] { background: var(--background-primary); color: var(--text-normal); font-weight: 600; box-shadow: 0 0 0 1px var(--background-modifier-border); }
 .crisp-pulse-replay-stage { line-height: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--background-modifier-border); cursor: pointer; }
 .crisp-pulse-replay-stage canvas { display: block; height: min(72vh, 720px); width: auto; aspect-ratio: 9 / 16; }
-.crisp-pulse-replay-actions { display: flex; justify-content: center; gap: 8px; }
 
 /* 写作目标与冲刺（1.51.0） */
 .crisp-pulse-view .pulse-today .pulse-goal { flex-basis: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--pulse-ui-border, var(--background-modifier-border)); }
