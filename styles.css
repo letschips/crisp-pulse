@@ -2414,6 +2414,76 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   background: none;
 }
 
+/* 手机：文件列表与速记面板之间来回切换的两个按钮，外形和输入胶囊一致 */
+button.crisp-pulse-memo-switch.crisp-pulse-memo-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0.5px solid var(--background-modifier-border);
+  border-radius: 22px;
+  background: var(--background-primary);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  pointer-events: auto;
+}
+
+.crisp-pulse-memo-switch-icon {
+  display: inline-flex;
+  --icon-size: 18px;
+}
+
+button.crisp-pulse-memo-switch.crisp-pulse-memo-switch.is-floating {
+  position: absolute;
+  inset-inline-end: 16px;
+  bottom: 12px;
+  z-index: 2;
+  /* 悬浮控件的底色可能半透明，垫一层侧栏底色，免得透出下面的文件名 */
+  background: linear-gradient(var(--raised-background, transparent), var(--raised-background, transparent)), var(--mobile-sidebar-background, var(--background-primary));
+}
+
+/* 列表末尾多留一段，最后几行能滚到按钮上方 */
+.has-crisp-pulse-memo-switch .nav-files-container::after {
+  content: "";
+  display: block;
+  height: 48px;
+}
+
+/* 旧版 Obsidian 的文件列表底部还有一排按钮，让到它上面 */
+.nav-header:not(.mod-no-buttons) ~ button.crisp-pulse-memo-switch.crisp-pulse-memo-switch.is-floating {
+  bottom: 72px;
+}
+
+/* 原生界面：底部工具条浮在列表上，让到它上面 */
+body.has-native-chrome button.crisp-pulse-memo-switch.crisp-pulse-memo-switch.is-floating {
+  bottom: calc(var(--native-toolbar-clearance, 76px) + 16px);
+}
+
+.crisp-pulse-memo-dock:not(.is-open) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crisp-pulse-memo-dock > button.crisp-pulse-memo-switch.crisp-pulse-memo-switch {
+  height: 48px;
+  border-radius: 24px;
+}
+
+.crisp-pulse-memo-dock:not(.is-open) > .crisp-pulse-memo-composer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.crisp-pulse-memo-dock.is-open > button.crisp-pulse-memo-switch.crisp-pulse-memo-switch {
+  display: none;
+}
+
 .crisp-pulse-memo-composer.is-docked {
   position: relative;
   margin: 0;
@@ -2453,6 +2523,156 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   inset: 0;
   z-index: 29;
   background: color-mix(in srgb, var(--background-primary) 60%, transparent);
+}
+
+/* 输入栏直接贴住面板底边，下面不再漏出一截列表；原生界面的底部留白是给工具条让位的，保留 */
+body.is-phone:not(.has-native-chrome) .workspace-drawer .crisp-pulse-memo-view.crisp-pulse-memo-view {
+  padding-bottom: 0;
+}
+
+/* ---- 手机速记面板：概览一行、标签行吸顶、点按区不小于 44px ---- */
+.crisp-pulse-memo-view.is-memo-phone {
+  --link-color: var(--memo-accent);
+  --link-color-hover: var(--memo-accent);
+  --link-external-color: var(--memo-accent);
+  --link-external-color-hover: var(--memo-accent);
+  --checkbox-color: var(--memo-accent);
+  --checkbox-color-hover: var(--memo-accent);
+  --icon-color-active: var(--memo-accent);
+  padding-top: 0;
+}
+
+.is-memo-phone > .crisp-pulse-memo-body { gap: 0; padding-top: 0; }
+.is-memo-phone .crisp-pulse-memo-feed { gap: 8px; }
+.is-memo-phone .crisp-pulse-memo-stats { gap: 6px; margin: 0; padding: 0; }
+
+.crisp-pulse-memo-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-summary {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.is-memo-phone .crisp-pulse-memo-summary-value { font-size: 20px; }
+.is-memo-phone .crisp-pulse-memo-summary-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.crisp-pulse-memo-summary-chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--text-faint);
+  --icon-size: 16px;
+}
+
+/* 看上去 32px 高，上下各补 6px 点按区 */
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-triage-entry.is-compact {
+  position: relative;
+  flex: none;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium, 500);
+  white-space: nowrap;
+}
+.crisp-pulse-triage-entry.is-compact::after { content: ""; position: absolute; inset: -6px 0; }
+.crisp-pulse-triage-entry.is-compact span:last-child { color: inherit; font-size: inherit; }
+
+.is-memo-phone .crisp-pulse-memo-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 0;
+  margin: 0 -12px;
+  padding: 0 12px;
+  background: var(--memo-dock-bg, var(--background-primary));
+}
+
+.is-memo-phone .crisp-pulse-memo-tablist { flex: 1 1 auto; gap: 0; }
+
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-tab {
+  position: relative;
+  height: 44px;
+  padding: 0 9px;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+}
+.is-memo-phone button.crisp-pulse-memo-tab:first-child { margin-inline-start: -9px; }
+
+.is-memo-phone button.crisp-pulse-memo-tab.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 9px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--memo-accent);
+}
+
+.crisp-pulse-memo-view.is-memo-phone .crisp-pulse-memo-tabs > .clickable-icon {
+  flex: none;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  --icon-size: 19px;
+}
+.crisp-pulse-memo-view.is-memo-phone .crisp-pulse-memo-tabs > .clickable-icon:last-child { margin-inline-end: -12px; }
+.is-memo-phone .crisp-pulse-memo-tabs > .clickable-icon.is-active { color: var(--memo-accent); }
+
+/* 每条的时间行 44px 高，用负边距收回来，不撑开版面 */
+.is-memo-phone .crisp-pulse-memo-item { padding-block: 12px; scroll-margin-top: 52px; }
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-more-btn {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0;
+  opacity: 1;
+}
+.is-memo-phone .crisp-pulse-memo-text { font-size: 16px; line-height: 1.6; }
+.is-memo-phone .crisp-pulse-memo-text a.crisp-pulse-memo-tag {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--memo-accent);
+}
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-time { height: 44px; min-width: 44px; margin-block: -12px; justify-content: flex-start; }
+.is-memo-phone .crisp-pulse-memo-tagrow { min-height: 44px; }
+.crisp-pulse-memo-view.is-memo-phone .crisp-pulse-memo-tagrow button { min-width: 44px; height: 44px; }
+.is-memo-phone .crisp-pulse-memo-tagrow span.crisp-pulse-memo-twisty { width: 44px; }
+.crisp-pulse-memo-view.is-memo-phone .crisp-pulse-memo-tagrow button.crisp-pulse-memo-tagname { font-size: 15px; }
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-expand { min-height: 36px; }
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-more { min-height: 44px; }
+.crisp-pulse-memo-view.is-memo-phone button:is(.crisp-pulse-memo-chip, .crisp-pulse-memo-quick-chip) { min-height: 36px; }
+
+/* 原生界面：输入栏下面给工具条留的空处补上底色，不漏出列表 */
+body.has-native-chrome .crisp-pulse-memo-dock:not(.is-open)::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--native-toolbar-clearance, 76px) + 12px);
+  background: var(--memo-dock-bg, var(--background-primary));
 }
 
 /* 只为接住 Obsidian 给最后一个 div 的底部留白，本身不占位 */
@@ -3050,6 +3270,8 @@ body:not(.is-phone) .crisp-pulse-slip.crisp-pulse-slip :is(.modal-close-button, 
 .crisp-pulse-export-frame.is-long { align-items: flex-start; overflow-y: auto; padding: 1px; }
 .crisp-pulse-export-frame.is-long img { width: min(520px, 100%); max-height: none; }
 .crisp-pulse-export-empty { color: var(--text-muted); font-size: var(--font-ui-small); }
+.crisp-pulse-export-note { color: var(--text-muted); font-size: var(--font-ui-small); text-align: center; }
+.crisp-pulse-export-note:empty { display: none; }
 .crisp-pulse-export-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .crisp-pulse-export-modal.is-recording .crisp-pulse-export-seg, .crisp-pulse-export-modal.is-recording .crisp-pulse-export-options { opacity: 0.5; pointer-events: none; }
 .crisp-pulse-export-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--text-muted); font-size: var(--font-ui-small); }
