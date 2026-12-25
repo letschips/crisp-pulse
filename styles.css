@@ -2142,6 +2142,40 @@ body.theme-dark .crisp-pulse-view .pulse-tl-popover { box-shadow: 0 10px 28px rg
   }
 }
 
+/* 回顾卡片下的「过几天再看」「不再出现」：安静的文字按钮，不抢正文 */
+.crisp-pulse-memo-review-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+.crisp-pulse-memo-view button.crisp-pulse-memo-review-action {
+  flex: none;
+  height: auto;
+  padding: 2px 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.crisp-pulse-memo-view button.crisp-pulse-memo-review-action:hover,
+.crisp-pulse-memo-view button.crisp-pulse-memo-review-action:focus-visible { color: var(--memo-accent); }
+.crisp-pulse-memo-held {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.crisp-pulse-memo-held-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crisp-pulse-memo-held-when { flex: none; }
+.crisp-pulse-memo-view .crisp-pulse-memo-held button.crisp-pulse-memo-review-action { color: var(--memo-accent); }
+
 .crisp-pulse-memo-audio-actions {
   display: flex;
   flex-direction: column;
@@ -2651,6 +2685,10 @@ body.is-phone:not(.has-native-chrome) .workspace-drawer .crisp-pulse-memo-view.c
   opacity: 1;
 }
 .is-memo-phone .crisp-pulse-memo-text { font-size: 16px; line-height: 1.6; }
+/* 44px 点按高度，用负边距收回来 */
+.is-memo-phone .crisp-pulse-memo-review-actions { gap: 20px; margin-block: 0 -10px; }
+.crisp-pulse-memo-view.is-memo-phone button.crisp-pulse-memo-review-action { height: 44px; min-width: 44px; font-size: 14px; }
+.is-memo-phone .crisp-pulse-memo-held { padding-block: 2px; font-size: 14px; }
 .is-memo-phone .crisp-pulse-memo-text a.crisp-pulse-memo-tag {
   padding: 0;
   border: 0;
