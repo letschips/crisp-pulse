@@ -1220,6 +1220,21 @@ body.theme-dark .crisp-pulse-view .pulse-tl-hover { box-shadow: 0 8px 24px rgb(0
 .crisp-pulse-view .pulse-tl-life-line { stroke: var(--domain-color); stroke-width: 2.5; stroke-linecap: round; }
 .crisp-pulse-view .pulse-tl-life-stub { stroke: var(--domain-color); stroke-width: 1.4; }
 .crisp-pulse-view .pulse-tl-life-node { fill: var(--background-primary); stroke: var(--domain-color); stroke-width: 2; }
+/* 生命线从起稿日画向最近一天，关联弧线随后展开。只动描边和填充透明度，不动 opacity / transform，避免单独成层 */
+.crisp-pulse-view .pulse-tl-life.is-drawing .pulse-tl-life-line { animation: pulse-tl-draw 300ms cubic-bezier(.3, 0, .2, 1) backwards; }
+.crisp-pulse-view .pulse-tl-life.is-drawing .pulse-tl-life-stub,
+.crisp-pulse-view .pulse-tl-life.is-drawing .pulse-tl-life-node { animation: pulse-tl-ink 90ms linear calc(var(--pulse-tl-at, 0) * 230ms) backwards; }
+.crisp-pulse-view .pulse-tl-confluence.is-drawing .pulse-tl-link { animation: pulse-tl-draw 240ms cubic-bezier(.3, 0, .2, 1) 120ms backwards; }
+.crisp-pulse-view .pulse-tl-confluence.is-drawing .pulse-tl-link.is-in { animation: pulse-tl-ink 240ms linear 120ms backwards; }
+.crisp-pulse-view .pulse-tl-confluence.is-drawing .pulse-tl-link-node { animation: pulse-tl-ink 90ms linear 290ms backwards; }
+@keyframes pulse-tl-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes pulse-tl-ink { from { stroke-opacity: 0; fill-opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .crisp-pulse-view .is-drawing :is(.pulse-tl-life-line, .pulse-tl-life-stub, .pulse-tl-life-node, .pulse-tl-link, .pulse-tl-link-node) { animation: none !important; } }
+/* 切换范围或筛选时新旧两版的衔接（playTimelineMotion） */
+.crisp-pulse-view .pulse-tl-ghosts { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.crisp-pulse-view .pulse-tl-stage.is-moving .pulse-tl-pill,
+.crisp-pulse-view .pulse-tl-stage.is-moving .pulse-tl-gap-band { pointer-events: none; }
+.crisp-pulse-view .pulse-tl-stage.is-moving :is(.pulse-tl-ev-group, .pulse-tl-leader, .pulse-tl-capsule, .pulse-tl-spine-pulse) { transition: none; }
 .crisp-pulse-view .pulse-tl-hover-life { margin-top: 8px; padding: 7px 9px 9px; border-radius: 8px; background: color-mix(in srgb, var(--domain-color) 9%, var(--background-primary)); }
 .crisp-pulse-view .pulse-tl-life-title { color: var(--text-normal); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-tl-life-stats { margin-top: 2px; color: var(--text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
