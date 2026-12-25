@@ -3084,6 +3084,251 @@ body:not(.is-phone) .crisp-pulse-slip.crisp-pulse-slip :is(.modal-close-button, 
 .crisp-pulse-sprint-modal .crisp-pulse-sprint-options button.is-selected { background: var(--interactive-accent); color: var(--text-on-accent); }
 @media (prefers-reduced-motion: reduce) { .crisp-pulse-view .pulse-goal-fill { transition: none; } }
 
+/* 「选一篇开始写」：和 Crisp Search 同一套外观。主题会改 .prompt 的内边距、圆角和输入框，所以选择器带上 .prompt。
+   不用 backdrop-filter、mask 和 will-change：半透明窗口下会留旧帧。 */
+.modal-container.pulse-writing-container {
+  align-items: flex-start;
+  padding-top: 14vh;
+}
+
+.pulse-writing-container .prompt.pulse-writing-picker {
+  --pulse-writing-line: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  --pulse-writing-hover: color-mix(in srgb, var(--text-normal) 8%, transparent);
+  position: relative;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(760px, calc(100vw - 32px));
+  max-width: none;
+  height: min(560px, 72vh);
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--pulse-writing-line);
+  border-radius: 26px;
+  background: var(--background-primary);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.prompt.pulse-writing-picker .prompt-input-container {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  height: 66px;
+  padding: 0 24px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pulse-writing-picker .pulse-writing-glass {
+  display: flex;
+  flex: none;
+  color: var(--text-muted);
+}
+
+.pulse-writing-picker .pulse-writing-glass svg {
+  width: 20px;
+  height: 20px;
+}
+
+body .pulse-writing-container .prompt.pulse-writing-picker input.prompt-input.prompt-input.prompt-input.prompt-input,
+body .pulse-writing-container .prompt.pulse-writing-picker input.prompt-input.prompt-input.prompt-input.prompt-input:is(:hover, :focus, :focus-visible, :active) {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: var(--text-normal);
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.pulse-writing-picker .pulse-writing-tabs {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  padding: 0 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pulse-writing-picker .pulse-writing-tab {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.pulse-writing-picker .pulse-writing-tab:hover {
+  color: var(--text-normal);
+}
+
+.pulse-writing-picker .pulse-writing-tab.is-active {
+  background: var(--pulse-writing-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+}
+
+body .prompt.pulse-writing-picker .prompt-results {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  padding: 0 8px 64px;
+  /* 键盘选到的行停在右下角提示条上方 */
+  scroll-padding-block: 34px 64px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.pulse-writing-picker .prompt-results::-webkit-scrollbar {
+  display: none;
+}
+
+.pulse-writing-picker .pulse-writing-heading {
+  padding: 10px 14px 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body .prompt.pulse-writing-picker .prompt-results .suggestion-item.pulse-writing-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 12px;
+  box-shadow: none;
+  white-space: nowrap;
+}
+
+body .prompt.pulse-writing-picker .prompt-results .suggestion-item.pulse-writing-item.is-selected {
+  background: var(--pulse-writing-hover);
+}
+
+.pulse-writing-picker .pulse-writing-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--text-normal) 7%, transparent);
+  color: var(--text-muted);
+}
+
+.pulse-writing-picker .pulse-writing-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pulse-writing-picker .pulse-writing-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: 15px;
+  text-overflow: ellipsis;
+}
+
+.pulse-writing-picker .pulse-writing-name .suggestion-highlight {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text-normal) 11%, transparent);
+  color: var(--text-normal);
+  font-weight: inherit;
+}
+
+.pulse-writing-picker .pulse-writing-folder {
+  flex: none;
+  max-width: 34%;
+  overflow: hidden;
+  color: var(--text-faint);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+/* 列表在提示条后面渐隐。只是一层渐变底色，不是遮罩，不会多出图层 */
+.pulse-writing-container .prompt.pulse-writing-picker::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 72px;
+  background: linear-gradient(to bottom, transparent, var(--background-primary) 70%);
+  content: "";
+  pointer-events: none;
+}
+
+.pulse-writing-picker .pulse-writing-foot {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px 0 16px;
+  border: 1px solid var(--pulse-writing-line);
+  border-radius: 999px;
+  background: var(--background-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  color: var(--text-normal);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.pulse-writing-picker .pulse-writing-foot kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border: 1px solid var(--pulse-writing-line);
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.pulse-writing-picker .pulse-writing-foot kbd:not(:last-child) {
+  margin-inline-end: 6px;
+}
+
+.is-mobile .modal-container.pulse-writing-container {
+  padding-top: calc(var(--safe-area-inset-top, 0px) + 12px);
+}
+
+.is-mobile .pulse-writing-container .prompt.pulse-writing-picker {
+  width: calc(100vw - 24px);
+  height: min(70vh, 520px);
+  border-radius: 22px;
+}
+
+body.is-mobile .prompt.pulse-writing-picker .prompt-results {
+  padding-bottom: 12px;
+}
+
+.is-mobile .pulse-writing-picker .pulse-writing-foot,
+.is-mobile .pulse-writing-container .prompt.pulse-writing-picker::after {
+  display: none;
+}
+
 /* Mobile (iPhone / iPad) Responsive Adaptations */
 .crisp-pulse-heatmap-scroll {
   -webkit-overflow-scrolling: touch;
@@ -4951,6 +5196,48 @@ body.theme-dark .crisp-pulse-iso-svg .crisp-pulse-cell.is-tinted .pulse-iso-righ
   font-family: var(--font-interface);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Pixel day counter standing on the empty ground before the first record. Neutral grey: it is not activity. */
+.crisp-pulse-iso-svg .pulse-iso-sign {
+  pointer-events: none;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign path {
+  stroke: var(--pulse-iso-bg);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign-front {
+  fill: color-mix(in srgb, var(--text-normal) 24%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign-side {
+  fill: color-mix(in srgb, var(--text-normal) 36%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign-top {
+  fill: color-mix(in srgb, var(--text-normal) 14%, var(--pulse-iso-bg));
+}
+
+body.theme-dark .crisp-pulse-iso-svg .pulse-iso-sign-side {
+  fill: color-mix(in srgb, var(--text-normal) 17%, var(--pulse-iso-bg));
+}
+
+body.theme-dark .crisp-pulse-iso-svg .pulse-iso-sign-top {
+  fill: color-mix(in srgb, var(--text-normal) 38%, var(--pulse-iso-bg));
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign text {
+  fill: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: 10px;
+}
+
+.crisp-pulse-iso-svg .pulse-iso-sign .pulse-iso-sign-unit {
+  font-size: 13px;
+  font-weight: 600;
 }
 
 /* Top X-ray contour layer so selected, today, and hovered prisms remain legible even behind tall front bars */
