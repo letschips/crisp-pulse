@@ -3968,8 +3968,8 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view .pulse-hero-unit { margin-left: 8px; font-family: var(--font-interface); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
 .crisp-pulse-view .pulse-hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .crisp-pulse-view .pulse-hero-chip { padding: 2px 9px; border-radius: 999px; font-weight: 500; }
-.crisp-pulse-view .pulse-hero-chip.is-up { color: var(--pulse-chart-green); background: color-mix(in srgb, var(--pulse-chart-green) 13%, transparent); }
-.crisp-pulse-view .pulse-hero-chip.is-down { color: var(--pulse-chart-rose); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
+.crisp-pulse-view .pulse-hero-chip.is-up { color: color-mix(in oklab, var(--pulse-chart-green) 50%, var(--text-normal)); background: color-mix(in srgb, var(--pulse-chart-green) 13%, transparent); }
+.crisp-pulse-view .pulse-hero-chip.is-down { color: color-mix(in oklab, var(--pulse-chart-rose) 65%, var(--text-normal)); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
 .crisp-pulse-view .pulse-hero-note { color: var(--text-muted); }
 .crisp-pulse-view .pulse-hero-chart { position: relative; margin-top: auto; padding-top: 16px; }
 .crisp-pulse-view .pulse-hero-layer { position: absolute; left: 0; right: 0; top: 16px; height: 112px; pointer-events: none; }
@@ -4186,8 +4186,8 @@ body:not(.is-mobile) .crisp-pulse-view .pulse-range-seg button { min-height: 34p
 .crisp-pulse-view .pulse-hero-tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .crisp-pulse-view .pulse-hero-tile-label.has-definition { cursor: help; text-decoration: underline dotted color-mix(in srgb, var(--text-normal) 30%, transparent); text-underline-offset: 3px; }
 .crisp-pulse-view .pulse-hero-delta { padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 500; line-height: 19px; font-variant-numeric: tabular-nums; color: var(--text-muted); background: color-mix(in srgb, var(--text-normal) 6%, transparent); white-space: nowrap; }
-.crisp-pulse-view .pulse-hero-delta.is-up { color: var(--pulse-chart-green); background: color-mix(in srgb, var(--pulse-chart-green) 13%, transparent); }
-.crisp-pulse-view .pulse-hero-delta.is-down { color: var(--pulse-chart-rose); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
+.crisp-pulse-view .pulse-hero-delta.is-up { color: color-mix(in oklab, var(--pulse-chart-green) 50%, var(--text-normal)); background: color-mix(in srgb, var(--pulse-chart-green) 13%, transparent); }
+.crisp-pulse-view .pulse-hero-delta.is-down { color: color-mix(in oklab, var(--pulse-chart-rose) 65%, var(--text-normal)); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
 .crisp-pulse-view button.pulse-hero-inline-link { height: auto; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; color: var(--pulse-ui-accent, var(--interactive-accent)); font-size: inherit; cursor: pointer; }
 .crisp-pulse-view button.pulse-hero-inline-link:hover { text-decoration: underline; }
 /* "Show as a table" under a chart: one typeface, left-aligned tabular figures, 0.5px hairlines. */
@@ -4292,7 +4292,7 @@ body:not(.is-mobile) .crisp-pulse-view .pulse-range-seg button { min-height: 34p
 .crisp-pulse-review-file-head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .crisp-pulse-review-path { flex: none; max-width: 100%; overflow-wrap: anywhere; font-size: 13px; font-weight: 600; }
 .crisp-pulse-review-dir { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text-faint); }
-.crisp-pulse-review-tag { flex: none; padding: 0 6px; border-radius: 999px; font-size: 11px; line-height: 18px; color: var(--pulse-chart-rose); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
+.crisp-pulse-review-tag { flex: none; padding: 0 6px; border-radius: 999px; font-size: 11px; line-height: 18px; color: color-mix(in oklab, var(--pulse-chart-rose) 65%, var(--text-normal)); background: color-mix(in srgb, var(--pulse-chart-rose) 12%, transparent); }
 .crisp-pulse-review-file-track { display: block; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--text-normal) 4%, transparent); overflow: hidden; }
 .crisp-pulse-review-file-fill { display: block; height: 100%; border-radius: 999px; background: var(--pulse-ui-accent, var(--interactive-accent)); opacity: .7; }
 .crisp-pulse-view .crisp-pulse-review-cite, .crisp-pulse-view .crisp-pulse-review-outcome-pick { flex: none; height: auto; padding: 4px 10px; border-radius: 8px; font-size: 12px; background: transparent; border: 1px solid var(--pulse-ui-border, var(--background-modifier-border)); box-shadow: none; color: var(--text-muted); }
