@@ -2766,6 +2766,22 @@ body.has-native-chrome .crisp-pulse-memo-dock:not(.is-open)::after {
   margin-left: auto;
 }
 
+/* 原生界面：键盘弹出时，Obsidian 的「收起键盘」圆钮浮在键盘右上角，发送按钮和下面提示行的按钮让到它左边；键盘收起后回到原位 */
+body.is-phone.has-native-chrome .crisp-pulse-memo-composer.is-docked.is-open > :is(.crisp-pulse-memo-toolbar, .crisp-pulse-memo-status, .crisp-pulse-memo-pending) {
+  padding-right: min(40px, var(--keyboard-height, 0px));
+}
+
+/* 窄屏放不下时工具按钮一起收窄，发送按钮保持原大小 */
+.crisp-pulse-memo-view .crisp-pulse-memo-composer.is-docked button.crisp-pulse-memo-tool {
+  flex: 0 1 auto;
+  min-width: 28px;
+  padding-inline: 0;
+}
+
+.crisp-pulse-memo-view .crisp-pulse-memo-composer.is-docked button.crisp-pulse-memo-send {
+  flex: none;
+}
+
 /* 长速记折叠：约 8 行，底部渐隐提示还有内容 */
 .crisp-pulse-memo-text.is-clamped {
   max-height: 14em;
