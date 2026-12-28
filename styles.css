@@ -162,7 +162,7 @@ body:not(.is-mobile) .workspace-tabs:not(.mod-stacked) .workspace-leaf-content[d
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 /* 未激活时进阶标签页保持可点，点进去是锁定说明；用较淡的文字提示它们需要激活。 */
@@ -702,6 +702,9 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 @keyframes crispPulseDotGlow {
   0% { opacity: 0.6; }
   100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crisp-pulse-status-focus-dot { animation: none; }
 }
 
 /* --- 1.4.0 About Card & Author Info --- */
@@ -3906,8 +3909,9 @@ body.is-mobile .prompt.pulse-writing-picker .prompt-results {
   min-height: 44px;
   touch-action: manipulation;
 }
-/* 行内的任务/笔记名是文字链接，撑到 44px 会让这一行比别的行高一截 */
+/* 行内的任务/笔记名是文字链接，撑到 44px 会让这一行比别的行高一截；小图标按钮也不应被拉成竖长条 */
 .is-mobile .crisp-pulse-view button.pulse-day-focus-task.is-link { min-height: 0; }
+.is-mobile .crisp-pulse-view .crisp-pulse-review-icon-btn.is-small { min-height: 32px; min-width: 32px; width: 32px; height: 32px; }
 
 /* Keep phone padding above the desktop presentation layer in the cascade. */
 .is-phone .crisp-pulse-view {
@@ -4809,10 +4813,10 @@ body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
   box-shadow: inset 0 1px 0 var(--pulse-glass-shine), 0 1px 2px rgba(0, 0, 0, .06) !important;
   color: var(--text-normal) !important;
 }
-.crisp-pulse-view.has-banner .crisp-pulse-header button.crisp-pulse-tab-btn { min-height: 34px; padding-inline: 14px; }
-.crisp-pulse-view.has-banner .crisp-pulse-header > .crisp-pulse-actions button.crisp-pulse-tab-btn { width: 34px; padding: 0; }
+body:not(.is-mobile) .crisp-pulse-view.has-banner .crisp-pulse-header button.crisp-pulse-tab-btn { min-height: 34px; padding-inline: 14px; }
+body:not(.is-mobile) .crisp-pulse-view.has-banner .crisp-pulse-header > .crisp-pulse-actions button.crisp-pulse-tab-btn { width: 34px; padding: 0; }
 .crisp-pulse-view.has-banner .crisp-pulse-header .crisp-pulse-title-icon { width: 34px; height: 34px; }
-.crisp-pulse-view.has-banner .crisp-pulse-header select.crisp-pulse-scope-select { height: 34px; }
+body:not(.is-mobile) .crisp-pulse-view.has-banner .crisp-pulse-header select.crisp-pulse-scope-select { height: 34px; }
 .crisp-pulse-view.has-banner .crisp-pulse-header :is(button, select):hover { background-color: var(--pulse-glass-hover) !important; }
 .crisp-pulse-view.has-banner .crisp-pulse-header button.crisp-pulse-tab-btn.is-active {
   border-color: transparent !important;
@@ -4987,7 +4991,10 @@ body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
 }
 /* 平滑画风（水墨）按屏幕分辨率画好，缩放时照常插值，不按像素格放大 */
 .crisp-pulse-view.pulse-scene-smooth :is(.crisp-pulse-banner, .crisp-pulse-footer-ground) canvas { image-rendering: auto; }
-@media (prefers-reduced-motion: reduce) { .crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-voyager { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .crisp-pulse-view .crisp-pulse-footer-ground canvas.crisp-pulse-voyager,
+  .crisp-pulse-view .crisp-pulse-footer-ground .crisp-pulse-bird canvas { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) { .crisp-pulse-view .crisp-pulse-footer-tip { transition: none; } }
 @container (max-width: 600px) {
   .crisp-pulse-view .crisp-pulse-footer-ground { height: 168px; margin-top: -64px; }
@@ -5064,7 +5071,7 @@ body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
   border-radius: 14px;
   background: var(--pulse-ui-soft, var(--background-secondary));
 }
-.crisp-pulse-view .pulse-pomo-live[data-tone="break"] { --pomo-tone: var(--color-green); }
+.crisp-pulse-view .pulse-pomo-live[data-tone="break"] { --pomo-tone: color-mix(in srgb, var(--color-green) 72%, #000); }
 .crisp-pulse-view .pulse-pomo-status {
   display: grid;
   grid-template-columns: auto;
@@ -5116,8 +5123,8 @@ body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
   cursor: pointer;
 }
 .crisp-pulse-view button.pulse-pomo-btn:hover { background: var(--background-modifier-active-hover); }
-.crisp-pulse-view button.pulse-pomo-btn.is-primary { color: #fff; background: var(--pomo-tone); }
-.crisp-pulse-view button.pulse-pomo-btn.is-primary:hover { background: color-mix(in srgb, var(--pomo-tone) 88%, #000); }
+.crisp-pulse-view button.pulse-pomo-btn.is-primary { color: #fff; background: color-mix(in srgb, var(--pomo-tone) 92%, #000); }
+.crisp-pulse-view button.pulse-pomo-btn.is-primary:hover { background: color-mix(in srgb, var(--pomo-tone) 80%, #000); }
 .crisp-pulse-view button.pulse-pomo-btn:focus-visible,
 .crisp-pulse-view button.pulse-pomo-link:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
 .crisp-pulse-view .pulse-pomo-foot {
@@ -5150,23 +5157,23 @@ body.theme-dark .crisp-pulse-view.has-banner .crisp-pulse-header {
 }
 
 /* Settings: invalid daily review time. */
-input.is-invalid[aria-invalid="true"] { border-color: var(--text-error); box-shadow: 0 0 0 1px var(--text-error); }
+.crisp-pulse-settings input.is-invalid[aria-invalid="true"] { border-color: var(--text-error); box-shadow: 0 0 0 1px var(--text-error); }
 
-/* Brand header (logo, name, slogan) shared by all Crisp settings pages */
-.crisp-brand-header {
+/* Brand header (logo, name, slogan) scoped to Pulse settings page */
+.crisp-pulse-settings .crisp-brand-header {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 6px;
 }
 
-.crisp-brand-header h2 {
+.crisp-pulse-settings .crisp-brand-header h2 {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 650;
 }
 
-.crisp-brand-logo {
+.crisp-pulse-settings .crisp-brand-logo {
   width: 36px;
   height: 36px;
   flex-shrink: 0;
@@ -5175,13 +5182,13 @@ input.is-invalid[aria-invalid="true"] { border-color: var(--text-error); box-sha
   justify-content: center;
 }
 
-.crisp-brand-logo svg {
+.crisp-pulse-settings .crisp-brand-logo svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.crisp-brand-slogan {
+.crisp-pulse-settings .crisp-brand-slogan {
   color: var(--text-muted);
   font-size: 0.88rem;
   margin-top: 0;
@@ -5803,6 +5810,11 @@ body.theme-dark .crisp-pulse-iso-svg .pulse-iso-sign-top {
 
 .crisp-pulse-iso-svg .pulse-iso-ring.is-selected.is-today {
   stroke: var(--color-accent, #3b82f6);
+}
+
+.crisp-pulse-iso-svg:has(.crisp-pulse-cell:focus-visible) .pulse-iso-ring.is-selected {
+  stroke: var(--interactive-accent, var(--color-accent, #3b82f6));
+  stroke-width: 2.4;
 }
 
 .crisp-pulse-iso-svg .pulse-iso-ring.is-hover {
