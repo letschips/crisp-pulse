@@ -6033,7 +6033,7 @@ body.theme-dark .crisp-pulse-view .pt-swim {
   font-size: 11px;
 }
 .crisp-pulse-view .pt-swim-search {
-  width: 170px;
+  width: 200px;
   height: 28px;
   padding: 0 9px;
   font-size: 12px;
@@ -6811,7 +6811,8 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
     width: 100%;
   }
   .crisp-pulse-view .pt-swim-search {
-    flex: 1 1 90px;
+    flex: 1 1 196px;
+    min-width: 196px;
     width: auto;
   }
   .crisp-pulse-view .pt-swim-label-col {
