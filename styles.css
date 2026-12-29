@@ -1307,6 +1307,13 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pt-explorer button.pt-boundary { box-shadow: inset 1px 0 var(--pt-line); }
 .crisp-pulse-view .pt-explorer button.pt-week:is(.pt-drag,[aria-pressed=true]) { background: var(--pt-active); }
 .pt-explorer .pt-week span { background: linear-gradient(#9eb6ff,#536da9); width: 88%; margin-inline: auto; max-width: 36px; min-height: 2px; border-radius: 4px 4px 1px 1px; }
+.crisp-pulse-view .pt-explorer button.pt-week:has(> .is-trace) { flex-direction: column; justify-content: end; align-items: stretch; }
+.pt-explorer .pt-week span.is-trace { opacity: .38; }
+.pt-explorer .pt-week span.is-trace + span { border-radius: 1px; }
+.pt-explorer .pt-trace-hint { margin-top: 10px; font-size: 12px; color: var(--pt-muted, var(--text-muted)); }
+.pt-explorer .pt-trace-hint > span { flex: 1 1 220px; min-width: 0; line-height: 1.5; }
+.crisp-pulse-view .pt-explorer .pt-trace-hint .pt-primary { padding: 4px 10px; font-size: 12px; }
+.crisp-pulse-view .pt-explorer .pt-trace-hint button.pt-trace-close:not(:hover) { background: transparent; border-color: transparent; box-shadow: none; }
 .pt-explorer .pt-week:is(:hover,[aria-pressed=true],.pt-drag) span { background: var(--pulse-domain-teal); }
 .pt-explorer .pt-axis { position: relative; height: 16px; margin-top: 3px; }
 .pt-explorer .pt-axis small { position: absolute; font-size: 11px; white-space: nowrap; }
@@ -1326,6 +1333,7 @@ body.theme-dark .crisp-pulse-view {
 .pt-explorer .pt-leader { position: absolute; top: 50%; right: 0; border-top: 1px dashed color-mix(in srgb,var(--tone) 60%,transparent); }
 .pt-explorer .pt-leader::after { content: ''; position: absolute; top: -1px; width: var(--bridge); height: 2px; background: var(--tone); }
 .pt-explorer .pt-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--tone); background: var(--tone); position: absolute; top: 50%; transform: translate(-45%,-50%); box-shadow: 0 0 0 3px var(--pt-panel); }
+.pt-explorer .pt-dot.trace { width: 7px; height: 7px; border: 0; opacity: .5; }
 .pt-explorer .pt-dot.edited { background: var(--pt-panel); }
 .pt-explorer .pt-dot.revived { outline: 1px solid #e7a642; outline-offset: 3px; }
 .crisp-pulse-view .pt-explorer .pt-entry { display: block; position: relative; margin: 3px 0; padding: 6px 24px 6px 12px; border-radius: 10px; }
@@ -1461,6 +1469,9 @@ body.theme-dark .crisp-pulse-view .pulse-tl-capsule { fill-opacity: 0.28; }
 /* 当天新建：实心带微光晕；深改：双环靶心；常规修改：空心描边 */
 .crisp-pulse-view .pulse-tl-dot.is-edited { fill: var(--background-primary); stroke: var(--domain-color); stroke-width: 1.4; }
 .crisp-pulse-view .pulse-tl-dot.is-deep { stroke-width: 1.65; }
+.crisp-pulse-view .pulse-tl-dot.is-trace { fill-opacity: .42; }
+.crisp-pulse-view .pulse-tl-pill.is-trace { color: var(--text-muted); box-shadow: none !important; }
+.crisp-pulse-view .pulse-tl-pill.is-trace .pulse-tl-mini-dot { opacity: .5; }
 .crisp-pulse-view .pulse-tl-dot-core { fill: var(--domain-color); pointer-events: none; }
 .crisp-pulse-view .pulse-tl-spine-dot { fill: var(--domain-color); stroke: var(--background-primary); stroke-width: 1.25; }
 .crisp-pulse-view .pulse-tl-leader { stroke: color-mix(in srgb, var(--text-normal) 20%, transparent); stroke-width: 1; transition: opacity 160ms ease; }
