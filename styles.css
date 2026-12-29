@@ -1292,7 +1292,7 @@ body.theme-dark .crisp-pulse-view {
 .pt-explorer .pt-menu[hidden] { display: none; }
 .crisp-pulse-view .pt-explorer .pt-menu .pt-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 34px; padding: 4px 10px; border: 0; border-radius: 8px; background: none; font-size: 12px; }
 .crisp-pulse-view .pt-explorer .pt-menu button.pt-menu-row:hover { background: var(--background-modifier-hover); }
-.crisp-pulse-view .pt-explorer .pt-menu :is(.pt-minor,.pt-fold)[aria-pressed=true]::after { content: '✓'; color: var(--text-accent); font-weight: 600; }
+.crisp-pulse-view .pt-explorer .pt-menu :is(.pt-minor,.pt-fold,.pt-traces)[aria-pressed=true]::after { content: '✓'; color: var(--text-accent); font-weight: 600; }
 .crisp-pulse-view .pt-explorer .pt-menu .pt-clear { color: var(--pt-muted); }
 .pt-explorer .pt-menu details { margin-top: 4px; padding: 8px 10px 4px; border-top: 1px solid var(--pt-line); }
 .pt-explorer .pt-menu details > div { margin-top: 6px; }
