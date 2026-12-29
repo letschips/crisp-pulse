@@ -143,6 +143,11 @@
 3. 新建文件夹 `crisp-pulse` 并将下载的文件放入其中；
 4. 在 Obsidian 设置的“第三方插件”列表中重新载入并启用。
 
+### 更新时保留数据
+- 每日统计、设置和未提交的速记都在 `.obsidian/plugins/crisp-pulse/` 里。手动更新只替换 `main.js`、`manifest.json`、`styles.css`，**不要删除或替换整个文件夹**。
+- 文件夹名必须是 `crisp-pulse`。不要直接放入 GitHub 的 Source code 压缩包：它解压后的文件夹名带版本号，会和原来的数据分开。
+- 1.78.1 起，Pulse 启动时会从旧的 Pulse 文件夹和本机备份里找回每日统计。确认历史都在之后，再删旧文件夹。
+
 ---
 
 ## 🔑 激活机制 (License & Activation)
