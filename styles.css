@@ -4013,6 +4013,7 @@ body.is-mobile .prompt.pulse-writing-picker .prompt-results {
 }
 /* 行内的任务/笔记名是文字链接，撑到 44px 会让这一行比别的行高一截；小图标按钮也不应被拉成竖长条 */
 .is-mobile .crisp-pulse-view button.pulse-day-focus-task.is-link { min-height: 0; }
+.is-mobile .crisp-pulse-view button:is(.pt-swim-pin-btn, .pt-swim-chev, .pt-swim-toggle-all, .pt-swim-track-name, .pt-swim-note-name, .pt-swim-group-btn, .pt-swim-pill-btn, .pt-swim-zoom-btn, .pulse-heat-mode-btn, .pulse-tl-nav-button, .pulse-tl-month-btn, .pulse-tl-learning) { min-height: 24px; }
 .is-mobile .crisp-pulse-view .crisp-pulse-review-icon-btn.is-small { min-height: 32px; min-width: 32px; width: 32px; height: 32px; }
 
 /* Keep phone padding above the desktop presentation layer in the cascade. */
@@ -4193,7 +4194,7 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
   background-color: var(--pulse-ui-soft) !important;
   box-shadow: inset 0 1px 0 var(--pulse-glass-rim) !important;
 }
-body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-view button.crisp-pulse-tab-btn:not(.is-active):not(:disabled):hover {
+body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-view button.crisp-pulse-tab-btn:not(.is-active):not(:disabled):not(:where(.crisp-pulse-view .crisp-pulse-header *)):hover {
   background: color-mix(in srgb, var(--text-normal) 10%, transparent) !important;
 }
 
@@ -6391,6 +6392,11 @@ body.theme-dark .crisp-pulse-view .pt-swim {
   height: 100%;
   transform: translateX(var(--swim-pan-x, 0px));
 }
+.crisp-pulse-view .pt-swim-backdrop {
+  position: absolute;
+  inset: 0 0 0 var(--swim-label-w);
+  pointer-events: none;
+}
 .crisp-pulse-view .pt-swim-weekend {
   position: absolute;
   top: 0;
@@ -6566,7 +6572,10 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
 .crisp-pulse-view .pt-swim-tip {
   position: absolute;
   z-index: 10;
-  max-width: 280px;
+  width: max-content;
+  max-width: min(280px, 100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 5px 8px;
   border-radius: 6px;
   background: var(--background-secondary);
