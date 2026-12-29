@@ -999,6 +999,19 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 .crisp-pulse-view .pulse-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
 .crisp-pulse-view .pulse-v2-detail .pulse-trail { margin-bottom: 10px; }
 .crisp-pulse-view.pulse-v2 .pulse-trail-back:not(.pulse-trail > *) { padding: 5px 10px; }
+.pulse-review-tag { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--background-secondary); }
+.pulse-review-tag-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pulse-year-learnings { padding: 14px 22px 18px; border-top: 1px solid var(--background-modifier-border); }
+.pulse-year-learnings-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; font-size: 13px; }
+.pulse-year-learnings-head > span { color: var(--text-muted); font-size: 11.5px; }
+.crisp-pulse-view button.pulse-year-learning { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 10px; width: 100%; height: auto; padding: 8px; border: 0; border-radius: 8px; background: none; box-shadow: none; text-align: start; white-space: normal; font-size: 13px; }
+.crisp-pulse-view button.pulse-year-learning:is(:hover, :focus-visible) { background: var(--background-modifier-hover); }
+.pulse-year-learning-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-height: 1.6; overflow-wrap: anywhere; }
+.pulse-ring-learning { fill: var(--interactive-accent); pointer-events: none; }
+.pulse-ring-learning.is-hot { stroke: var(--interactive-accent); stroke-width: 4; stroke-opacity: 0.35; }
+.crisp-pulse-view button.pulse-tl-learning { position: absolute; z-index: 1; display: grid; place-items: center; width: 16px; height: 16px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: var(--background-primary) !important; box-shadow: 0 0 0 1px var(--interactive-accent) !important; color: var(--interactive-accent); transform: translate(-50%, -50%); cursor: pointer; pointer-events: auto; }
+.crisp-pulse-view button.pulse-tl-learning:is(:hover, :focus-visible) { background: var(--interactive-accent) !important; color: var(--text-on-accent); }
+.pulse-tl-learning svg { width: 11px; height: 11px; }
 .crisp-pulse-view .pulse-day-file-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .crisp-pulse-view .pulse-day-file-row > .crisp-pulse-file-item { flex: 1; min-width: 0; }
 .crisp-pulse-view :is(.pulse-ring-month, .crisp-pulse-moon-title)[aria-haspopup] { cursor: pointer; }
@@ -1271,6 +1284,15 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pt-explorer .pt-tabs button { border: 0; padding: 7px 9px; }
 .crisp-pulse-view .pt-explorer .pt-stage { display: grid; gap: 4px; border-top: 2px solid var(--pulse-domain-design); justify-content: start; }
 .pt-explorer .pt-query { width: 100%; }
+/* 顶部收成一行 */
+.crisp-pulse-view .pt-explorer .pt-panel:not(.pt-folded) .pt-head-folded,
+.crisp-pulse-view .pt-explorer .pt-folded .pt-head-extra,
+.crisp-pulse-view .pt-explorer .pt-folded .pt-head-title > :not(.pt-context-title),
+.crisp-pulse-view .pt-explorer .pt-folded .pt-head-copy > :not(.pt-copy) { display: none; }
+.pt-explorer .pt-folded > :is(.pt-head-title, .pt-head-copy) { padding: 0; border: 0; background: none; }
+.crisp-pulse-view .pt-explorer .pt-head-toggle { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; padding: 7px; }
+.pt-explorer .pt-head-toggle svg { width: 16px; height: 16px; }
+.crisp-pulse-view .pt-explorer .pt-head-folded { background: var(--pt-active); white-space: nowrap; }
 .pt-explorer .pt-results, .pt-explorer .pt-relations { max-height: 180px; overflow-y: auto; }
 .pt-explorer .pt-results { display: grid; gap: 4px; }
 .pt-explorer .pt-weeks { display: flex; height: 42px; touch-action: pan-y; user-select: none; border-bottom: 1px solid var(--pt-line); }
@@ -1323,7 +1345,7 @@ body.theme-dark .crisp-pulse-view {
   .pt-explorer .pt-panel { padding: 12px; }
   .pt-explorer .pt-recent .pt-copy { display: none; }
   .pt-explorer .pt-recent .pt-context-title { flex: 1; }
-  .pt-explorer .pt-panel > .pt-between:first-child > .pt-flex:last-child { gap: 5px; }
+  .pt-explorer .pt-panel > .pt-between:first-child > .pt-flex:last-child { flex: 1 1 auto; gap: 5px; }
   .crisp-pulse-view .pt-explorer :is(.pt-minor,.pt-fold,.pt-clear,.pt-search) { padding-inline: 5px; font-size: 11px; }
   .pt-explorer .pt-copy { font-size: 12px; }
   .pt-explorer .pt-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
