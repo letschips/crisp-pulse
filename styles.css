@@ -995,6 +995,14 @@ button.pulse-day-focus-task.is-link:focus-visible { outline: 2px solid var(--tex
 }
 .crisp-pulse-view.pulse-v2 button.pulse-insight-link { color: var(--text-accent); font-weight: 550; padding: 5px 0; }
 .crisp-pulse-view button.pulse-insight-link:hover { text-decoration: underline; }
+/* 板块之间的跳转与返回 */
+.crisp-pulse-view .pulse-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.crisp-pulse-view .pulse-v2-detail .pulse-trail { margin-bottom: 10px; }
+.crisp-pulse-view.pulse-v2 .pulse-trail-back:not(.pulse-trail > *) { padding: 5px 10px; }
+.crisp-pulse-view .pulse-day-file-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.crisp-pulse-view .pulse-day-file-row > .crisp-pulse-file-item { flex: 1; min-width: 0; }
+.crisp-pulse-view :is(.pulse-ring-month, .crisp-pulse-moon-title)[aria-haspopup] { cursor: pointer; }
+.crisp-pulse-view :is(.pulse-ring-month, .crisp-pulse-moon-title)[aria-haspopup]:is(:hover, :focus-visible) { color: var(--text-accent); fill: var(--text-accent); }
 .crisp-pulse-view .pulse-insights button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
 .pulse-insight-plot { width: 100%; max-width: 410px; justify-self: center; }
 .pulse-insight-legend { display: flex; justify-content: center; gap: 16px; font-size: 12px; }
@@ -5914,7 +5922,8 @@ body.theme-dark .crisp-pulse-iso-svg .pulse-iso-sign-top {
 
 /* Timeline Swimlanes (横向泳道) */
 .crisp-pulse-view .pt-swim {
-  --swim-label-w: 224px;
+  --swim-label-w: clamp(200px, 19%, 300px);
+  --swim-inset: 10px;
   --swim-accent: #2563eb;
   --swim-accent-soft: rgb(37 99 235 / 0.14);
   --swim-ok: #16a34a;
@@ -5930,6 +5939,7 @@ body.theme-dark .crisp-pulse-iso-svg .pulse-iso-sign-top {
   display: grid;
   gap: 10px;
   min-width: 0;
+  outline: none;
 }
 body.theme-dark .crisp-pulse-view .pt-swim {
   --swim-accent: #60a5fa;
@@ -6099,6 +6109,7 @@ body.theme-dark .crisp-pulse-view .pt-swim {
   position: relative;
   min-width: 0;
   height: 36px;
+  margin: 0 var(--swim-inset);
   background: color-mix(in srgb, var(--text-normal) 3%, var(--background-primary));
   cursor: pointer;
   user-select: none;
@@ -6107,14 +6118,14 @@ body.theme-dark .crisp-pulse-view .pt-swim {
 .crisp-pulse-view .pt-swim-mini-bars {
   display: flex;
   align-items: flex-end;
-  gap: 1px;
   height: 100%;
-  padding: 4px 2px 0;
+  padding-top: 4px;
   pointer-events: none;
 }
 .crisp-pulse-view .pt-swim-mini-bar {
   flex: 1 1 0;
-  min-width: 1px;
+  min-width: 0;
+  transform: scaleX(0.84);
   background: color-mix(in srgb, var(--text-muted) 42%, transparent);
   border-radius: 1px 1px 0 0;
 }
@@ -6147,7 +6158,7 @@ body.theme-dark .crisp-pulse-view .pt-swim {
 
 .crisp-pulse-view .pt-swim-body {
   position: relative;
-  overflow-x: hidden;
+  overflow: clip; /* 用 hidden 会让这里变成滚动容器，表头就吸不住顶 */
   user-select: none;
 }
 .crisp-pulse-view .pt-swim-body.is-panning {
@@ -6316,6 +6327,7 @@ body.theme-dark .crisp-pulse-view .pt-swim {
 }
 .crisp-pulse-view .pt-swim-track-name,
 .crisp-pulse-view .pt-swim-note-name {
+  display: block !important; /* 按钮默认居中排版，放不下时会两头裁掉、不出省略号 */
   flex: 1 1 auto;
   min-width: 0;
   padding: 2px 4px !important;
@@ -6347,7 +6359,7 @@ body.theme-dark .crisp-pulse-view .pt-swim {
 }
 .crisp-pulse-view .pt-swim-canvas-inner {
   position: relative;
-  width: 100%;
+  margin: 0 var(--swim-inset);
   height: 100%;
   transform: translateX(var(--swim-pan-x, 0px));
 }
@@ -6416,10 +6428,10 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.crisp-pulse-view .pt-swim-tick:first-child {
+.crisp-pulse-view .pt-swim-tick.is-start {
   transform: translate(0, -50%);
 }
-.crisp-pulse-view .pt-swim-tick:last-child {
+.crisp-pulse-view .pt-swim-tick.is-end {
   transform: translate(-100%, -50%);
 }
 .crisp-pulse-view .pt-swim-gridline {
@@ -6432,8 +6444,8 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
 }
 .crisp-pulse-view .pt-swim-rail {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(-1 * var(--swim-inset));
+  right: calc(-1 * var(--swim-inset));
   top: 50%;
   height: 1px;
   background: var(--swim-rail);
@@ -6448,7 +6460,8 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   position: absolute;
   top: 50%;
   height: 14px;
-  transform: translateY(-50%);
+  min-width: 14px;
+  transform: translate(-50%, -50%);
   border-radius: 999px;
   background: var(--swim-cap-bg);
   border: 1px solid var(--swim-cap-border);
@@ -6507,14 +6520,14 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   top: 50%;
   width: 8px;
   height: 8px;
-  background: var(--swim-warn);
+  background: var(--text-normal);
   border: 1.5px solid var(--background-primary);
   transform: translate(-50%, -50%) rotate(45deg);
   z-index: 3;
   cursor: default;
 }
 .crisp-pulse-view .pt-swim-milestone.is-revived {
-  background: var(--swim-accent);
+  background: var(--swim-warn);
 }
 .crisp-pulse-view .pt-swim-empty {
   padding: 24px 16px;
@@ -6568,7 +6581,11 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   text-decoration: underline;
 }
 .crisp-pulse-view .pt-swim-detail {
+  position: sticky; /* 轨道多时明细跟在可视区底部，不用滚到最下面找 */
+  bottom: var(--pt-swim-sticky-bottom, 10px);
+  z-index: 6;
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 长笔记名别把窄屏撑宽 */
   gap: 8px;
   padding: 10px 12px;
   border-top: 1px solid var(--swim-grid);
@@ -6631,12 +6648,14 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   max-width: 100%;
 }
 .crisp-pulse-view .pt-swim-detail-note {
+  display: block !important;
   padding: 0 !important;
   border: 0 !important;
   background: transparent !important;
   color: var(--text-normal) !important;
   font-size: 11.5px;
-  max-width: 180px;
+  min-width: 0;
+  max-width: 260px;
   white-space: nowrap !important;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -6707,7 +6726,7 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
 .crisp-pulse-view .pt-swim-legend-swatch.is-peak {
   width: 7px;
   height: 7px;
-  background: var(--swim-warn);
+  background: var(--text-normal);
   transform: rotate(45deg);
 }
 
@@ -6735,18 +6754,27 @@ body.theme-dark .crisp-pulse-view .pt-swim-crosshair-label {
   font-size: 11px;
 }
 
-@media (max-width: 680px) {
+@container (max-width: 680px) {
   .crisp-pulse-view .pt-swim {
     --swim-label-w: 132px;
+    --swim-inset: 7px;
   }
-  .crisp-pulse-view .pt-swim-search {
+  .crisp-pulse-view .pt-swim-tools {
     width: 100%;
   }
+  .crisp-pulse-view .pt-swim-search {
+    flex: 1 1 90px;
+    width: auto;
+  }
+  .crisp-pulse-view .pt-swim-label-col {
+    padding: 0 6px;
+  }
   .crisp-pulse-view .pt-swim-label-col.is-child {
-    padding-left: 16px;
+    padding-left: 12px;
   }
   .crisp-pulse-view .pt-swim-domain-meta,
   .crisp-pulse-view .pt-swim-rel-badge,
+  .crisp-pulse-view .pt-swim-label-col .pt-swim-status-icon,
   .crisp-pulse-view .pt-swim-crosshair,
   .crisp-pulse-view .pt-swim-hint {
     display: none;
