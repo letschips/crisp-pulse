@@ -4946,6 +4946,10 @@ body:not(.is-mobile) .crisp-pulse-view.has-banner .crisp-pulse-header select.cri
   position: relative;
   margin: 40px -28px -56px;
 }
+/* 内容比窗口矮时，正文区撑开剩余高度，页脚始终贴着窗口底 */
+.crisp-pulse-view.pulse-v2 { display: flex; flex-direction: column; }
+.crisp-pulse-view.pulse-v2 > * { flex: none; }
+.crisp-pulse-view.pulse-v2 > .crisp-pulse-wrapper { flex: 1 0 auto; width: 100%; }
 /* 文字像顶部横幅里的标题一样，浮在画面上方渐隐的天空里 */
 .crisp-pulse-view .crisp-pulse-footer-info {
   position: absolute;
