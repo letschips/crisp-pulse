@@ -1285,6 +1285,9 @@ body.theme-dark .crisp-pulse-view {
 .crisp-pulse-view .pt-explorer .pt-search { display: inline-flex; align-items: center; }
 .pt-explorer .pt-search svg { width: 16px; height: 16px; }
 .crisp-pulse-view .pt-explorer .pt-options select { width: auto; height: 30px; padding: 0 16px 0 0; border: 0; background: none; box-shadow: none; color: var(--pt-muted); }
+.crisp-pulse-view .pt-explorer select.pt-more { width: auto; field-sizing: content; height: 30px; padding: 0 16px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--pt-muted); }
+.crisp-pulse-view .pt-explorer select.pt-more:hover { color: var(--pt-ink); }
+.crisp-pulse-view .pt-explorer select.pt-more.is-on { font-weight: 600; color: var(--pt-ink); box-shadow: inset 0 -2px var(--interactive-accent); }
 .pt-explorer .pt-select { position: relative; display: inline-flex; align-items: center; }
 .pt-explorer .pt-select::after { content: ''; position: absolute; right: 3px; top: calc(50% - 4px); width: 5px; height: 5px; border-style: solid; border-width: 0 1.5px 1.5px 0; border-color: var(--pt-muted); transform: rotate(45deg); pointer-events: none; }
 .crisp-pulse-view .pt-explorer .pt-options select:hover { color: var(--pt-ink); }
@@ -3395,198 +3398,12 @@ body.is-phone.has-native-chrome .crisp-pulse-memo-composer.is-docked.is-open > :
   white-space: normal;
 }
 
-.crisp-pulse-triage-entry span:last-child,
-.crisp-pulse-triage-meta {
+.crisp-pulse-triage-entry span:last-child {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
   overflow-wrap: anywhere;
 }
 
-/* Memo triage: read the capture first, then choose what to do with it. */
-.modal.crisp-pulse-triage-modal {
-  box-sizing: border-box;
-  width: min(540px, calc(100vw - 24px));
-  max-width: 100%;
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
-  padding: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scroll-padding-block-end: 88px;
-}
-.crisp-pulse-triage-modal .modal-header:has(.modal-title:empty) { display: none; }
-.crisp-pulse-memo-triage {
-  --pulse-triage-inset: clamp(14px, 4.4vw, 24px);
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-  padding: 18px var(--pulse-triage-inset) 12px;
-  font-family: var(--font-interface);
-}
-.crisp-pulse-triage-header { display: grid; gap: 10px; }
-.crisp-pulse-triage-top,
-.crisp-pulse-memo-triage h3,
-.crisp-pulse-triage-source,
-.crisp-pulse-triage-icon {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.crisp-pulse-triage-top {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  padding-inline-end: 30px;
-}
-.crisp-pulse-memo-triage h3 {
-  margin: 0;
-  font: 620 17px/1.4 var(--font-interface);
-  color: var(--text-normal);
-}
-.crisp-pulse-memo-triage h3:focus { outline: none; }
-.crisp-pulse-triage-icon {
-  flex: none;
-  justify-content: center;
-  --icon-size: 17px;
-  color: var(--text-accent);
-}
-.crisp-pulse-triage-count {
-  color: var(--text-muted);
-  font: 540 12px/1.4 var(--font-interface);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.crisp-pulse-triage-header progress {
-  display: block;
-  width: 100%;
-  height: 3px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: var(--radius-s, 4px);
-  background: var(--background-modifier-border);
-  color: var(--interactive-accent);
-  appearance: none;
-}
-.crisp-pulse-triage-header progress::-webkit-progress-bar { background: var(--background-modifier-border); }
-.crisp-pulse-triage-header progress::-webkit-progress-value { background: var(--interactive-accent); border-radius: var(--radius-s, 4px); }
-.crisp-pulse-triage-paper,
-.crisp-pulse-triage-summary {
-  min-width: 0;
-  padding: 15px clamp(14px, 4vw, 20px);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m, 10px);
-  background: var(--background-secondary);
-}
-.crisp-pulse-triage-source {
-  gap: 6px;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.crisp-pulse-triage-source .crisp-pulse-triage-icon {
-  margin-inline-start: 4px;
-  --icon-size: 13px;
-  color: inherit;
-}
-.crisp-pulse-triage-source span:last-child { overflow: hidden; text-overflow: ellipsis; }
-.crisp-pulse-triage-text {
-  margin-top: 9px;
-  max-height: clamp(68px, 28vh, 260px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  color: var(--text-normal);
-  font: 400 17px/1.65 var(--font-text);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  user-select: text;
-}
-.crisp-pulse-triage-summary { color: var(--text-normal); line-height: 1.55; }
-
-.crisp-pulse-triage-actions {
-  display: grid;
-  min-width: 0;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m, 10px);
-}
-.crisp-pulse-memo-triage button:not(.mod-cta) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 42px;
-  height: auto;
-  padding: 7px 10px;
-  font: 540 13px/1.4 var(--font-interface);
-  white-space: normal;
-  overflow-wrap: anywhere;
-  box-shadow: none;
-  border: 0;
-  background: transparent;
-  color: var(--text-normal);
-}
-.crisp-pulse-memo-triage .crisp-pulse-triage-actions button {
-  width: 100%;
-  justify-content: flex-start;
-  gap: 11px;
-  min-height: 46px;
-  padding: 7px 11px;
-  border-radius: 0;
-  text-align: start;
-}
-.crisp-pulse-memo-triage .crisp-pulse-triage-actions button + button { border-block-start: 1px solid var(--background-modifier-border); }
-.crisp-pulse-triage-actions button:first-child { border-start-start-radius: var(--radius-m, 10px); border-start-end-radius: var(--radius-m, 10px); }
-.crisp-pulse-triage-actions button:last-child { border-end-start-radius: var(--radius-m, 10px); border-end-end-radius: var(--radius-m, 10px); }
-.crisp-pulse-triage-actions .crisp-pulse-triage-icon {
-  inline-size: 27px;
-  block-size: 27px;
-  border-radius: var(--radius-s, 5px);
-  background: var(--background-secondary);
-}
-.crisp-pulse-triage-action-copy { display: grid; gap: 2px; min-width: 0; }
-.crisp-pulse-triage-detail,
-.crisp-pulse-memo-triage .crisp-pulse-triage-meta {
-  min-width: 0;
-  color: var(--text-muted);
-  font: 400 12px/1.4 var(--font-interface);
-  overflow-wrap: anywhere;
-}
-.crisp-pulse-memo-triage .crisp-pulse-triage-actions button:disabled { color: var(--text-muted); cursor: default; opacity: 1; }
-.crisp-pulse-memo-triage button:disabled .crisp-pulse-triage-icon { color: inherit; }
-.crisp-pulse-memo-triage .crisp-pulse-triage-error { margin: 0; overflow-wrap: anywhere; }
-.crisp-pulse-triage-footer,
-.crisp-pulse-triage-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-.crisp-pulse-triage-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  justify-content: space-between;
-  gap: 4px 10px;
-  margin: -2px calc(-1 * var(--pulse-triage-inset)) -12px;
-  padding: 7px var(--pulse-triage-inset) 8px;
-  border-block-start: 1px solid var(--background-modifier-border);
-  background: var(--modal-background, var(--background-primary));
-}
-.crisp-pulse-triage-controls,
-.crisp-pulse-triage-footer.is-complete button { margin-inline-start: auto; }
-.crisp-pulse-triage-controls button { border-radius: var(--radius-s, 6px); }
-.crisp-pulse-memo-triage .crisp-pulse-triage-controls button:first-child { color: var(--text-muted); }
-.crisp-pulse-memo-triage .crisp-pulse-triage-controls button:last-child { color: var(--text-accent); background: var(--background-secondary); }
-.crisp-pulse-triage-footer .crisp-pulse-triage-icon { --icon-size: 15px; }
-.crisp-pulse-memo-triage button:not(.mod-cta):enabled:hover,
-.crisp-pulse-memo-triage .crisp-pulse-triage-controls button:last-child:enabled:hover { background: var(--background-modifier-hover); cursor: pointer; }
-.crisp-pulse-memo-triage button:not(.mod-cta):enabled:active { background: var(--background-modifier-active-hover); }
-.crisp-pulse-memo-triage button:focus-visible,
-.crisp-pulse-triage-text:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
-.is-mobile .crisp-pulse-triage-top { padding-inline-end: 45px; }
-@media (max-height: 500px) {
-  .crisp-pulse-triage-text { max-height: clamp(62px, 21vh, 100px); }
-}
-.is-mobile .crisp-pulse-memo-triage button,
 .is-mobile .crisp-pulse-memo-view button.crisp-pulse-triage-entry { min-height: 44px; }
 
 /* 手帐纸样的小弹窗，字体跟随 Obsidian 正文。半透明外观的片段用 !important 改所有弹窗和输入框，要叠几层类名才压得过 */
@@ -3643,6 +3460,33 @@ body:not(.is-phone) .crisp-pulse-slip.crisp-pulse-slip :is(.modal-close-button, 
 .is-phone .crisp-pulse-slip.crisp-pulse-slip .modal-header { height: auto; }
 .is-phone .crisp-pulse-slip.crisp-pulse-slip .modal-title { padding-inline-end: 44px; white-space: normal; text-align: start; }
 .is-phone .crisp-pulse-slip-foot { padding-bottom: calc(16px + var(--safe-area-inset-bottom, 0px)); }
+/* 处理速记：同一张纸样。速记写在大纸条上，去处列成三行，先放着和跳过收在底栏 */
+.crisp-pulse-triage-modal .modal-title:focus { outline: none; }
+.crisp-pulse-triage-count { margin-inline-start: auto; font: 13px/1.4 var(--ps-font); font-variant-numeric: tabular-nums; color: var(--ps-mute); white-space: nowrap; }
+.crisp-pulse-triage-modal .crisp-pulse-slip-main { position: relative; }
+/* 半透明窗口里 mask 会留残影：红笔用同一条手绘线当底图，长速记切在半行处提示还能往下滚 */
+.crisp-pulse-triage-modal progress { position: absolute; top: -5px; inset-inline: 24px; width: calc(100% - 48px); height: 5px; margin: 0; border: 0; border-radius: 0; background: none; appearance: none; pointer-events: none; --ps-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3C80 1.5 160 3.800 245 2.300 330 1.200 410 3.600 489 2.200' fill='none' stroke='%23b8402e' stroke-width='2'/%3E%3C/svg%3E"); }
+.theme-dark .crisp-pulse-triage-modal progress { --ps-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 490 5' preserveAspectRatio='none'%3E%3Cpath d='M1 3C80 1.5 160 3.800 245 2.300 330 1.200 410 3.600 489 2.200' fill='none' stroke='%23e8806c' stroke-width='2'/%3E%3C/svg%3E"); }
+.crisp-pulse-triage-modal progress::-webkit-progress-bar { background: none; }
+.crisp-pulse-triage-modal progress::-webkit-progress-value { background: var(--ps-stroke) 0 0 / calc(100% * var(--ps-whole)) 5px no-repeat; border-radius: 0; }
+.crisp-pulse-triage-text { position: relative; min-height: 87px; max-height: clamp(87px, 34vh, 318px); max-height: max(87px, round(down, min(34vh, 340px), 1.7em) - .85em); overflow-y: auto; overscroll-behavior: contain; font-size: 17px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.crisp-pulse-triage-source { position: relative; display: flex; gap: 10px; margin-top: 14px; font-size: 12.5px; line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--ps-mute); white-space: nowrap; }
+.crisp-pulse-triage-source span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.crisp-pulse-triage-actions { padding: 6px 16px; border-top: 1px dashed var(--ps-line); }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-triage-actions button { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 2px 12px; width: 100%; height: auto; min-height: 42px; padding: 8px 10px; border: 0; border-radius: 6px 9px 5px 8px; background: none; box-shadow: none; font: 15px/1.4 var(--ps-font); color: inherit; text-align: start; white-space: normal; cursor: pointer; }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-triage-actions button:enabled:hover { background: var(--ps-hover); }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-triage-actions button:disabled { color: var(--ps-mute); opacity: 1; cursor: default; }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-triage-actions button:focus-visible, .crisp-pulse-triage-text:focus-visible { outline: 2px solid var(--ps-blue) !important; outline-offset: -1px; }
+.crisp-pulse-triage-icon { display: flex; flex: none; --icon-size: 18px; --icon-stroke: 1.7px; color: var(--ps-blue); }
+button:disabled > .crisp-pulse-triage-icon { color: inherit; }
+.crisp-pulse-triage-detail { flex: 1 1 0; min-width: 0; font-size: 13px; color: var(--ps-mute); text-align: end; }
+.crisp-pulse-triage-detail.is-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crisp-pulse-triage-detail.is-long { flex-basis: 100%; padding-inline-start: 30px; text-align: start; overflow-wrap: anywhere; }
+.crisp-pulse-triage-modal .crisp-pulse-slip-foot { padding-inline: 14px 22px; }
+.crisp-pulse-triage-modal .crisp-pulse-slip-tips { display: none; }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-slip-foot button.crisp-pulse-triage-aside { color: var(--ps-mute); }
+.crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-slip-foot button.crisp-pulse-triage-skip { margin-inline-start: auto; padding-inline: 20px; box-shadow: inset 0 0 0 1px var(--ps-line); }
+@media (pointer: coarse) { .crisp-pulse-slip.crisp-pulse-slip.crisp-pulse-slip .crisp-pulse-triage-actions button { min-height: 46px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .crisp-pulse-memo-composer,
@@ -4357,6 +4201,17 @@ body.is-translucent:not(.is-popout-window):not(.is-popout-modal) .crisp-pulse-vi
 .crisp-pulse-view .crisp-pulse-weeks-grid[data-filter-level="5"] .crisp-pulse-cell:not([data-level="5"]) { opacity: .15; }
 /* Today strip: the first thing on the dashboard, sits outside the range-filtered cards. */
 .crisp-pulse-view .pulse-today { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 22px; min-width: 0; background: var(--pulse-ui-surface, var(--background-primary)); border: 1px solid var(--pulse-ui-border, var(--background-modifier-border)); border-radius: 20px; }
+/* 「接着做」：每行一件，点开就处理 */
+.crisp-pulse-view .pulse-next { padding: 14px 12px 8px; min-width: 0; background: var(--pulse-ui-surface, var(--background-primary)); border: var(--pulse-hairline, 1px) solid var(--pulse-ui-border, var(--background-modifier-border)); border-radius: 20px; }
+.crisp-pulse-view .pulse-next.is-empty { display: none; }
+.crisp-pulse-view .pulse-next-label { padding: 0 10px 4px; font-size: 13px; font-weight: 600; color: var(--text-normal); }
+.crisp-pulse-view button.pulse-next-row { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; height: auto; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; box-shadow: none; color: var(--text-normal); font-size: 14px; font-weight: 400; text-align: start; cursor: pointer; }
+.crisp-pulse-view button.pulse-next-row:hover { background: color-mix(in srgb, var(--text-normal) 6%, transparent); }
+.crisp-pulse-view button.pulse-next-row:focus-visible { outline: 2px solid var(--pulse-ui-accent, var(--interactive-accent)); outline-offset: -2px; }
+.crisp-pulse-view .pulse-next-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crisp-pulse-view .pulse-next-note { flex: none; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.crisp-pulse-view .pulse-next-go { flex: none; display: inline-flex; color: var(--text-muted); --icon-size: 16px; }
+.is-phone .crisp-pulse-view button.pulse-next-row { min-height: 44px; font-size: 15px; }
 .crisp-pulse-view .pulse-today-label { font-size: 13px; font-weight: 600; color: var(--text-normal); }
 .crisp-pulse-view .pulse-today-value { font-family: var(--font-monospace); font-size: 38px; font-weight: 500; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .crisp-pulse-view .pulse-today-unit { margin-left: 6px; font-family: var(--font-interface); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--text-muted); }
